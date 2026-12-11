@@ -1003,9 +1003,9 @@
 </head>
 <body class="intro-lock">
 
-  <!-- MÀN HÌNH INTRO LOGO VIDEO (MẶC ĐỊNH PHÁT ÂM THANH, KHÔNG NÚT TẮT/BẬT ÂM) -->
+  <!-- MÀN HÌNH INTRO LOGO VIDEO -->
   <div id="introOverlay" class="intro-overlay">
-    <video id="introVideo" src="./video_1.webm" autoplay playsinline preload="auto"></video>
+    <video id="introVideo" src="./video_1.webm" autoplay muted playsinline preload="auto"></video>
     <div id="videoShield" class="media-shield" aria-hidden="true"></div>
     <div class="intro-controls">
       <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
@@ -1277,63 +1277,46 @@
       }
     });
 
-    // ===== XỬ LÝ VIDEO INTRO TỰ ĐỘNG PHÁT ÂM THANH =====
+    // ===== XỬ LÝ VIDEO INTRO MƯỢT MÀ, KHÔNG ĐƠ =====
     const introOverlay = document.getElementById("introOverlay");
     const introVideo = document.getElementById("introVideo");
     const skipIntroBtn = document.getElementById("skipIntroBtn");
     const replayLogoBtn = document.getElementById("replayLogoBtn");
 
-    function startIntroUnmuted() {
-      introVideo.muted = false;
-      introVideo.defaultMuted = false;
+    // 1. Thử phát có tiếng trước; nếu trình duyệt chặn thì lập tức chuyển sang phát muted để video KHÔNG BAO GIỜ bị đơ
+    function startIntroSafely() {
       introVideo.volume = 1;
+      introVideo.muted = false;
       const playPromise = introVideo.play();
-      if (playPromise && typeof playPromise.catch === "function") {
+      if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Trường hợp trình duyệt chặn autoplay có tiếng ở phiên mới, giữ sẵn trạng thái unmuted để tự phát tiếng ngay khi trình duyệt cho phép
           introVideo.muted = true;
-          introVideo.play().then(() => {
-            try {
-              introVideo.muted = false;
-              introVideo.volume = 1;
-            } catch (_) {}
-          }).catch(() => {});
+          introVideo.play().catch(() => {});
         });
       }
     }
 
-    // Tự động mở tiếng ngay khi DOM sẵn sàng & khi metadata video tải xong
-    startIntroUnmuted();
-    introVideo.addEventListener("loadedmetadata", () => {
-      introVideo.muted = false;
-      introVideo.volume = 1;
-      if (introVideo.paused && !introVideo.ended) {
-        introVideo.play().catch(() => {});
-      }
-    });
+    startIntroSafely();
 
-    // Ngăn video bị tạm dừng ngoài ý muốn khi intro đang mở
-    introVideo.addEventListener("pause", () => {
-      if (!introOverlay.classList.contains("hidden") && !introVideo.ended) {
-        introVideo.muted = false;
-        introVideo.play().catch(() => {});
-      }
-    });
-
-    // Nếu trình duyệt vẫn giữ muted do chính sách bảo mật phiên đầu, tự bật tiếng ngay khi có bất kỳ tương tác nào
-    function unlockAudioSilently() {
-      if (introVideo.muted) {
+    // 2. Mở tiếng ngầm ngay khi có thao tác chạm/click đầu tiên (chỉ chạy 1 lần, không ép pause)
+    function unlockAudioOnFirstGesture() {
+      if (!introOverlay.classList.contains("hidden") && introVideo.muted) {
         introVideo.muted = false;
         introVideo.volume = 1;
+        if (introVideo.paused && !introVideo.ended) {
+          introVideo.play().catch(() => {});
+        }
       }
-      if (introVideo.paused && !introVideo.ended && !introOverlay.classList.contains("hidden")) {
-        introVideo.play().catch(() => {});
-      }
-      window.removeEventListener("pointerdown", unlockAudioSilently);
-      window.removeEventListener("keydown", unlockAudioSilently);
+      window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+      window.removeEventListener("touchstart", unlockAudioOnFirstGesture);
+      window.removeEventListener("click", unlockAudioOnFirstGesture);
+      window.removeEventListener("keydown", unlockAudioOnFirstGesture);
     }
-    window.addEventListener("pointerdown", unlockAudioSilently, { passive: true });
-    window.addEventListener("keydown", unlockAudioSilently, { passive: true });
+
+    window.addEventListener("pointerdown", unlockAudioOnFirstGesture, { passive: true });
+    window.addEventListener("touchstart", unlockAudioOnFirstGesture, { passive: true });
+    window.addEventListener("click", unlockAudioOnFirstGesture, { passive: true });
+    window.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
 
     function closeIntro() {
       introOverlay.classList.add("hidden");
@@ -1345,12 +1328,20 @@
       introOverlay.classList.remove("hidden");
       document.body.classList.add("intro-lock");
       introVideo.currentTime = 0;
-      startIntroUnmuted();
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      introVideo.play().catch(() => {
+        introVideo.muted = true;
+        introVideo.play().catch(() => {});
+      });
     }
 
     introVideo.addEventListener("ended", closeIntro);
     introVideo.addEventListener("error", closeIntro);
-    skipIntroBtn.addEventListener("click", closeIntro);
+    skipIntroBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeIntro();
+    });
     replayLogoBtn.addEventListener("click", openIntro);
 
     // ===== HIỆU ỨNG CUỘN THANH ĐIỀU HƯỚNG & REVEAL =====
