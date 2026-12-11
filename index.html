@@ -9,8 +9,8 @@
     :root {
       --bg-deep: #030914;
       --bg-surface: #071326;
-      --bg-card: rgba(11, 27, 52, 0.62);
-      --bg-glass: rgba(7, 19, 38, 0.72);
+      --bg-card: rgba(11, 27, 52, 0.65);
+      --bg-glass: rgba(7, 19, 38, 0.78);
       --border-subtle: rgba(148, 185, 255, 0.14);
       --border-active: rgba(56, 189, 248, 0.45);
       --accent: #38bdf8;
@@ -46,10 +46,15 @@
         var(--bg-deep);
       overflow-x: hidden;
       line-height: 1.6;
+      text-wrap: pretty;
     }
 
     body.intro-lock {
       overflow: hidden;
+    }
+
+    h1, h2, h3, .brand-name, .status-badge, .pill-soon, .card-code {
+      text-wrap: balance;
     }
 
     /* ================= INTRO SPLASH VIDEO ================= */
@@ -91,7 +96,7 @@
     .glass-pill {
       appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(8, 22, 42, 0.65);
+      background: rgba(8, 22, 42, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #e2e8f0;
@@ -100,11 +105,12 @@
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .glass-pill:hover {
-      background: rgba(19, 48, 88, 0.9);
+      background: rgba(19, 48, 88, 0.92);
       border-color: var(--accent);
       color: #fff;
     }
@@ -128,7 +134,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
@@ -137,20 +143,18 @@
       gap: 12px;
       text-decoration: none;
       color: var(--text-main);
+      flex-shrink: 0;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.5px;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
+      display: block;
     }
 
     .brand-text {
@@ -163,19 +167,21 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.4px;
+      white-space: nowrap;
     }
 
     .brand-sub {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       color: var(--accent);
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       list-style: none;
     }
 
@@ -188,10 +194,11 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 500;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.2s ease, background 0.2s ease;
     }
 
@@ -205,6 +212,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-outline {
@@ -218,6 +226,11 @@
       padding: 8px 14px;
       border-radius: 10px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -237,6 +250,10 @@
       padding: 9px 16px;
       border-radius: 10px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
@@ -257,6 +274,7 @@
       border-radius: 10px;
       font-size: 18px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* ================= LAYOUT & SECTIONS ================= */
@@ -267,10 +285,10 @@
     }
 
     .hero {
-      padding: 76px 0 64px;
+      padding: 68px 0 58px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -278,15 +296,16 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       background: var(--gold-soft);
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: #f3d266;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.2px;
       margin-bottom: 20px;
+      max-width: 100%;
     }
 
     .dot-pulse {
@@ -295,13 +314,14 @@
       border-radius: 50%;
       background: #f3d266;
       box-shadow: 0 0 8px #f3d266;
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(30px, 4.2vw, 48px);
+      font-size: clamp(28px, 3.8vw, 44px);
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.6px;
+      line-height: 1.24;
+      letter-spacing: -0.4px;
       margin-bottom: 18px;
     }
 
@@ -313,7 +333,8 @@
 
     .hero p {
       color: var(--text-muted);
-      font-size: 16px;
+      font-size: 15.5px;
+      line-height: 1.68;
       max-width: 580px;
       margin-bottom: 28px;
     }
@@ -326,7 +347,7 @@
 
     .hero-cta .btn-primary,
     .hero-cta .btn-outline {
-      padding: 12px 22px;
+      padding: 12px 20px;
       font-size: 14px;
     }
 
@@ -337,7 +358,7 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
@@ -345,17 +366,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding-bottom: 14px;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .console-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
     }
 
     .console-tag {
@@ -365,6 +387,8 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .console-list {
@@ -377,7 +401,7 @@
       width: 100%;
       text-align: left;
       appearance: none;
-      background: rgba(4, 13, 26, 0.65);
+      background: rgba(4, 13, 26, 0.68);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 13px 15px;
@@ -387,33 +411,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       transition: all 0.2s ease;
     }
 
     .console-item:hover {
       border-color: var(--border-active);
-      background: rgba(14, 38, 72, 0.7);
+      background: rgba(14, 38, 72, 0.72);
       transform: translateX(3px);
+    }
+
+    .console-item-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .console-item strong {
       display: block;
       font-size: 14px;
+      line-height: 1.4;
       font-weight: 600;
+      margin-bottom: 2px;
     }
 
     .console-item span {
       display: block;
       font-size: 12px;
+      line-height: 1.45;
       color: var(--text-muted);
     }
 
     .pill-soon {
       flex-shrink: 0;
+      white-space: nowrap;
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
@@ -422,7 +455,7 @@
 
     /* Section Styling */
     .section {
-      padding: 56px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -432,14 +465,14 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .section-kicker {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       color: var(--accent);
       margin-bottom: 6px;
     }
@@ -447,11 +480,13 @@
     .section-head h2 {
       font-size: clamp(22px, 3vw, 30px);
       font-weight: 700;
+      line-height: 1.28;
     }
 
     .section-desc {
       color: var(--text-muted);
       font-size: 14px;
+      line-height: 1.6;
       max-width: 520px;
     }
 
@@ -484,27 +519,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .card-code {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: var(--accent);
       background: var(--accent-soft);
       padding: 4px 10px;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
     .card h3 {
       font-size: 18px;
+      line-height: 1.38;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .card p {
       font-size: 14px;
+      line-height: 1.6;
       color: var(--text-muted);
     }
 
@@ -540,7 +579,7 @@
       background: linear-gradient(145deg, rgba(11, 27, 52, 0.78), rgba(5, 14, 29, 0.9));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -550,8 +589,9 @@
     .eco-meta {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .eco-domain {
@@ -559,7 +599,7 @@
       font-size: 12px;
       color: #7dd3fc;
       background: rgba(14, 165, 233, 0.12);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
@@ -574,10 +614,15 @@
 
     .footer-inner {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     /* ================= COMING SOON MODAL ================= */
@@ -633,12 +678,14 @@
     }
 
     .modal-box h3 {
-      font-size: 21px;
+      font-size: 20px;
+      line-height: 1.35;
       margin-bottom: 10px;
     }
 
     .modal-box p {
       font-size: 14px;
+      line-height: 1.6;
       color: var(--text-muted);
       margin-bottom: 18px;
     }
@@ -682,7 +729,7 @@
     @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 48px 0 44px;
+        padding: 44px 0 40px;
       }
       .grid-3 {
         grid-template-columns: repeat(2, 1fr);
@@ -690,6 +737,13 @@
     }
 
     @media (max-width: 720px) {
+      .nav-container {
+        padding: 0 16px;
+        gap: 10px;
+      }
+      .brand-sub {
+        display: none;
+      }
       .nav-links,
       .nav-actions {
         display: none;
@@ -708,7 +762,11 @@
         right: 0;
         background: #061124;
         border-bottom: 1px solid var(--border-subtle);
-        padding: 14px 24px 20px;
+        padding: 14px 20px 20px;
+      }
+      .status-badge {
+        border-radius: 12px;
+        line-height: 1.45;
       }
       .grid-3,
       .eco-grid {
@@ -723,7 +781,7 @@
   <div id="introOverlay" class="intro-overlay">
     <video id="introVideo" src="./video_1.webm" autoplay muted playsinline preload="auto"></video>
     <div class="intro-controls">
-      <button id="soundBtn" class="glass-pill" type="button">Bật âm thanh</button>
+      <button id="soundBtn" class="glass-pill" type="button">Tắt âm thanh</button>
       <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
     </div>
   </div>
@@ -732,7 +790,7 @@
   <header id="navbar" class="navbar">
     <div class="nav-container">
       <a href="#" class="brand">
-        <div class="brand-mark">NN</div>
+        <img src="./logonnw.jpg" alt="Logo NNetwork" class="brand-logo-img" />
         <div class="brand-text">
           <span class="brand-name">NNetwork</span>
           <span class="brand-sub">Legal &amp; Digital Ecosystem</span>
@@ -780,7 +838,7 @@
         </div>
         <div class="console-list">
           <button type="button" class="console-item" data-feature="Soạn thảo & Rà soát Hợp đồng" data-desc="Kho biểu mẫu hợp đồng thương mại, lao động, hợp tác kinh doanh và công cụ kiểm tra rủi ro điều khoản sắp ra mắt.">
-            <div>
+            <div class="console-item-text">
               <strong>Rà soát &amp; Chuẩn hóa Hợp đồng</strong>
               <span>Phân tích điều khoản, kiểm soát rủi ro giao dịch</span>
             </div>
@@ -788,7 +846,7 @@
           </button>
 
           <button type="button" class="console-item" data-feature="Tra cứu Văn bản & Án lệ Chọn lọc" data-desc="Hệ thống tra cứu nhanh quy định pháp luật doanh nghiệp, thương mại điện tử, cạnh tranh và đầu tư đang được đồng bộ dữ liệu.">
-            <div>
+            <div class="console-item-text">
               <strong>Kho Dữ liệu Văn bản Pháp luật</strong>
               <span>Hệ thống hóa quy định doanh nghiệp &amp; thương mại</span>
             </div>
@@ -796,7 +854,7 @@
           </button>
 
           <button type="button" class="console-item" data-feature="Trợ lý Pháp lý Nội bộ (Legal Compliance)" data-desc="Giải pháp pháp chế thuê ngoài cho doanh nghiệp vừa và nhỏ, quản trị hồ sơ nội bộ và thủ tục hành chính.">
-            <div>
+            <div class="console-item-text">
               <strong>Pháp chế Doanh nghiệp Thường xuyên</strong>
               <span>Đồng hành vận hành, thủ tục và tuân thủ</span>
             </div>
@@ -804,7 +862,7 @@
           </button>
 
           <button type="button" class="console-item" data-feature="ND Nexus — Legal Advisory" data-desc="Đơn vị tư vấn pháp lý thành viên trực thuộc hệ sinh thái NNetwork đang hoàn tất quy trình ra mắt.">
-            <div>
+            <div class="console-item-text">
               <strong>ND Nexus Legal Advisory</strong>
               <span>Thành viên chuyên trách tư vấn pháp lý</span>
             </div>
@@ -953,8 +1011,8 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 NNetwork Ecosystem. Hạ tầng pháp lý &amp; giải pháp số.</div>
-      <div>Tên miền chính thức: nnetwork.site</div>
+      <div class="footer-copy">copyright by LeTrongNguyen</div>
+      <div>© 2026 NNetwork Ecosystem • nnetwork.site</div>
     </div>
   </footer>
 
@@ -978,12 +1036,32 @@
   </div>
 
   <script>
-    // ===== XỬ LÝ VIDEO INTRO =====
+    // ===== XỬ LÝ VIDEO INTRO & MẶC ĐỊNH BẬT NHẠC KHI ẤN =====
     const introOverlay = document.getElementById("introOverlay");
     const introVideo = document.getElementById("introVideo");
     const soundBtn = document.getElementById("soundBtn");
     const skipIntroBtn = document.getElementById("skipIntroBtn");
     const replayLogoBtn = document.getElementById("replayLogoBtn");
+
+    function syncSoundButton() {
+      soundBtn.textContent = introVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+    }
+
+    function enableSoundOnInteraction() {
+      if (introVideo.muted) {
+        introVideo.muted = false;
+        syncSoundButton();
+        if (introVideo.paused) {
+          introVideo.play().catch(() => {});
+        }
+      }
+    }
+
+    // Khi người dùng ấn vào overlay intro hoặc video, mặc định bật nhạc ngay
+    introOverlay.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      enableSoundOnInteraction();
+    });
 
     function closeIntro() {
       introOverlay.classList.add("hidden");
@@ -995,7 +1073,14 @@
       introOverlay.classList.remove("hidden");
       document.body.classList.add("intro-lock");
       introVideo.currentTime = 0;
-      introVideo.play().catch(() => {});
+      introVideo.muted = false;
+      syncSoundButton();
+      introVideo.play().catch(() => {
+        // Nếu trình duyệt chặn autoplay có tiếng khi chưa tương tác, tự chuyển sang muted để vẫn phát hình
+        introVideo.muted = true;
+        syncSoundButton();
+        introVideo.play().catch(() => {});
+      });
     }
 
     introVideo.addEventListener("ended", closeIntro);
@@ -1003,9 +1088,10 @@
     skipIntroBtn.addEventListener("click", closeIntro);
     replayLogoBtn.addEventListener("click", openIntro);
 
-    soundBtn.addEventListener("click", () => {
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       introVideo.muted = !introVideo.muted;
-      soundBtn.textContent = introVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+      syncSoundButton();
       if (!introVideo.muted && introVideo.paused) {
         introVideo.play().catch(() => {});
       }
