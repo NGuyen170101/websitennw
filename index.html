@@ -71,6 +71,7 @@
       justify-content: center;
       background: radial-gradient(circle at center, #08182e 0%, #030914 100%);
       transition: opacity 0.7s var(--ease-out-expo), visibility 0.7s ease, transform 0.7s var(--ease-out-expo);
+      cursor: pointer;
     }
 
     .intro-overlay.hidden {
@@ -87,6 +88,7 @@
       max-height: 100vh;
       object-fit: contain;
       display: block;
+      pointer-events: none;
     }
 
     .audio-hint-banner {
@@ -109,6 +111,7 @@
       font-weight: 500;
       white-space: nowrap;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
       animation: floatHint 2.6s ease-in-out infinite;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -1276,7 +1279,7 @@
   </div>
 
   <script>
-    // ===== XỬ LÝ VIDEO INTRO & BẬT NHẠC KHI ẤN =====
+    // ===== XỬ LÝ VIDEO INTRO & ÂM THANH (KHÔNG BỊ DỪNG VIDEO KHI CHẠM) =====
     const introOverlay = document.getElementById("introOverlay");
     const introVideo = document.getElementById("introVideo");
     const soundBtn = document.getElementById("soundBtn");
@@ -1285,38 +1288,56 @@
     const audioHintBanner = document.getElementById("audioHintBanner");
     const audioHintText = document.getElementById("audioHintText");
 
-    let userUnlockedAudio = false;
-
     function syncAudioUI() {
-      soundBtn.textContent = introVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
-      if (!introVideo.muted && userUnlockedAudio) {
+      const isMuted = introVideo.muted;
+      soundBtn.textContent = isMuted ? "Bật âm thanh" : "Tắt âm thanh";
+      if (!isMuted) {
         audioHintBanner.classList.add("hidden");
-      } else if (introVideo.muted && !introOverlay.classList.contains("hidden")) {
+      } else if (!introOverlay.classList.contains("hidden")) {
         audioHintText.textContent = "Chạm vào màn hình để bật nhạc";
         audioHintBanner.classList.remove("hidden");
       }
     }
 
-    function turnOnMusic() {
-      userUnlockedAudio = true;
-      introVideo.muted = false;
-      introVideo.volume = 1;
-      syncAudioUI();
-      if (introVideo.paused) {
-        introVideo.play().catch(() => {});
+    function ensureVideoPlaying() {
+      if (introVideo.paused && !introVideo.ended) {
+        const playPromise = introVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
       }
     }
 
-    // Thử phát tự động (trình duyệt hiện đại thường yêu cầu muted ở lần tải đầu, nên chạm/ấn bất kỳ đâu trên intro sẽ bật nhạc ngay)
-    introVideo.play().catch(() => {});
+    function turnOnMusic() {
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      syncAudioUI();
+      ensureVideoPlaying();
+    }
 
-    // Chạm hoặc ấn vào màn hình intro (trừ nút bấm) sẽ mặc định bật nhạc ngay
-    introOverlay.addEventListener("pointerdown", (e) => {
+    // Tự động phát video ngay khi tải (khởi đầu muted để vượt chính sách autoplay trình duyệt)
+    introVideo.muted = true;
+    syncAudioUI();
+    ensureVideoPlaying();
+
+    // Chặn trình duyệt tự pause video khi người dùng chạm vào vùng intro
+    introVideo.addEventListener("pause", () => {
+      if (!introOverlay.classList.contains("hidden") && !introVideo.ended) {
+        ensureVideoPlaying();
+      }
+    });
+
+    // Bắt cả click và touchend để mở tiếng mượt mà mà không làm đứng video
+    function handleOverlayTap(e) {
       if (e.target.closest("button")) return;
       if (introVideo.muted) {
         turnOnMusic();
+      } else {
+        ensureVideoPlaying();
       }
-    });
+    }
+
+    introOverlay.addEventListener("click", handleOverlayTap);
 
     function closeIntro() {
       introOverlay.classList.add("hidden");
@@ -1330,19 +1351,24 @@
       document.body.classList.add("intro-lock");
       introVideo.currentTime = 0;
       introVideo.muted = false;
-      userUnlockedAudio = true;
+      introVideo.volume = 1;
       syncAudioUI();
-      introVideo.play().catch(() => {
-        introVideo.muted = true;
-        userUnlockedAudio = false;
-        syncAudioUI();
-        introVideo.play().catch(() => {});
-      });
+      const p = introVideo.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          introVideo.muted = true;
+          syncAudioUI();
+          ensureVideoPlaying();
+        });
+      }
     }
 
     introVideo.addEventListener("ended", closeIntro);
     introVideo.addEventListener("error", closeIntro);
-    skipIntroBtn.addEventListener("click", closeIntro);
+    skipIntroBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeIntro();
+    });
     replayLogoBtn.addEventListener("click", openIntro);
 
     soundBtn.addEventListener("click", (e) => {
@@ -1352,6 +1378,7 @@
       } else {
         introVideo.muted = true;
         syncAudioUI();
+        ensureVideoPlaying();
       }
     });
 
