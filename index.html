@@ -3,167 +3,1059 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NNetwork</title>
-  <meta name="description" content="NNetwork" />
+  <title>NNetwork — Hệ sinh thái Pháp lý & Giải pháp Số</title>
+  <meta name="description" content="NNetwork — Hệ sinh thái tư vấn pháp lý doanh nghiệp, quản trị hợp đồng và giải pháp công nghệ số." />
   <style>
+    :root {
+      --bg-deep: #030914;
+      --bg-surface: #071326;
+      --bg-card: rgba(11, 27, 52, 0.62);
+      --bg-glass: rgba(7, 19, 38, 0.72);
+      --border-subtle: rgba(148, 185, 255, 0.14);
+      --border-active: rgba(56, 189, 248, 0.45);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      background-color: #040d1a;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #e2e8f0;
-      user-select: none;
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
     }
 
-    .stage {
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(14, 116, 144, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(30, 58, 138, 0.22), transparent 45%),
+        var(--bg-deep);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.intro-lock {
+      overflow: hidden;
+    }
+
+    /* ================= INTRO SPLASH VIDEO ================= */
+    .intro-overlay {
       position: fixed;
       inset: 0;
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at center, #08182e 0%, #030914 100%);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
     }
 
-    .video-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    video {
+    .intro-overlay video {
       width: 100%;
       height: 100%;
       max-width: 100vw;
       max-height: 100vh;
       object-fit: contain;
       display: block;
-      opacity: 0;
-      transition: opacity 0.6s ease;
     }
 
-    video.ready {
-      opacity: 1;
-    }
-
-    .controls {
+    .intro-controls {
       position: fixed;
       bottom: 24px;
       right: 24px;
       display: flex;
       gap: 10px;
-      z-index: 10;
+      z-index: 10000;
     }
 
-    .ctrl-btn {
+    .glass-pill {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(8, 22, 42, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 22, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #e2e8f0;
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.3px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
+      transition: all 0.2s ease;
+    }
+
+    .glass-pill:hover {
+      background: rgba(19, 48, 88, 0.9);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      list-style: none;
     }
 
-    .ctrl-btn:hover {
-      background: rgba(16, 40, 74, 0.85);
-      border-color: rgba(255, 255, 255, 0.3);
+    .nav-links a,
+    .nav-links button {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
     }
 
-    .ctrl-btn:active {
-      transform: scale(0.97);
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    @media (max-width: 600px) {
-      .controls {
-        bottom: 18px;
-        right: 16px;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(2, 132, 199, 0.45);
+    }
+
+    .mobile-toggle {
+      display: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* ================= LAYOUT & SECTIONS ================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f3d266;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 20px;
+    }
+
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f3d266;
+      box-shadow: 0 0 8px #f3d266;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-cta .btn-primary,
+    .hero-cta .btn-outline {
+      padding: 12px 22px;
+      font-size: 14px;
+    }
+
+    /* Quick Console Panel */
+    .console-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .console-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .console-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .console-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .console-item {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: rgba(4, 13, 26, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .console-item:hover {
+      border-color: var(--border-active);
+      background: rgba(14, 38, 72, 0.7);
+      transform: translateX(3px);
+    }
+
+    .console-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .console-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pill-soon {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-active);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card-btn {
+      width: 100%;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .card-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Ecosystem Banner */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .eco-card {
+      background: linear-gradient(145deg, rgba(11, 27, 52, 0.78), rgba(5, 14, 29, 0.9));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .eco-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .eco-domain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0 48px;
+      margin-top: 32px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* ================= COMING SOON MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #08152b;
+      border: 1px solid var(--border-active);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f3d266;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-box h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .notify-form input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(3, 9, 20, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .notify-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .notify-feedback {
+      font-size: 12px;
+      color: #4ade80;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 0 44px;
       }
-      .ctrl-btn {
-        padding: 7px 12px;
-        font-size: 12px;
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+      .mobile-toggle {
+        display: grid;
+        place-items: center;
+      }
+      .navbar.mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #061124;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px 24px 20px;
+      }
+      .grid-3,
+      .eco-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body>
-  <main class="stage">
-    <div class="video-wrap">
-      <video
-        id="introVideo"
-        src="./video_1.webm"
-        autoplay
-        muted
-        playsinline
-        preload="auto"
-      ></video>
-    </div>
+<body class="intro-lock">
 
-    <div class="controls">
-      <button id="soundBtn" class="ctrl-btn" type="button" aria-label="Bật hoặc tắt âm thanh">
-        <span id="soundText">Bật âm thanh</span>
-      </button>
-      <button id="replayBtn" class="ctrl-btn" type="button" aria-label="Phát lại video" style="display: none;">
-        <span>Phát lại</span>
-      </button>
+  <!-- MÀN HÌNH INTRO LOGO VIDEO -->
+  <div id="introOverlay" class="intro-overlay">
+    <video id="introVideo" src="./video_1.webm" autoplay muted playsinline preload="auto"></video>
+    <div class="intro-controls">
+      <button id="soundBtn" class="glass-pill" type="button">Bật âm thanh</button>
+      <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
     </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">NN</div>
+        <div class="brand-text">
+          <span class="brand-name">NNetwork</span>
+          <span class="brand-sub">Legal &amp; Digital Ecosystem</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#linh-vuc">Lĩnh vực Pháp lý</a></li>
+        <li><a href="#cong-cu">Công cụ Tra cứu</a></li>
+        <li><a href="#he-sinh-thai">Hệ sinh thái</a></li>
+        <li><button type="button" data-feature="Cổng Khách hàng & Hồ sơ Trực tuyến" data-desc="Theo dõi tiến độ xử lý hồ sơ pháp lý, lưu trữ hợp đồng và trao đổi bảo mật với đội ngũ chuyên viên.">Cổng Khách hàng</button></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="replayLogoBtn" class="btn-outline">Xem lại Intro</button>
+        <button type="button" class="btn-primary" data-feature="Đặt lịch Tư vấn Pháp lý" data-desc="Hệ thống tiếp nhận yêu cầu rà soát hợp đồng, tư vấn doanh nghiệp và đặt lịch hẹn trực tuyến đang hoàn thiện hạ tầng.">Gửi yêu cầu</button>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="status-badge">
+          <span class="dot-pulse"></span>
+          <span>Phiên bản vận hành thử nghiệm • Sắp ra mắt chính thức</span>
+        </div>
+        <h1>Hạ tầng <span>Pháp lý Doanh nghiệp</span> &amp; Hệ sinh thái Số NNetwork</h1>
+        <p>
+          Nền tảng kết nối dịch vụ tư vấn pháp lý chuyên sâu, chuẩn hóa hợp đồng thương mại, tuân thủ doanh nghiệp và các giải pháp công nghệ vận hành trong hệ sinh thái NNetwork.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn-primary" data-feature="Tư vấn Pháp lý Doanh nghiệp" data-desc="Dịch vụ rà soát hợp đồng, cấu trúc nội bộ, tuân thủ lao động — thuế và pháp lý dự án đang trong giai đoạn chuẩn bị vận hành.">Khám phá Dịch vụ Pháp lý</button>
+          <a href="#he-sinh-thai" class="btn-outline">Xem Hệ sinh thái NNetwork</a>
+        </div>
+      </div>
+
+      <aside class="console-card">
+        <div class="console-header">
+          <span class="console-title">Phân hệ Chức năng Nhanh</span>
+          <span class="console-tag">Preview v1.0</span>
+        </div>
+        <div class="console-list">
+          <button type="button" class="console-item" data-feature="Soạn thảo & Rà soát Hợp đồng" data-desc="Kho biểu mẫu hợp đồng thương mại, lao động, hợp tác kinh doanh và công cụ kiểm tra rủi ro điều khoản sắp ra mắt.">
+            <div>
+              <strong>Rà soát &amp; Chuẩn hóa Hợp đồng</strong>
+              <span>Phân tích điều khoản, kiểm soát rủi ro giao dịch</span>
+            </div>
+            <span class="pill-soon">Sắp ra mắt</span>
+          </button>
+
+          <button type="button" class="console-item" data-feature="Tra cứu Văn bản & Án lệ Chọn lọc" data-desc="Hệ thống tra cứu nhanh quy định pháp luật doanh nghiệp, thương mại điện tử, cạnh tranh và đầu tư đang được đồng bộ dữ liệu.">
+            <div>
+              <strong>Kho Dữ liệu Văn bản Pháp luật</strong>
+              <span>Hệ thống hóa quy định doanh nghiệp &amp; thương mại</span>
+            </div>
+            <span class="pill-soon">Sắp ra mắt</span>
+          </button>
+
+          <button type="button" class="console-item" data-feature="Trợ lý Pháp lý Nội bộ (Legal Compliance)" data-desc="Giải pháp pháp chế thuê ngoài cho doanh nghiệp vừa và nhỏ, quản trị hồ sơ nội bộ và thủ tục hành chính.">
+            <div>
+              <strong>Pháp chế Doanh nghiệp Thường xuyên</strong>
+              <span>Đồng hành vận hành, thủ tục và tuân thủ</span>
+            </div>
+            <span class="pill-soon">Sắp ra mắt</span>
+          </button>
+
+          <button type="button" class="console-item" data-feature="ND Nexus — Legal Advisory" data-desc="Đơn vị tư vấn pháp lý thành viên trực thuộc hệ sinh thái NNetwork đang hoàn tất quy trình ra mắt.">
+            <div>
+              <strong>ND Nexus Legal Advisory</strong>
+              <span>Thành viên chuyên trách tư vấn pháp lý</span>
+            </div>
+            <span class="pill-soon">Sắp ra mắt</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LĨNH VỰC HOẠT ĐỘNG -->
+    <section id="linh-vuc" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Chuyên môn cốt lõi</div>
+          <h2>Lĩnh vực Pháp lý Trọng tâm</h2>
+        </div>
+        <p class="section-desc">Chọn từng nhóm nghiệp vụ bên dưới để xem thông tin triển khai và nhận thông báo khi mở cổng tiếp nhận hồ sơ.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">01 • CORPORATE</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Pháp lý Doanh nghiệp &amp; Đầu tư</h3>
+            <p>Tư vấn cấu trúc quản trị, điều lệ công ty, thỏa thuận cổ đông, thay đổi đăng ký kinh doanh và thủ tục dự án.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Pháp lý Doanh nghiệp & Đầu tư" data-desc="Phân hệ hỗ trợ thành lập, tái cấu trúc doanh nghiệp và tư vấn thủ tục đầu tư sẽ mở cổng trong đợt phát hành tới.">Xem chi tiết phân hệ</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">02 • CONTRACTS</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Hợp đồng &amp; Giao dịch Thương mại</h3>
+            <p>Soạn thảo, thẩm định hợp đồng mua bán, cung ứng dịch vụ, đại lý, nhượng quyền và xử lý vi phạm nghĩa vụ.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Hợp đồng & Giao dịch Thương mại" data-desc="Cổng gửi file hợp đồng cần thẩm định trực tuyến và bộ quy chuẩn điều khoản an toàn đang được hoàn thiện.">Xem chi tiết phân hệ</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">03 • COMPLIANCE</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Lao động, Thuế &amp; Thương mại Điện tử</h3>
+            <p>Xây dựng nội quy lao động, hợp đồng nhân sự, tuân thủ quy định sàn thương mại điện tử và cạnh tranh lành mạnh.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Lao động, Thuế & Thương mại Điện tử" data-desc="Bộ công cụ rà soát tuân thủ nội bộ dành cho doanh nghiệp vận hành số và thương mại điện tử sắp ra mắt.">Xem chi tiết phân hệ</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- CÔNG CỤ & TIỆN ÍCH -->
+    <section id="cong-cu" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Tiện ích số</div>
+          <h2>Công cụ Pháp lý Trực tuyến</h2>
+        </div>
+        <p class="section-desc">Các công cụ hỗ trợ tính toán, kiểm tra biểu mẫu và tra cứu thời hiệu đang được tích hợp trực tiếp trên nền tảng.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TOOL 01</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Bộ Kiểm tra Rủi ro Hợp đồng</h3>
+            <p>Checklist tự động đối chiếu các điều khoản phạt vi phạm, bồi thường thiệt hại, bất khả kháng và thẩm quyền giải quyết tranh chấp.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Công cụ Kiểm tra Rủi ro Hợp đồng" data-desc="Tính năng rà soát điều khoản tự động theo danh mục kiểm tra pháp lý chuẩn đang trong giai đoạn thử nghiệm nội bộ.">Mở công cụ</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TOOL 02</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Tính Án phí, Lãi suất &amp; Thời hiệu</h3>
+            <p>Công cụ ước tính tạm ứng án phí dân sự/kinh doanh thương mại, lãi chậm trả theo Bộ luật Dân sự và mốc thời hiệu khởi kiện.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Công cụ Tính Án phí & Thời hiệu" data-desc="Bộ tính toán nhanh nghĩa vụ tài chính và thời hiệu tố tụng theo quy định hiện hành sẽ sớm được kích hoạt.">Mở công cụ</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TOOL 03</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>Thư viện Biểu mẫu Chuẩn hóa</h3>
+            <p>Tải về các mẫu biên bản làm việc, thông báo yêu cầu thực hiện nghĩa vụ, công văn giải trình và hồ sơ nội bộ doanh nghiệp.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Thư viện Biểu mẫu Pháp lý" data-desc="Kho biểu mẫu chuẩn định dạng văn bản hành chính — pháp lý đang được biên tập và kiểm duyệt trước khi phát hành.">Mở công cụ</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- HỆ SINH THÁI NNETWORK -->
+    <section id="he-sinh-thai" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Cấu trúc mạng lưới</div>
+          <h2>Hệ sinh thái NNetwork</h2>
+        </div>
+        <p class="section-desc">Các đơn vị thành viên và dự án công nghệ vận hành đồng bộ trên hạ tầng tên miền nnetwork.site.</p>
+      </div>
+
+      <div class="eco-grid">
+        <article class="eco-card">
+          <div>
+            <div class="eco-meta">
+              <span class="eco-domain">ndnexus.nnetwork.site</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>ND Nexus — Legal Advisory</h3>
+            <p>Thương hiệu tư vấn pháp lý thành viên thuộc NNetwork, tập trung vào giải pháp pháp lý thực tiễn, rà soát giao dịch và hỗ trợ quản trị rủi ro cho doanh nghiệp.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="ND Nexus — Legal Advisory" data-desc="Trang thông tin chuyên biệt của ND Nexus (Member of NNetwork) đang được hoàn thiện giao diện và danh mục dịch vụ.">Truy cập phân khu</button>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-meta">
+              <span class="eco-domain">apps.nnetwork.site</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <h3>NNetwork Digital &amp; Web Solutions</h3>
+            <p>Phân khu phát triển nền tảng web tương tác, thiệp mời điện tử sự kiện, hệ thống quản lý biểu mẫu và giải pháp số hóa quy trình vận hành.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="NNetwork Digital & Web Solutions" data-desc="Cổng tổng hợp các sản phẩm web tương tác và tiện ích số của NNetwork sẽ sớm đi vào hoạt động.">Truy cập phân khu</button>
+        </article>
+      </div>
+    </section>
   </main>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 NNetwork Ecosystem. Hạ tầng pháp lý &amp; giải pháp số.</div>
+      <div>Tên miền chính thức: nnetwork.site</div>
+    </div>
+  </footer>
+
+  <!-- MODAL THÔNG BÁO SẮP RA MẮT -->
+  <div id="comingSoonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <span class="modal-badge">Sắp ra mắt • Coming Soon</span>
+      <h3 id="modalTitle">Tính năng đang được hoàn thiện</h3>
+      <p id="modalDesc">Phân hệ này hiện đang trong giai đoạn hoàn tất dữ liệu và kiểm thử vận hành trên hệ thống NNetwork.</p>
+
+      <form id="notifyForm" class="notify-form">
+        <input type="email" id="notifyEmail" placeholder="Nhập email nhận thông báo ra mắt..." required />
+        <button type="submit" class="btn-primary">Đăng ký</button>
+      </form>
+      <div id="notifyFeedback" class="notify-feedback">Đã ghi nhận email. Chúng tôi sẽ thông báo ngay khi phân hệ mở hoạt động.</div>
+
+      <div class="modal-footer">
+        <button type="button" id="closeModalBtn" class="btn-outline">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const video = document.getElementById("introVideo");
+    // ===== XỬ LÝ VIDEO INTRO =====
+    const introOverlay = document.getElementById("introOverlay");
+    const introVideo = document.getElementById("introVideo");
     const soundBtn = document.getElementById("soundBtn");
-    const soundText = document.getElementById("soundText");
-    const replayBtn = document.getElementById("replayBtn");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const replayLogoBtn = document.getElementById("replayLogoBtn");
 
-    video.addEventListener("loadeddata", () => {
-      video.classList.add("ready");
-      video.play().catch(() => {});
-    });
-
-    // Hiển thị ngay nếu trình duyệt đã cache sẵn
-    if (video.readyState >= 2) {
-      video.classList.add("ready");
+    function closeIntro() {
+      introOverlay.classList.add("hidden");
+      document.body.classList.remove("intro-lock");
+      introVideo.pause();
     }
 
+    function openIntro() {
+      introOverlay.classList.remove("hidden");
+      document.body.classList.add("intro-lock");
+      introVideo.currentTime = 0;
+      introVideo.play().catch(() => {});
+    }
+
+    introVideo.addEventListener("ended", closeIntro);
+    introVideo.addEventListener("error", closeIntro);
+    skipIntroBtn.addEventListener("click", closeIntro);
+    replayLogoBtn.addEventListener("click", openIntro);
+
     soundBtn.addEventListener("click", () => {
-      video.muted = !video.muted;
-      if (!video.muted) {
-        soundText.textContent = "Tắt âm thanh";
-        if (video.paused) {
-          video.play().catch(() => {});
-        }
-      } else {
-        soundText.textContent = "Bật âm thanh";
+      introVideo.muted = !introVideo.muted;
+      soundBtn.textContent = introVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+      if (!introVideo.muted && introVideo.paused) {
+        introVideo.play().catch(() => {});
       }
     });
 
-    video.addEventListener("ended", () => {
-      // Giữ nguyên khung hình logo cuối cùng và hiện nút Phát lại
-      replayBtn.style.display = "inline-flex";
+    // ===== MENU MOBILE =====
+    const navbar = document.getElementById("navbar");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      navbar.classList.toggle("mobile-open");
     });
 
-    replayBtn.addEventListener("click", () => {
-      replayBtn.style.display = "none";
-      video.currentTime = 0;
-      video.play().catch(() => {});
+    // ===== MODAL SẮP RA MẮT =====
+    const modal = document.getElementById("comingSoonModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const notifyForm = document.getElementById("notifyForm");
+    const notifyEmail = document.getElementById("notifyEmail");
+    const notifyFeedback = document.getElementById("notifyFeedback");
+
+    document.querySelectorAll("[data-feature]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        navbar.classList.remove("mobile-open");
+        modalTitle.textContent = trigger.getAttribute("data-feature") + " — Sắp ra mắt";
+        modalDesc.textContent = trigger.getAttribute("data-desc") || "Tính năng đang được hoàn thiện và sẽ sớm ra mắt trên hệ thống NNetwork.";
+        notifyFeedback.style.display = "none";
+        notifyEmail.value = "";
+        modal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    notifyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!notifyEmail.value.trim()) return;
+      notifyFeedback.style.display = "block";
+      notifyEmail.value = "";
     });
   </script>
 </body>
