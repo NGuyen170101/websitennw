@@ -9,19 +9,22 @@
     :root {
       --bg-deep: #030914;
       --bg-surface: #071326;
-      --bg-card: rgba(11, 27, 52, 0.65);
+      --bg-card: rgba(11, 27, 52, 0.62);
       --bg-glass: rgba(7, 19, 38, 0.78);
       --border-subtle: rgba(148, 185, 255, 0.14);
-      --border-active: rgba(56, 189, 248, 0.45);
+      --border-active: rgba(56, 189, 248, 0.48);
       --accent: #38bdf8;
+      --accent-2: #818cf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -41,11 +44,12 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(14, 116, 144, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(30, 58, 138, 0.22), transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.15), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(2, 132, 199, 0.1), transparent 50%),
         var(--bg-deep);
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.62;
       text-wrap: pretty;
     }
 
@@ -66,12 +70,13 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at center, #08182e 0%, #030914 100%);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      transition: opacity 0.7s var(--ease-out-expo), visibility 0.7s ease, transform 0.7s var(--ease-out-expo);
     }
 
     .intro-overlay.hidden {
       opacity: 0;
       visibility: hidden;
+      transform: scale(1.03);
       pointer-events: none;
     }
 
@@ -84,19 +89,62 @@
       display: block;
     }
 
+    .audio-hint-banner {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(8, 22, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      animation: floatHint 2.6s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .audio-hint-banner.hidden {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      pointer-events: none;
+    }
+
+    .audio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -3px); }
+    }
+
     .intro-controls {
       position: fixed;
       bottom: 24px;
       right: 24px;
       display: flex;
       gap: 10px;
-      z-index: 10000;
+      z-index: 10001;
     }
 
     .glass-pill {
       appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(8, 22, 42, 0.72);
+      background: rgba(8, 22, 42, 0.74);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #e2e8f0;
@@ -106,13 +154,18 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .glass-pill:hover {
       background: rgba(19, 48, 88, 0.92);
       border-color: var(--accent);
       color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .glass-pill:active {
+      transform: scale(0.96);
     }
 
     /* ================= NAVBAR ================= */
@@ -121,9 +174,15 @@
       top: 0;
       z-index: 100;
       background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(5, 14, 29, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .nav-container {
@@ -155,6 +214,12 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
       display: block;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .brand:hover .brand-logo-img {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
     }
 
     .brand-text {
@@ -187,6 +252,7 @@
 
     .nav-links a,
     .nav-links button {
+      position: relative;
       appearance: none;
       background: transparent;
       border: none;
@@ -231,12 +297,17 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
@@ -255,12 +326,17 @@
       justify-content: center;
       white-space: nowrap;
       box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(2, 132, 199, 0.45);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
     }
 
     .mobile-toggle {
@@ -275,6 +351,23 @@
       font-size: 18px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+    }
+
+    .mobile-toggle:active {
+      transform: scale(0.94);
+    }
+
+    /* ================= SCROLL REVEAL ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= LAYOUT & SECTIONS ================= */
@@ -313,8 +406,15 @@
       height: 7px;
       border-radius: 50%;
       background: #f3d266;
-      box-shadow: 0 0 8px #f3d266;
+      box-shadow: 0 0 0 0 rgba(243, 210, 102, 0.7);
       flex-shrink: 0;
+      animation: pulseGold 2.2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(243, 210, 102, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(243, 210, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(243, 210, 102, 0); }
     }
 
     .hero h1 {
@@ -326,9 +426,16 @@
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shimmerGradient 6s linear infinite;
+    }
+
+    @keyframes shimmerGradient {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
 
     .hero p {
@@ -353,6 +460,7 @@
 
     /* Quick Console Panel */
     .console-card {
+      position: relative;
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -360,6 +468,12 @@
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .console-card:hover {
+      border-color: rgba(148, 185, 255, 0.26);
+      box-shadow: 0 24px 58px rgba(2, 132, 199, 0.14);
     }
 
     .console-header {
@@ -412,13 +526,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      transition: all 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease, background 0.2s ease;
     }
 
     .console-item:hover {
       border-color: var(--border-active);
-      background: rgba(14, 38, 72, 0.72);
-      transform: translateX(3px);
+      background: rgba(14, 38, 72, 0.74);
+      transform: translateX(4px);
+    }
+
+    .console-item:active {
+      transform: translateX(2px) scale(0.99);
     }
 
     .console-item-text {
@@ -451,6 +569,15 @@
       background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .console-item:hover .pill-soon,
+    .card:hover .pill-soon,
+    .eco-card:hover .pill-soon {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.12);
     }
 
     /* Section Styling */
@@ -498,8 +625,10 @@
     }
 
     .card {
+      position: relative;
       background: var(--bg-card);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -507,12 +636,28 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.11), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--border-active);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.14);
     }
 
     .card-top {
@@ -543,11 +688,13 @@
 
     .card p {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-muted);
     }
 
     .card-btn {
+      position: relative;
+      z-index: 1;
       width: 100%;
       appearance: none;
       background: rgba(255, 255, 255, 0.05);
@@ -559,13 +706,18 @@
       padding: 10px 14px;
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .card-btn:hover {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .card-btn:active {
+      transform: scale(0.98);
     }
 
     /* Ecosystem Banner */
@@ -576,7 +728,10 @@
     }
 
     .eco-card {
-      background: linear-gradient(145deg, rgba(11, 27, 52, 0.78), rgba(5, 14, 29, 0.9));
+      position: relative;
+      background: linear-gradient(145deg, rgba(11, 27, 52, 0.82), rgba(5, 14, 29, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 26px;
@@ -584,6 +739,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 22px;
+      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-active);
+      box-shadow: 0 20px 44px rgba(2, 132, 199, 0.15);
     }
 
     .eco-meta {
@@ -625,21 +787,21 @@
       font-weight: 500;
     }
 
-    /* ================= COMING SOON MODAL ================= */
+    /* ================= POPUP / MODAL SẮP RA MẮT ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: rgba(2, 6, 15, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.28s var(--ease-out-expo), visibility 0.28s ease;
     }
 
     .modal-backdrop.open {
@@ -648,33 +810,71 @@
     }
 
     .modal-box {
+      position: relative;
       width: 100%;
-      max-width: 460px;
-      background: #08152b;
-      border: 1px solid var(--border-active);
-      border-radius: 20px;
+      max-width: 468px;
+      background: linear-gradient(165deg, rgba(13, 30, 58, 0.96) 0%, rgba(6, 15, 31, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transform: translateY(12px) scale(0.98);
-      transition: transform 0.22s ease;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      transition:
+        opacity 0.28s var(--ease-out-expo),
+        transform 0.36s var(--ease-spring);
     }
 
     .modal-backdrop.open .modal-box {
+      opacity: 1;
       transform: translateY(0) scale(1);
     }
 
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .modal-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       color: #f3d266;
       background: var(--gold-soft);
       border: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 14px;
+    }
+
+    .modal-close-x {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-x:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      transform: rotate(90deg);
     }
 
     .modal-box h3 {
@@ -685,7 +885,7 @@
 
     .modal-box p {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-muted);
       margin-bottom: 18px;
     }
@@ -693,36 +893,49 @@
     .notify-form {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .notify-form input {
       flex: 1;
       min-width: 0;
-      background: rgba(3, 9, 20, 0.8);
+      background: rgba(3, 9, 20, 0.85);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 13px;
+      border-radius: 11px;
+      padding: 10px 14px;
       color: #fff;
       font-family: inherit;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .notify-form input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
     .notify-feedback {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 9px 12px;
+      border-radius: 10px;
       margin-bottom: 14px;
       display: none;
+      animation: fadeSlideIn 0.25s var(--ease-out-expo);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
+      margin-top: 4px;
     }
 
     /* ================= RESPONSIVE ================= */
@@ -760,9 +973,11 @@
         top: 68px;
         left: 0;
         right: 0;
-        background: #061124;
+        background: rgba(6, 17, 36, 0.96);
+        backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--border-subtle);
         padding: 14px 20px 20px;
+        animation: fadeSlideIn 0.22s var(--ease-out-expo);
       }
       .status-badge {
         border-radius: 12px;
@@ -772,16 +987,38 @@
       .eco-grid {
         grid-template-columns: 1fr;
       }
+      .audio-hint-banner {
+        top: 18px;
+        font-size: 12px;
+        padding: 7px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 <body class="intro-lock">
 
   <!-- MÀN HÌNH INTRO LOGO VIDEO -->
-  <div id="introOverlay" class="intro-overlay">
+  <div id="introOverlay" class="intro-overlay" title="Chạm để bật nhạc">
+    <div id="audioHintBanner" class="audio-hint-banner">
+      <span class="audio-dot"></span>
+      <span id="audioHintText">Chạm vào màn hình để bật nhạc</span>
+    </div>
     <video id="introVideo" src="./video_1.webm" autoplay muted playsinline preload="auto"></video>
     <div class="intro-controls">
-      <button id="soundBtn" class="glass-pill" type="button">Tắt âm thanh</button>
+      <button id="soundBtn" class="glass-pill" type="button">Bật âm thanh</button>
       <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
     </div>
   </div>
@@ -816,7 +1053,7 @@
   <!-- HERO SECTION -->
   <main class="container">
     <section class="hero">
-      <div>
+      <div class="reveal is-visible">
         <div class="status-badge">
           <span class="dot-pulse"></span>
           <span>Phiên bản vận hành thử nghiệm • Sắp ra mắt chính thức</span>
@@ -831,7 +1068,7 @@
         </div>
       </div>
 
-      <aside class="console-card">
+      <aside class="console-card reveal is-visible" style="transition-delay: 0.1s;">
         <div class="console-header">
           <span class="console-title">Phân hệ Chức năng Nhanh</span>
           <span class="console-tag">Preview v1.0</span>
@@ -874,7 +1111,7 @@
 
     <!-- LĨNH VỰC HOẠT ĐỘNG -->
     <section id="linh-vuc" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <div class="section-kicker">Chuyên môn cốt lõi</div>
           <h2>Lĩnh vực Pháp lý Trọng tâm</h2>
@@ -883,7 +1120,7 @@
       </div>
 
       <div class="grid-3">
-        <article class="card">
+        <article class="card reveal">
           <div>
             <div class="card-top">
               <span class="card-code">01 • CORPORATE</span>
@@ -895,7 +1132,7 @@
           <button type="button" class="card-btn" data-feature="Pháp lý Doanh nghiệp & Đầu tư" data-desc="Phân hệ hỗ trợ thành lập, tái cấu trúc doanh nghiệp và tư vấn thủ tục đầu tư sẽ mở cổng trong đợt phát hành tới.">Xem chi tiết phân hệ</button>
         </article>
 
-        <article class="card">
+        <article class="card reveal" style="transition-delay: 0.08s;">
           <div>
             <div class="card-top">
               <span class="card-code">02 • CONTRACTS</span>
@@ -907,7 +1144,7 @@
           <button type="button" class="card-btn" data-feature="Hợp đồng & Giao dịch Thương mại" data-desc="Cổng gửi file hợp đồng cần thẩm định trực tuyến và bộ quy chuẩn điều khoản an toàn đang được hoàn thiện.">Xem chi tiết phân hệ</button>
         </article>
 
-        <article class="card">
+        <article class="card reveal" style="transition-delay: 0.16s;">
           <div>
             <div class="card-top">
               <span class="card-code">03 • COMPLIANCE</span>
@@ -923,7 +1160,7 @@
 
     <!-- CÔNG CỤ & TIỆN ÍCH -->
     <section id="cong-cu" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <div class="section-kicker">Tiện ích số</div>
           <h2>Công cụ Pháp lý Trực tuyến</h2>
@@ -932,7 +1169,7 @@
       </div>
 
       <div class="grid-3">
-        <article class="card">
+        <article class="card reveal">
           <div>
             <div class="card-top">
               <span class="card-code">TOOL 01</span>
@@ -944,7 +1181,7 @@
           <button type="button" class="card-btn" data-feature="Công cụ Kiểm tra Rủi ro Hợp đồng" data-desc="Tính năng rà soát điều khoản tự động theo danh mục kiểm tra pháp lý chuẩn đang trong giai đoạn thử nghiệm nội bộ.">Mở công cụ</button>
         </article>
 
-        <article class="card">
+        <article class="card reveal" style="transition-delay: 0.08s;">
           <div>
             <div class="card-top">
               <span class="card-code">TOOL 02</span>
@@ -956,7 +1193,7 @@
           <button type="button" class="card-btn" data-feature="Công cụ Tính Án phí & Thời hiệu" data-desc="Bộ tính toán nhanh nghĩa vụ tài chính và thời hiệu tố tụng theo quy định hiện hành sẽ sớm được kích hoạt.">Mở công cụ</button>
         </article>
 
-        <article class="card">
+        <article class="card reveal" style="transition-delay: 0.16s;">
           <div>
             <div class="card-top">
               <span class="card-code">TOOL 03</span>
@@ -972,7 +1209,7 @@
 
     <!-- HỆ SINH THÁI NNETWORK -->
     <section id="he-sinh-thai" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <div class="section-kicker">Cấu trúc mạng lưới</div>
           <h2>Hệ sinh thái NNetwork</h2>
@@ -981,7 +1218,7 @@
       </div>
 
       <div class="eco-grid">
-        <article class="eco-card">
+        <article class="eco-card reveal">
           <div>
             <div class="eco-meta">
               <span class="eco-domain">ndnexus.nnetwork.site</span>
@@ -993,7 +1230,7 @@
           <button type="button" class="card-btn" data-feature="ND Nexus — Legal Advisory" data-desc="Trang thông tin chuyên biệt của ND Nexus (Member of NNetwork) đang được hoàn thiện giao diện và danh mục dịch vụ.">Truy cập phân khu</button>
         </article>
 
-        <article class="eco-card">
+        <article class="eco-card reveal" style="transition-delay: 0.1s;">
           <div>
             <div class="eco-meta">
               <span class="eco-domain">apps.nnetwork.site</span>
@@ -1011,15 +1248,18 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div class="footer-copy">copyright by LeTrongNguyen</div>
+      <div class="footer-copy">Copyright by LeTrongNguyen</div>
       <div>© 2026 NNetwork Ecosystem • nnetwork.site</div>
     </div>
   </footer>
 
-  <!-- MODAL THÔNG BÁO SẮP RA MẮT -->
+  <!-- POPUP THÔNG BÁO SẮP RA MẮT -->
   <div id="comingSoonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <span class="modal-badge">Sắp ra mắt • Coming Soon</span>
+      <div class="modal-header-row">
+        <span class="modal-badge">Sắp ra mắt • Coming Soon</span>
+        <button type="button" id="modalCloseX" class="modal-close-x" aria-label="Đóng thông báo">✕</button>
+      </div>
       <h3 id="modalTitle">Tính năng đang được hoàn thiện</h3>
       <p id="modalDesc">Phân hệ này hiện đang trong giai đoạn hoàn tất dữ liệu và kiểm thử vận hành trên hệ thống NNetwork.</p>
 
@@ -1036,35 +1276,51 @@
   </div>
 
   <script>
-    // ===== XỬ LÝ VIDEO INTRO & MẶC ĐỊNH BẬT NHẠC KHI ẤN =====
+    // ===== XỬ LÝ VIDEO INTRO & BẬT NHẠC KHI ẤN =====
     const introOverlay = document.getElementById("introOverlay");
     const introVideo = document.getElementById("introVideo");
     const soundBtn = document.getElementById("soundBtn");
     const skipIntroBtn = document.getElementById("skipIntroBtn");
     const replayLogoBtn = document.getElementById("replayLogoBtn");
+    const audioHintBanner = document.getElementById("audioHintBanner");
+    const audioHintText = document.getElementById("audioHintText");
 
-    function syncSoundButton() {
+    let userUnlockedAudio = false;
+
+    function syncAudioUI() {
       soundBtn.textContent = introVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
-    }
-
-    function enableSoundOnInteraction() {
-      if (introVideo.muted) {
-        introVideo.muted = false;
-        syncSoundButton();
-        if (introVideo.paused) {
-          introVideo.play().catch(() => {});
-        }
+      if (!introVideo.muted && userUnlockedAudio) {
+        audioHintBanner.classList.add("hidden");
+      } else if (introVideo.muted && !introOverlay.classList.contains("hidden")) {
+        audioHintText.textContent = "Chạm vào màn hình để bật nhạc";
+        audioHintBanner.classList.remove("hidden");
       }
     }
 
-    // Khi người dùng ấn vào overlay intro hoặc video, mặc định bật nhạc ngay
+    function turnOnMusic() {
+      userUnlockedAudio = true;
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      syncAudioUI();
+      if (introVideo.paused) {
+        introVideo.play().catch(() => {});
+      }
+    }
+
+    // Thử phát tự động (trình duyệt hiện đại thường yêu cầu muted ở lần tải đầu, nên chạm/ấn bất kỳ đâu trên intro sẽ bật nhạc ngay)
+    introVideo.play().catch(() => {});
+
+    // Chạm hoặc ấn vào màn hình intro (trừ nút bấm) sẽ mặc định bật nhạc ngay
     introOverlay.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
-      enableSoundOnInteraction();
+      if (introVideo.muted) {
+        turnOnMusic();
+      }
     });
 
     function closeIntro() {
       introOverlay.classList.add("hidden");
+      audioHintBanner.classList.add("hidden");
       document.body.classList.remove("intro-lock");
       introVideo.pause();
     }
@@ -1074,11 +1330,12 @@
       document.body.classList.add("intro-lock");
       introVideo.currentTime = 0;
       introVideo.muted = false;
-      syncSoundButton();
+      userUnlockedAudio = true;
+      syncAudioUI();
       introVideo.play().catch(() => {
-        // Nếu trình duyệt chặn autoplay có tiếng khi chưa tương tác, tự chuyển sang muted để vẫn phát hình
         introVideo.muted = true;
-        syncSoundButton();
+        userUnlockedAudio = false;
+        syncAudioUI();
         introVideo.play().catch(() => {});
       });
     }
@@ -1090,26 +1347,54 @@
 
     soundBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      introVideo.muted = !introVideo.muted;
-      syncSoundButton();
-      if (!introVideo.muted && introVideo.paused) {
-        introVideo.play().catch(() => {});
+      if (introVideo.muted) {
+        turnOnMusic();
+      } else {
+        introVideo.muted = true;
+        syncAudioUI();
       }
     });
 
-    // ===== MENU MOBILE =====
+    // ===== HIỆU ỨNG CUỘN THANH ĐIỀU HƯỚNG & REVEAL =====
     const navbar = document.getElementById("navbar");
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
 
     mobileMenuBtn.addEventListener("click", () => {
       navbar.classList.toggle("mobile-open");
     });
 
-    // ===== MODAL SẮP RA MẮT =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // Hiệu ứng ánh sáng theo vị trí chuột/chạm trên card
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
+    });
+
+    // ===== POPUP SẮP RA MẮT =====
     const modal = document.getElementById("comingSoonModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalCloseX = document.getElementById("modalCloseX");
     const notifyForm = document.getElementById("notifyForm");
     const notifyEmail = document.getElementById("notifyEmail");
     const notifyFeedback = document.getElementById("notifyFeedback");
@@ -1130,6 +1415,7 @@
     }
 
     closeModalBtn.addEventListener("click", closeModal);
+    modalCloseX.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
