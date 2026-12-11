@@ -80,7 +80,7 @@
       pointer-events: none;
     }
 
-    /* ================= INTRO SPLASH VIDEO ================= */
+    /* ================= INTRO SPLASH VIDEO & TAP GATE ================= */
     .intro-overlay {
       position: fixed;
       inset: 0;
@@ -106,7 +106,12 @@
       max-height: 100vh;
       object-fit: contain;
       display: block;
-      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .intro-overlay video.playing {
+      opacity: 1;
     }
 
     .media-shield {
@@ -114,7 +119,90 @@
       inset: 0;
       z-index: 2;
       background: transparent;
-      pointer-events: auto;
+    }
+
+    .enter-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(11, 29, 58, 0.92) 0%, #030914 100%);
+      cursor: pointer;
+      transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s ease;
+    }
+
+    .enter-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-logo-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.28);
+      animation: gateFloat 3s ease-in-out infinite;
+    }
+
+    .gate-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes gateFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .gate-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .gate-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      margin-top: -12px;
+    }
+
+    .gate-btn {
+      appearance: none;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.9), rgba(37, 99, 235, 0.9));
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(2, 132, 199, 0.38);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .gate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.45);
+    }
+
+    .gate-btn:active {
+      transform: scale(0.96);
     }
 
     .intro-controls {
@@ -1003,10 +1091,19 @@
 </head>
 <body class="intro-lock">
 
-  <!-- MÀN HÌNH INTRO LOGO VIDEO -->
+  <!-- MÀN HÌNH INTRO LOGO VIDEO (CHẠM 1 LẦN -> PHÁT CÓ ÂM THANH TỪ 0:00, KHÔNG ĐƠ) -->
   <div id="introOverlay" class="intro-overlay">
-    <video id="introVideo" src="./video_1.webm" autoplay muted playsinline preload="auto"></video>
-    <div id="videoShield" class="media-shield" aria-hidden="true"></div>
+    <div id="enterGate" class="enter-gate">
+      <div class="gate-logo-box">
+        <img src="./logonnw.jpg" alt="Logo NNetwork" draggable="false" />
+      </div>
+      <div class="gate-title">NNetwork</div>
+      <div class="gate-sub">Legal &amp; Digital Ecosystem</div>
+      <button id="enterBtn" class="gate-btn" type="button">Chạm để bắt đầu</button>
+    </div>
+
+    <video id="introVideo" src="./video_1.webm" playsinline preload="auto"></video>
+    <div class="media-shield" aria-hidden="true"></div>
     <div class="intro-controls">
       <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
     </div>
@@ -1277,46 +1374,30 @@
       }
     });
 
-    // ===== XỬ LÝ VIDEO INTRO MƯỢT MÀ, KHÔNG ĐƠ =====
+    // ===== XỬ LÝ VIDEO INTRO: 1 CHẠM PHÁT CÓ TIẾNG NGAY, KHÔNG ĐƠ =====
     const introOverlay = document.getElementById("introOverlay");
+    const enterGate = document.getElementById("enterGate");
     const introVideo = document.getElementById("introVideo");
     const skipIntroBtn = document.getElementById("skipIntroBtn");
     const replayLogoBtn = document.getElementById("replayLogoBtn");
 
-    // 1. Thử phát có tiếng trước; nếu trình duyệt chặn thì lập tức chuyển sang phát muted để video KHÔNG BAO GIỜ bị đơ
-    function startIntroSafely() {
-      introVideo.volume = 1;
+    function playIntroWithSound() {
+      enterGate.classList.add("hidden");
+      introVideo.classList.add("playing");
+      introVideo.currentTime = 0;
       introVideo.muted = false;
+      introVideo.volume = 1;
       const playPromise = introVideo.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
+          // Dự phòng duy nhất nếu thiết bị lỗi giải mã âm thanh
           introVideo.muted = true;
-          introVideo.play().catch(() => {});
+          introVideo.play().catch(closeIntro);
         });
       }
     }
 
-    startIntroSafely();
-
-    // 2. Mở tiếng ngầm ngay khi có thao tác chạm/click đầu tiên (chỉ chạy 1 lần, không ép pause)
-    function unlockAudioOnFirstGesture() {
-      if (!introOverlay.classList.contains("hidden") && introVideo.muted) {
-        introVideo.muted = false;
-        introVideo.volume = 1;
-        if (introVideo.paused && !introVideo.ended) {
-          introVideo.play().catch(() => {});
-        }
-      }
-      window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
-      window.removeEventListener("touchstart", unlockAudioOnFirstGesture);
-      window.removeEventListener("click", unlockAudioOnFirstGesture);
-      window.removeEventListener("keydown", unlockAudioOnFirstGesture);
-    }
-
-    window.addEventListener("pointerdown", unlockAudioOnFirstGesture, { passive: true });
-    window.addEventListener("touchstart", unlockAudioOnFirstGesture, { passive: true });
-    window.addEventListener("click", unlockAudioOnFirstGesture, { passive: true });
-    window.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
+    enterGate.addEventListener("click", playIntroWithSound);
 
     function closeIntro() {
       introOverlay.classList.add("hidden");
@@ -1327,13 +1408,7 @@
     function openIntro() {
       introOverlay.classList.remove("hidden");
       document.body.classList.add("intro-lock");
-      introVideo.currentTime = 0;
-      introVideo.muted = false;
-      introVideo.volume = 1;
-      introVideo.play().catch(() => {
-        introVideo.muted = true;
-        introVideo.play().catch(() => {});
-      });
+      playIntroWithSound();
     }
 
     introVideo.addEventListener("ended", closeIntro);
