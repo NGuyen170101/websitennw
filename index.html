@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NNetwork — Cổng thông tin Hệ sinh thái & Đơn vị Thành viên</title>
-  <meta name="description" content="NNetwork — Hệ sinh thái đa ngành kết nối các đơn vị thành viên: NLaws (Pháp lý), Thương mại Dịch vụ và Công nghệ." />
+  <meta name="description" content="NNetwork — Hệ sinh thái đa ngành kết nối các đơn vị thành viên: NLaws (Pháp lý), Thương mại Dịch vụ, Công nghệ Chuyển đổi số và Logistics Tổng hợp." />
   <style>
     :root {
       --bg-base: #f2f7ff;
@@ -585,7 +585,7 @@
     .hero {
       padding: 68px 0 60px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 42px;
       align-items: center;
     }
@@ -726,7 +726,7 @@
       background: rgba(240, 247, 255, 0.82);
       border: 1px solid rgba(37, 99, 235, 0.12);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 16px;
       color: var(--text-main);
       font-family: inherit;
       cursor: pointer;
@@ -755,7 +755,7 @@
 
     .console-item strong {
       display: block;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.4;
       font-weight: 700;
       color: var(--text-main);
@@ -829,7 +829,14 @@
       max-width: 520px;
     }
 
-    /* Grid Cards with 3D Tilt & Specular Glow */
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      perspective: 1000px;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1172,6 +1179,7 @@
         border-radius: 12px;
         line-height: 1.45;
       }
+      .grid-2,
       .grid-3 {
         grid-template-columns: 1fr;
       }
@@ -1246,7 +1254,7 @@
 
       <div class="nav-actions">
         <button type="button" id="replayLogoBtn" class="btn-outline">Xem lại Intro</button>
-        <button type="button" class="btn-primary" data-feature="Liên hệ Hệ sinh thái NNetwork" data-desc="Cổng tiếp nhận thông tin chung của NNetwork và điều phối yêu cầu đến đúng đơn vị thành viên phụ trách.">Liên hệ</button>
+        <button type="button" class="btn-primary" data-feature="Liên hệ Hệ sinh thái NNetwork" data-desc="Kênh tiếp nhận thông tin chung của NNetwork và điều phối yêu cầu đến đúng đơn vị thành viên phụ trách.">Liên hệ</button>
       </div>
 
       <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Mở menu">☰</button>
@@ -1261,20 +1269,20 @@
           <span class="dot-pulse"></span>
           <span>Cổng thông tin Chính thức • Hệ sinh thái NNetwork</span>
         </div>
-        <h1>NNetwork — <span>Hệ sinh thái Đa ngành</span> &amp; Cổng Kết nối Thành viên</h1>
+        <h1>NNetwork — <span>Hệ sinh thái Đa ngành</span> &amp; Mạng lưới Thành viên</h1>
         <p>
-          Trung tâm định hướng chiến lược, quản trị thương hiệu và kết nối vận hành các đơn vị thành viên chuyên biệt trong ba trụ cột cốt lõi: Pháp lý (NLaws), Thương mại Dịch vụ và Công nghệ.
+          Trung tâm định hướng chiến lược, quản trị thương hiệu và kết nối vận hành các đơn vị thành viên chuyên biệt trong bốn trụ cột cốt lõi: Pháp lý (NLaws), Thương mại Dịch vụ, Công nghệ Chuyển đổi số và Logistics Tổng hợp.
         </p>
         <div class="hero-cta">
-          <a href="#don-vi-thanh-vien" class="btn-primary">Chọn Đơn vị Thành viên</a>
+          <a href="#don-vi-thanh-vien" class="btn-primary">Khám phá Đơn vị Thành viên</a>
           <a href="#ve-nnetwork" class="btn-outline">Tìm hiểu Cấu trúc NNetwork</a>
         </div>
       </div>
 
       <aside class="console-card reveal is-visible" style="transition-delay: 0.12s;">
         <div class="console-header">
-          <span class="console-title">Danh bạ Cổng Thành viên</span>
-          <span class="console-tag">Portal Hub</span>
+          <span class="console-title">Mạng lưới Đơn vị Thành viên</span>
+          <span class="console-tag">Ecosystem</span>
         </div>
         <div class="console-list">
           <button type="button" class="console-item" data-feature="NLaws — Tư vấn Pháp lý (Member of NNetwork)" data-desc="Đơn vị thành viên chuyên trách tư vấn pháp lý doanh nghiệp, hợp đồng thương mại và quản trị rủi ro. Cổng thông tin riêng đang hoàn thiện.">
@@ -1293,10 +1301,18 @@
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
 
-          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ phát triển nền tảng web tương tác, giải pháp số hóa quy trình và hạ tầng ứng dụng cho toàn hệ sinh thái.">
+          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ cung cấp dịch vụ chuyển đổi số, xây dựng nền tảng vận hành, tự động hóa quy trình và hạ tầng ứng dụng cho doanh nghiệp.">
             <div class="console-item-text">
-              <strong>Công nghệ • NNetwork Tech &amp; Digital</strong>
+              <strong>Chuyển đổi số • NNetwork Tech &amp; Digital</strong>
               <span>tech.nnetwork.site</span>
+            </div>
+            <span class="pill-soon">Sắp ra mắt</span>
+          </button>
+
+          <button type="button" class="console-item" data-feature="NNetwork Logistics" data-desc="Đơn vị cung cấp giải pháp logistics tổng hợp, vận tải đa phương thức, quản lý kho bãi và tối ưu chuỗi cung ứng cho doanh nghiệp.">
+            <div class="console-item-text">
+              <strong>Logistics Tổng hợp • NNetwork Logistics</strong>
+              <span>logistics.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
@@ -1308,13 +1324,13 @@
     <section id="don-vi-thanh-vien" class="section">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Cổng điều hướng</div>
+          <div class="section-kicker">Lĩnh vực hoạt động</div>
           <h2>Hệ thống Đơn vị Thành viên</h2>
         </div>
-        <p class="section-desc">Chọn lĩnh vực bạn quan tâm để truy cập trực tiếp vào cổng thông tin của từng đơn vị thành viên thuộc hệ sinh thái NNetwork.</p>
+        <p class="section-desc">Chọn lĩnh vực bạn quan tâm để truy cập trực tiếp vào trang thông tin của từng đơn vị thành viên thuộc hệ sinh thái NNetwork.</p>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-2">
         <article class="card tilt-card reveal">
           <div>
             <div class="card-top">
@@ -1325,10 +1341,10 @@
             <h3>NLaws — Tư vấn Pháp lý</h3>
             <p>Đơn vị tư vấn pháp lý thành viên (Member of NNetwork), cung cấp giải pháp pháp lý doanh nghiệp, rà soát hợp đồng thương mại và quản trị tuân thủ.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="Cổng NLaws — Tư vấn Pháp lý" data-desc="Trang web chuyên biệt của đơn vị thành viên NLaws đang được hoàn thiện giao diện và danh mục dịch vụ pháp lý.">Truy cập cổng NLaws →</button>
+          <button type="button" class="card-btn" data-feature="NLaws — Tư vấn Pháp lý" data-desc="Trang web chuyên biệt của đơn vị thành viên NLaws đang được hoàn thiện giao diện và danh mục dịch vụ pháp lý.">Truy cập NLaws →</button>
         </article>
 
-        <article class="card tilt-card reveal" style="transition-delay: 0.09s;">
+        <article class="card tilt-card reveal" style="transition-delay: 0.08s;">
           <div>
             <div class="card-top">
               <span class="card-code">02 • THƯƠNG MẠI &amp; DỊCH VỤ</span>
@@ -1338,20 +1354,33 @@
             <h3>NNetwork Commerce &amp; Services</h3>
             <p>Khối thương mại và dịch vụ tổng hợp, tập trung kết nối nguồn cung, phát triển dịch vụ hỗ trợ vận hành doanh nghiệp và mở rộng đối tác thị trường.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="Cổng NNetwork Commerce & Services" data-desc="Cổng thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Truy cập cổng Thương mại →</button>
+          <button type="button" class="card-btn" data-feature="NNetwork Commerce & Services" data-desc="Trang thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Truy cập Thương mại &amp; Dịch vụ →</button>
         </article>
 
-        <article class="card tilt-card reveal" style="transition-delay: 0.18s;">
+        <article class="card tilt-card reveal" style="transition-delay: 0.14s;">
           <div>
             <div class="card-top">
-              <span class="card-code">03 • CÔNG NGHỆ</span>
+              <span class="card-code">03 • CHUYỂN ĐỔI SỐ</span>
               <span class="pill-soon">Sắp ra mắt</span>
             </div>
             <span class="card-domain">tech.nnetwork.site</span>
             <h3>NNetwork Technology &amp; Digital</h3>
-            <p>Khối công nghệ phụ trách thiết kế nền tảng web tương tác, thiệp mời điện tử, công cụ tự động hóa và hạ tầng số phục vụ khách hàng và nội bộ.</p>
+            <p>Khối công nghệ cung cấp dịch vụ chuyển đổi số toàn diện, xây dựng hệ thống quản trị, tự động hóa quy trình và phát triển hạ tầng số cho doanh nghiệp.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="Cổng NNetwork Technology & Digital" data-desc="Trang giới thiệu sản phẩm công nghệ, dự án web tương tác và giải pháp số của NNetwork đang được hoàn tất.">Truy cập cổng Công nghệ →</button>
+          <button type="button" class="card-btn" data-feature="NNetwork Technology & Digital" data-desc="Trang giới thiệu giải pháp chuyển đổi số, nền tảng công nghệ và dịch vụ hạ tầng số của NNetwork đang được hoàn tất.">Truy cập Công nghệ &amp; Chuyển đổi số →</button>
+        </article>
+
+        <article class="card tilt-card reveal" style="transition-delay: 0.2s;">
+          <div>
+            <div class="card-top">
+              <span class="card-code">04 • LOGISTICS TỔNG HỢP</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <span class="card-domain">logistics.nnetwork.site</span>
+            <h3>NNetwork Logistics</h3>
+            <p>Khối logistics tổng hợp cung cấp dịch vụ vận tải đa phương thức, quản lý kho bãi, giao nhận hàng hóa và giải pháp tối ưu hóa chuỗi cung ứng.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="NNetwork Logistics" data-desc="Trang thông tin dịch vụ logistics tổng hợp, vận tải và chuỗi cung ứng của NNetwork đang trong giai đoạn chuẩn bị vận hành.">Truy cập Logistics Tổng hợp →</button>
         </article>
       </div>
     </section>
@@ -1383,7 +1412,7 @@
               <span class="card-code">TRỤ CỘT 02</span>
             </div>
             <h3>Liên kết Đa ngành</h3>
-            <p>Tạo chuỗi giá trị khép kín: khách hàng có thể tiếp cận đồng thời giải pháp pháp lý NLaws, thương mại và hạ tầng công nghệ trong cùng một mạng lưới.</p>
+            <p>Tạo chuỗi giá trị khép kín: khách hàng có thể tiếp cận đồng thời giải pháp pháp lý NLaws, thương mại, chuyển đổi số và logistics trong cùng một mạng lưới.</p>
           </div>
         </article>
 
@@ -1415,14 +1444,14 @@
         <span class="modal-badge">Sắp ra mắt • Coming Soon</span>
         <button type="button" id="modalCloseX" class="modal-close-x" aria-label="Đóng thông báo">✕</button>
       </div>
-      <h3 id="modalTitle">Cổng thành viên đang hoàn thiện</h3>
+      <h3 id="modalTitle">Đơn vị thành viên đang hoàn thiện</h3>
       <p id="modalDesc">Trang thông tin của đơn vị thành viên này đang trong giai đoạn hoàn tất dữ liệu và sẽ sớm mở truy cập.</p>
 
       <form id="notifyForm" class="notify-form">
         <input type="email" id="notifyEmail" placeholder="Nhập email nhận thông báo ra mắt..." required />
         <button type="submit" class="btn-primary">Đăng ký</button>
       </form>
-      <div id="notifyFeedback" class="notify-feedback">Đã ghi nhận email. Chúng tôi sẽ thông báo ngay khi cổng thành viên mở hoạt động.</div>
+      <div id="notifyFeedback" class="notify-feedback">Đã ghi nhận email. Chúng tôi sẽ thông báo ngay khi đơn vị thành viên mở hoạt động.</div>
 
       <div class="modal-footer">
         <button type="button" id="closeModalBtn" class="btn-outline">Đóng</button>
@@ -1550,7 +1579,7 @@
       trigger.addEventListener("click", () => {
         navbar.classList.remove("mobile-open");
         modalTitle.textContent = trigger.getAttribute("data-feature") + " — Sắp ra mắt";
-        modalDesc.textContent = trigger.getAttribute("data-desc") || "Cổng thông tin thành viên đang được hoàn thiện và sẽ sớm mở truy cập.";
+        modalDesc.textContent = trigger.getAttribute("data-desc") || "Trang thông tin đơn vị thành viên đang được hoàn thiện và sẽ sớm mở truy cập.";
         notifyFeedback.style.display = "none";
         notifyEmail.value = "";
         modal.classList.add("open");
