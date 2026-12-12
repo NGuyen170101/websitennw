@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NNetwork — Hệ sinh thái Pháp lý & Giải pháp Số</title>
-  <meta name="description" content="NNetwork — Hệ sinh thái tư vấn pháp lý doanh nghiệp, quản trị hợp đồng và giải pháp công nghệ số." />
+  <title>NNetwork — Cổng thông tin Hệ sinh thái & Công ty Thành viên</title>
+  <meta name="description" content="NNetwork — Công ty mẹ vận hành hệ sinh thái đa ngành gồm Pháp lý, Thương mại Dịch vụ và Công nghệ." />
   <style>
     :root {
       --bg-deep: #030914;
@@ -466,7 +466,7 @@
     .hero {
       padding: 68px 0 58px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 40px;
       align-items: center;
     }
@@ -544,7 +544,7 @@
       font-size: 14px;
     }
 
-    /* Quick Console Panel */
+    /* Portal Directory Panel */
     .console-card {
       position: relative;
       background: var(--bg-card);
@@ -604,7 +604,7 @@
       background: rgba(4, 13, 26, 0.68);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 13px 15px;
+      padding: 14px 15px;
       color: var(--text-main);
       font-family: inherit;
       cursor: pointer;
@@ -765,6 +765,18 @@
       white-space: nowrap;
     }
 
+    .card-domain {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
     .card h3 {
       font-size: 18px;
       line-height: 1.38;
@@ -804,51 +816,6 @@
 
     .card-btn:active {
       transform: scale(0.98);
-    }
-
-    /* Ecosystem Banner */
-    .eco-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .eco-card {
-      position: relative;
-      background: linear-gradient(145deg, rgba(11, 27, 52, 0.82), rgba(5, 14, 29, 0.92));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease;
-    }
-
-    .eco-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-active);
-      box-shadow: 0 20px 44px rgba(2, 132, 199, 0.15);
-    }
-
-    .eco-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .eco-domain {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: #7dd3fc;
-      background: rgba(14, 165, 233, 0.12);
-      padding: 4px 10px;
-      border-radius: 6px;
     }
 
     /* Footer */
@@ -1069,8 +1036,7 @@
         border-radius: 12px;
         line-height: 1.45;
       }
-      .grid-3,
-      .eco-grid {
+      .grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -1091,21 +1057,21 @@
 </head>
 <body class="intro-lock">
 
-  <!-- MÀN HÌNH INTRO LOGO VIDEO (CHẠM 1 LẦN -> PHÁT CÓ ÂM THANH TỪ 0:00, KHÔNG ĐƠ) -->
+  <!-- MÀN HÌNH INTRO LOGO VIDEO (1 CHẠM PHÁT CÓ ÂM THANH, KHÔNG ĐƠ) -->
   <div id="introOverlay" class="intro-overlay">
     <div id="enterGate" class="enter-gate">
       <div class="gate-logo-box">
         <img src="./logonnw.jpg" alt="Logo NNetwork" draggable="false" />
       </div>
       <div class="gate-title">NNetwork</div>
-      <div class="gate-sub">Legal &amp; Digital Ecosystem</div>
+      <div class="gate-sub">Parent Holding &amp; Multi-Sector Ecosystem</div>
       <button id="enterBtn" class="gate-btn" type="button">Chạm để bắt đầu</button>
     </div>
 
     <video id="introVideo" src="./video_1.webm" playsinline preload="auto"></video>
     <div class="media-shield" aria-hidden="true"></div>
     <div class="intro-controls">
-      <button id="skipIntroBtn" class="glass-pill" type="button">Vào trang chủ</button>
+      <button id="skipIntroBtn" class="glass-pill" type="button">Vào cổng thông tin</button>
     </div>
   </div>
 
@@ -1119,78 +1085,69 @@
         </div>
         <div class="brand-text">
           <span class="brand-name">NNetwork</span>
-          <span class="brand-sub">Legal &amp; Digital Ecosystem</span>
+          <span class="brand-sub">Multi-Sector Ecosystem</span>
         </div>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#linh-vuc">Lĩnh vực Pháp lý</a></li>
-        <li><a href="#cong-cu">Công cụ Tra cứu</a></li>
-        <li><a href="#he-sinh-thai">Hệ sinh thái</a></li>
-        <li><button type="button" data-feature="Cổng Khách hàng & Hồ sơ Trực tuyến" data-desc="Theo dõi tiến độ xử lý hồ sơ pháp lý, lưu trữ hợp đồng và trao đổi bảo mật với đội ngũ chuyên viên.">Cổng Khách hàng</button></li>
+        <li><a href="#cong-ty-thanh-vien">Công ty Thành viên</a></li>
+        <li><a href="#ve-nnetwork">Mô hình Quản trị</a></li>
+        <li><button type="button" data-feature="Cổng Hợp tác & Đối tác NNetwork" data-desc="Kênh tiếp nhận đề xuất hợp tác chiến lược, liên kết kinh doanh và kết nối trực tiếp với các đơn vị thành viên thuộc NNetwork.">Hợp tác Đối tác</button></li>
       </ul>
 
       <div class="nav-actions">
         <button type="button" id="replayLogoBtn" class="btn-outline">Xem lại Intro</button>
-        <button type="button" class="btn-primary" data-feature="Đặt lịch Tư vấn Pháp lý" data-desc="Hệ thống tiếp nhận yêu cầu rà soát hợp đồng, tư vấn doanh nghiệp và đặt lịch hẹn trực tuyến đang hoàn thiện hạ tầng.">Gửi yêu cầu</button>
+        <button type="button" class="btn-primary" data-feature="Liên hệ Tập đoàn NNetwork" data-desc="Cổng tiếp nhận thông tin chung của công ty mẹ NNetwork và điều phối yêu cầu đến đúng công ty con phụ trách.">Liên hệ</button>
       </div>
 
       <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Mở menu">☰</button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO PORTAL -->
   <main class="container">
     <section class="hero">
       <div class="reveal is-visible">
         <div class="status-badge">
           <span class="dot-pulse"></span>
-          <span>Phiên bản vận hành thử nghiệm • Sắp ra mắt chính thức</span>
+          <span>Cổng thông tin Chính thức • Hệ sinh thái NNetwork</span>
         </div>
-        <h1>Hạ tầng <span>Pháp lý Doanh nghiệp</span> &amp; Hệ sinh thái Số NNetwork</h1>
+        <h1>NNetwork — <span>Công ty Mẹ</span> &amp; Cổng Kết nối Hệ sinh thái Đa ngành</h1>
         <p>
-          Nền tảng kết nối dịch vụ tư vấn pháp lý chuyên sâu, chuẩn hóa hợp đồng thương mại, tuân thủ doanh nghiệp và các giải pháp công nghệ vận hành trong hệ sinh thái NNetwork.
+          Đơn vị định hướng chiến lược, quản trị thương hiệu và kết nối vận hành các công ty thành viên chuyên biệt trong ba trụ cột cốt lõi: Pháp lý, Thương mại Dịch vụ và Công nghệ.
         </p>
         <div class="hero-cta">
-          <button type="button" class="btn-primary" data-feature="Tư vấn Pháp lý Doanh nghiệp" data-desc="Dịch vụ rà soát hợp đồng, cấu trúc nội bộ, tuân thủ lao động — thuế và pháp lý dự án đang trong giai đoạn chuẩn bị vận hành.">Khám phá Dịch vụ Pháp lý</button>
-          <a href="#he-sinh-thai" class="btn-outline">Xem Hệ sinh thái NNetwork</a>
+          <a href="#cong-ty-thanh-vien" class="btn-primary">Chọn Công ty Thành viên</a>
+          <a href="#ve-nnetwork" class="btn-outline">Tìm hiểu Cấu trúc NNetwork</a>
         </div>
       </div>
 
       <aside class="console-card reveal is-visible" style="transition-delay: 0.1s;">
         <div class="console-header">
-          <span class="console-title">Phân hệ Chức năng Nhanh</span>
-          <span class="console-tag">Preview v1.0</span>
+          <span class="console-title">Danh bạ Cổng Thành viên</span>
+          <span class="console-tag">Portal Hub</span>
         </div>
         <div class="console-list">
-          <button type="button" class="console-item" data-feature="Soạn thảo & Rà soát Hợp đồng" data-desc="Kho biểu mẫu hợp đồng thương mại, lao động, hợp tác kinh doanh và công cụ kiểm tra rủi ro điều khoản sắp ra mắt.">
+          <button type="button" class="console-item" data-feature="ND Nexus — Legal Advisory (Member of NNetwork)" data-desc="Công ty thành viên chuyên trách tư vấn pháp lý doanh nghiệp, hợp đồng thương mại và quản trị rủi ro. Cổng thông tin riêng đang hoàn thiện.">
             <div class="console-item-text">
-              <strong>Rà soát &amp; Chuẩn hóa Hợp đồng</strong>
-              <span>Phân tích điều khoản, kiểm soát rủi ro giao dịch</span>
+              <strong>Pháp lý • ND Nexus Legal Advisory</strong>
+              <span>ndnexus.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
 
-          <button type="button" class="console-item" data-feature="Tra cứu Văn bản & Án lệ Chọn lọc" data-desc="Hệ thống tra cứu nhanh quy định pháp luật doanh nghiệp, thương mại điện tử, cạnh tranh và đầu tư đang được đồng bộ dữ liệu.">
+          <button type="button" class="console-item" data-feature="NNetwork Commerce & Services" data-desc="Đơn vị thành viên phụ trách thương mại, phân phối dịch vụ doanh nghiệp và phát triển mạng lưới đối tác thị trường.">
             <div class="console-item-text">
-              <strong>Kho Dữ liệu Văn bản Pháp luật</strong>
-              <span>Hệ thống hóa quy định doanh nghiệp &amp; thương mại</span>
+              <strong>Thương mại &amp; Dịch vụ • NNetwork Commerce</strong>
+              <span>commerce.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
 
-          <button type="button" class="console-item" data-feature="Trợ lý Pháp lý Nội bộ (Legal Compliance)" data-desc="Giải pháp pháp chế thuê ngoài cho doanh nghiệp vừa và nhỏ, quản trị hồ sơ nội bộ và thủ tục hành chính.">
+          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ phát triển nền tảng web tương tác, giải pháp số hóa quy trình và hạ tầng ứng dụng cho toàn hệ sinh thái.">
             <div class="console-item-text">
-              <strong>Pháp chế Doanh nghiệp Thường xuyên</strong>
-              <span>Đồng hành vận hành, thủ tục và tuân thủ</span>
-            </div>
-            <span class="pill-soon">Sắp ra mắt</span>
-          </button>
-
-          <button type="button" class="console-item" data-feature="ND Nexus — Legal Advisory" data-desc="Đơn vị tư vấn pháp lý thành viên trực thuộc hệ sinh thái NNetwork đang hoàn tất quy trình ra mắt.">
-            <div class="console-item-text">
-              <strong>ND Nexus Legal Advisory</strong>
-              <span>Thành viên chuyên trách tư vấn pháp lý</span>
+              <strong>Công nghệ • NNetwork Tech &amp; Digital</strong>
+              <span>tech.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
@@ -1198,137 +1155,97 @@
       </aside>
     </section>
 
-    <!-- LĨNH VỰC HOẠT ĐỘNG -->
-    <section id="linh-vuc" class="section">
+    <!-- CÁC CÔNG TY THÀNH VIÊN -->
+    <section id="cong-ty-thanh-vien" class="section">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Chuyên môn cốt lõi</div>
-          <h2>Lĩnh vực Pháp lý Trọng tâm</h2>
+          <div class="section-kicker">Cổng điều hướng</div>
+          <h2>Hệ thống Công ty Thành viên</h2>
         </div>
-        <p class="section-desc">Chọn từng nhóm nghiệp vụ bên dưới để xem thông tin triển khai và nhận thông báo khi mở cổng tiếp nhận hồ sơ.</p>
+        <p class="section-desc">Chọn lĩnh vực bạn quan tâm để truy cập trực tiếp vào cổng thông tin của từng công ty con thuộc hệ sinh thái NNetwork.</p>
       </div>
 
       <div class="grid-3">
         <article class="card reveal">
           <div>
             <div class="card-top">
-              <span class="card-code">01 • CORPORATE</span>
+              <span class="card-code">01 • PHÁP LÝ</span>
               <span class="pill-soon">Sắp ra mắt</span>
             </div>
-            <h3>Pháp lý Doanh nghiệp &amp; Đầu tư</h3>
-            <p>Tư vấn cấu trúc quản trị, điều lệ công ty, thỏa thuận cổ đông, thay đổi đăng ký kinh doanh và thủ tục dự án.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Pháp lý Doanh nghiệp & Đầu tư" data-desc="Phân hệ hỗ trợ thành lập, tái cấu trúc doanh nghiệp và tư vấn thủ tục đầu tư sẽ mở cổng trong đợt phát hành tới.">Xem chi tiết phân hệ</button>
-        </article>
-
-        <article class="card reveal" style="transition-delay: 0.08s;">
-          <div>
-            <div class="card-top">
-              <span class="card-code">02 • CONTRACTS</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
-            <h3>Hợp đồng &amp; Giao dịch Thương mại</h3>
-            <p>Soạn thảo, thẩm định hợp đồng mua bán, cung ứng dịch vụ, đại lý, nhượng quyền và xử lý vi phạm nghĩa vụ.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Hợp đồng & Giao dịch Thương mại" data-desc="Cổng gửi file hợp đồng cần thẩm định trực tuyến và bộ quy chuẩn điều khoản an toàn đang được hoàn thiện.">Xem chi tiết phân hệ</button>
-        </article>
-
-        <article class="card reveal" style="transition-delay: 0.16s;">
-          <div>
-            <div class="card-top">
-              <span class="card-code">03 • COMPLIANCE</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
-            <h3>Lao động, Thuế &amp; Thương mại Điện tử</h3>
-            <p>Xây dựng nội quy lao động, hợp đồng nhân sự, tuân thủ quy định sàn thương mại điện tử và cạnh tranh lành mạnh.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Lao động, Thuế & Thương mại Điện tử" data-desc="Bộ công cụ rà soát tuân thủ nội bộ dành cho doanh nghiệp vận hành số và thương mại điện tử sắp ra mắt.">Xem chi tiết phân hệ</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- CÔNG CỤ & TIỆN ÍCH -->
-    <section id="cong-cu" class="section">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker">Tiện ích số</div>
-          <h2>Công cụ Pháp lý Trực tuyến</h2>
-        </div>
-        <p class="section-desc">Các công cụ hỗ trợ tính toán, kiểm tra biểu mẫu và tra cứu thời hiệu đang được tích hợp trực tiếp trên nền tảng.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <div>
-            <div class="card-top">
-              <span class="card-code">TOOL 01</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
-            <h3>Bộ Kiểm tra Rủi ro Hợp đồng</h3>
-            <p>Checklist tự động đối chiếu các điều khoản phạt vi phạm, bồi thường thiệt hại, bất khả kháng và thẩm quyền giải quyết tranh chấp.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Công cụ Kiểm tra Rủi ro Hợp đồng" data-desc="Tính năng rà soát điều khoản tự động theo danh mục kiểm tra pháp lý chuẩn đang trong giai đoạn thử nghiệm nội bộ.">Mở công cụ</button>
-        </article>
-
-        <article class="card reveal" style="transition-delay: 0.08s;">
-          <div>
-            <div class="card-top">
-              <span class="card-code">TOOL 02</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
-            <h3>Tính Án phí, Lãi suất &amp; Thời hiệu</h3>
-            <p>Công cụ ước tính tạm ứng án phí dân sự/kinh doanh thương mại, lãi chậm trả theo Bộ luật Dân sự và mốc thời hiệu khởi kiện.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Công cụ Tính Án phí & Thời hiệu" data-desc="Bộ tính toán nhanh nghĩa vụ tài chính và thời hiệu tố tụng theo quy định hiện hành sẽ sớm được kích hoạt.">Mở công cụ</button>
-        </article>
-
-        <article class="card reveal" style="transition-delay: 0.16s;">
-          <div>
-            <div class="card-top">
-              <span class="card-code">TOOL 03</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
-            <h3>Thư viện Biểu mẫu Chuẩn hóa</h3>
-            <p>Tải về các mẫu biên bản làm việc, thông báo yêu cầu thực hiện nghĩa vụ, công văn giải trình và hồ sơ nội bộ doanh nghiệp.</p>
-          </div>
-          <button type="button" class="card-btn" data-feature="Thư viện Biểu mẫu Pháp lý" data-desc="Kho biểu mẫu chuẩn định dạng văn bản hành chính — pháp lý đang được biên tập và kiểm duyệt trước khi phát hành.">Mở công cụ</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- HỆ SINH THÁI NNETWORK -->
-    <section id="he-sinh-thai" class="section">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker">Cấu trúc mạng lưới</div>
-          <h2>Hệ sinh thái NNetwork</h2>
-        </div>
-        <p class="section-desc">Các đơn vị thành viên và dự án công nghệ vận hành đồng bộ trên hạ tầng tên miền nnetwork.site.</p>
-      </div>
-
-      <div class="eco-grid">
-        <article class="eco-card reveal">
-          <div>
-            <div class="eco-meta">
-              <span class="eco-domain">ndnexus.nnetwork.site</span>
-              <span class="pill-soon">Sắp ra mắt</span>
-            </div>
+            <span class="card-domain">ndnexus.nnetwork.site</span>
             <h3>ND Nexus — Legal Advisory</h3>
-            <p>Thương hiệu tư vấn pháp lý thành viên thuộc NNetwork, tập trung vào giải pháp pháp lý thực tiễn, rà soát giao dịch và hỗ trợ quản trị rủi ro cho doanh nghiệp.</p>
+            <p>Đơn vị tư vấn pháp lý thành viên (Member of NNetwork), cung cấp giải pháp pháp lý doanh nghiệp, rà soát hợp đồng thương mại và quản trị tuân thủ.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="ND Nexus — Legal Advisory" data-desc="Trang thông tin chuyên biệt của ND Nexus (Member of NNetwork) đang được hoàn thiện giao diện và danh mục dịch vụ.">Truy cập phân khu</button>
+          <button type="button" class="card-btn" data-feature="Cổng ND Nexus — Legal Advisory" data-desc="Trang web chuyên biệt của công ty thành viên ND Nexus đang được hoàn thiện giao diện và danh mục dịch vụ pháp lý.">Truy cập cổng Pháp lý →</button>
         </article>
 
-        <article class="eco-card reveal" style="transition-delay: 0.1s;">
+        <article class="card reveal" style="transition-delay: 0.08s;">
           <div>
-            <div class="eco-meta">
-              <span class="eco-domain">apps.nnetwork.site</span>
+            <div class="card-top">
+              <span class="card-code">02 • THƯƠNG MẠI &amp; DỊCH VỤ</span>
               <span class="pill-soon">Sắp ra mắt</span>
             </div>
-            <h3>NNetwork Digital &amp; Web Solutions</h3>
-            <p>Phân khu phát triển nền tảng web tương tác, thiệp mời điện tử sự kiện, hệ thống quản lý biểu mẫu và giải pháp số hóa quy trình vận hành.</p>
+            <span class="card-domain">commerce.nnetwork.site</span>
+            <h3>NNetwork Commerce &amp; Services</h3>
+            <p>Khối thương mại và dịch vụ tổng hợp, tập trung kết nối nguồn cung, phát triển dịch vụ hỗ trợ vận hành doanh nghiệp và mở rộng đối tác thị trường.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="NNetwork Digital & Web Solutions" data-desc="Cổng tổng hợp các sản phẩm web tương tác và tiện ích số của NNetwork sẽ sớm đi vào hoạt động.">Truy cập phân khu</button>
+          <button type="button" class="card-btn" data-feature="Cổng NNetwork Commerce & Services" data-desc="Cổng thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Truy cập cổng Thương mại →</button>
+        </article>
+
+        <article class="card reveal" style="transition-delay: 0.16s;">
+          <div>
+            <div class="card-top">
+              <span class="card-code">03 • CÔNG NGHỆ</span>
+              <span class="pill-soon">Sắp ra mắt</span>
+            </div>
+            <span class="card-domain">tech.nnetwork.site</span>
+            <h3>NNetwork Technology &amp; Digital</h3>
+            <p>Khối công nghệ phụ trách thiết kế nền tảng web tương tác, thiệp mời điện tử, công cụ tự động hóa và hạ tầng số phục vụ khách hàng và nội bộ.</p>
+          </div>
+          <button type="button" class="card-btn" data-feature="Cổng NNetwork Technology & Digital" data-desc="Trang giới thiệu sản phẩm công nghệ, dự án web tương tác và giải pháp số của NNetwork đang được hoàn tất.">Truy cập cổng Công nghệ →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- VỀ CÔNG TY MẸ NNETWORK -->
+    <section id="ve-nnetwork" class="section">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Vai trò công ty mẹ</div>
+          <h2>Mô hình Vận hành Hệ sinh thái</h2>
+        </div>
+        <p class="section-desc">NNetwork đóng vai trò trung tâm điều phối, đảm bảo các đơn vị thành viên vận hành độc lập về chuyên môn nhưng đồng bộ về tiêu chuẩn.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TRỤ CỘT 01</span>
+            </div>
+            <h3>Định hướng &amp; Quản trị</h3>
+            <p>Thiết lập tiêu chuẩn chất lượng, quản trị rủi ro và định hướng phát triển dài hạn cho từng công ty con theo đặc thù từng ngành.</p>
+          </div>
+        </article>
+
+        <article class="card reveal" style="transition-delay: 0.08s;">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TRỤ CỘT 02</span>
+            </div>
+            <h3>Liên kết Đa ngành</h3>
+            <p>Tạo chuỗi giá trị khép kín: khách hàng có thể tiếp cận đồng thời giải pháp pháp lý, thương mại và hạ tầng công nghệ trong cùng một mạng lưới.</p>
+          </div>
+        </article>
+
+        <article class="card reveal" style="transition-delay: 0.16s;">
+          <div>
+            <div class="card-top">
+              <span class="card-code">TRỤ CỘT 03</span>
+            </div>
+            <h3>Hạ tầng Số Đồng bộ</h3>
+            <p>Thống nhất hệ thống tên miền, định danh thương hiệu và nền tảng công nghệ dùng chung trên hệ sinh thái nnetwork.site.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -1338,7 +1255,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-copy">Copyright by LeTrongNguyen</div>
-      <div>© 2026 NNetwork Ecosystem • nnetwork.site</div>
+      <div>© 2026 NNetwork Holding Ecosystem • nnetwork.site</div>
     </div>
   </footer>
 
@@ -1349,14 +1266,14 @@
         <span class="modal-badge">Sắp ra mắt • Coming Soon</span>
         <button type="button" id="modalCloseX" class="modal-close-x" aria-label="Đóng thông báo">✕</button>
       </div>
-      <h3 id="modalTitle">Tính năng đang được hoàn thiện</h3>
-      <p id="modalDesc">Phân hệ này hiện đang trong giai đoạn hoàn tất dữ liệu và kiểm thử vận hành trên hệ thống NNetwork.</p>
+      <h3 id="modalTitle">Cổng thành viên đang hoàn thiện</h3>
+      <p id="modalDesc">Trang thông tin của đơn vị thành viên này đang trong giai đoạn hoàn tất dữ liệu và sẽ sớm mở truy cập.</p>
 
       <form id="notifyForm" class="notify-form">
         <input type="email" id="notifyEmail" placeholder="Nhập email nhận thông báo ra mắt..." required />
         <button type="submit" class="btn-primary">Đăng ký</button>
       </form>
-      <div id="notifyFeedback" class="notify-feedback">Đã ghi nhận email. Chúng tôi sẽ thông báo ngay khi phân hệ mở hoạt động.</div>
+      <div id="notifyFeedback" class="notify-feedback">Đã ghi nhận email. Chúng tôi sẽ thông báo ngay khi cổng thành viên mở hoạt động.</div>
 
       <div class="modal-footer">
         <button type="button" id="closeModalBtn" class="btn-outline">Đóng</button>
@@ -1390,7 +1307,6 @@
       const playPromise = introVideo.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Dự phòng duy nhất nếu thiết bị lỗi giải mã âm thanh
           introVideo.muted = true;
           introVideo.play().catch(closeIntro);
         });
@@ -1466,7 +1382,7 @@
       trigger.addEventListener("click", () => {
         navbar.classList.remove("mobile-open");
         modalTitle.textContent = trigger.getAttribute("data-feature") + " — Sắp ra mắt";
-        modalDesc.textContent = trigger.getAttribute("data-desc") || "Tính năng đang được hoàn thiện và sẽ sớm ra mắt trên hệ thống NNetwork.";
+        modalDesc.textContent = trigger.getAttribute("data-desc") || "Cổng thông tin thành viên đang được hoàn thiện và sẽ sớm mở truy cập.";
         notifyFeedback.style.display = "none";
         notifyEmail.value = "";
         modal.classList.add("open");
