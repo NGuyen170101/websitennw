@@ -1,0 +1,2017 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLaws — Nền tảng Tự chủ Văn bản & Quản trị Tuân thủ Pháp lý | Member of NNetwork</title>
+  <meta name="description" content="NLaws (Member of NNetwork) cung cấp bộ công cụ soạn thảo hợp đồng chuẩn thể thức Nghị định 30/2020/NĐ-CP, tính toán nghĩa vụ pháp lý, rà soát rủi ro hợp đồng và tiếp nhận yêu cầu tư vấn doanh nghiệp." />
+
+  <!-- Google Fonts: Inter (UI & Tabular Numbers) & Merriweather (Editorial Headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+            legal: ['"Times New Roman"', 'Times', 'serif']
+          },
+          colors: {
+            canvas: '#F6F9FC',
+            canvasTint: '#EEF4FB',
+            ink: '#0F172A',
+            slateSub: '#475569',
+            slateDim: '#64748B',
+            brand: {
+              DEFAULT: '#1D4ED8',
+              sky: '#0284C7',
+              hover: '#1E40AF',
+              soft: '#EFF6FF'
+            },
+            status: {
+              safe: '#059669',
+              safeBg: '#ECFDF5',
+              warn: '#D97706',
+              warnBg: '#FFFBEB',
+              danger: '#DC2626',
+              dangerBg: '#FEF2F2'
+            }
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 58, 130, 0.05)',
+            paper: '0 4px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #F6F9FC;
+      color: #0F172A;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Khung giấy A4 chuẩn thể thức Nghị định 30/2020/NĐ-CP */
+    .a4-sheet {
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      font-size: 13pt;
+      line-height: 1.45;
+      background-color: #FFFFFF;
+    }
+
+    .a4-sheet p {
+      margin-bottom: 6pt;
+      text-align: justify;
+    }
+
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEF4FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Chế độ in ấn: Chỉ in sạch duy nhất tờ giấy A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 20mm 15mm 20mm 30mm;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #doc-preview-sheet, #doc-preview-sheet * {
+        visibility: visible;
+      }
+      #doc-preview-sheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-brand/15 selection:text-ink">
+
+  <!-- ==================== 1. ECOSYSTEM TOPBAR (NNETWORK.SITE) ==================== -->
+  <div class="bg-ink text-slate-300 text-xs print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <a id="topbar-portal-link" href="./index.html?skipIntro=1" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors font-medium truncate">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <span>Cổng thông tin Hệ sinh thái NNetwork (<span id="topbar-portal-domain">nnetwork.site</span>)</span>
+      </a>
+      <div class="hidden sm:flex items-center gap-2 text-slate-400 shrink-0">
+        <span class="text-slate-200 font-medium">Member of NNetwork</span>
+        <span aria-hidden="true">•</span>
+        <span>Xử lý cục bộ 100% trên trình duyệt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HEADER CHÍNH (STICKY GLASS) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/88 backdrop-blur-md border-b border-slate-900/10 print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Thương hiệu NLaws -->
+      <button type="button" onclick="switchModule('overview')" class="flex items-center gap-3 text-left focus:outline-none group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-brand text-white flex items-center justify-center shadow-sm group-hover:bg-brand-hover transition-colors">
+          <!-- Monogram SVG hình học sắc nét -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5l7 10V5m0 14h7M15.5 9.5l3.5 3.5-3.5 3.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif text-lg font-bold tracking-tight text-ink">NLaws</div>
+          <div class="text-[11px] font-medium text-brand-sky tracking-wide">Member of NNetwork</div>
+        </div>
+      </button>
+
+      <!-- 5 Tab điều hướng chính (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-canvasTint/80 p-1 rounded-lg border border-slate-900/5" aria-label="Điều hướng phân hệ">
+        <button type="button" onclick="switchModule('overview')" data-nav="overview" class="nav-tab px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-all">Tổng quan</button>
+        <button type="button" onclick="switchModule('builder')" data-nav="builder" class="nav-tab px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-all">Soạn thảo</button>
+        <button type="button" onclick="switchModule('calculators')" data-nav="calculators" class="nav-tab px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-all">Tính toán</button>
+        <button type="button" onclick="switchModule('audit')" data-nav="audit" class="nav-tab px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-all">Rà soát rủi ro</button>
+        <button type="button" onclick="switchModule('feedback')" data-nav="feedback" class="nav-tab px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-all">Đóng góp</button>
+      </nav>
+
+      <!-- Cụm nút hành động bên phải -->
+      <div class="flex items-center gap-2">
+        <a id="header-portal-btn" href="./index.html?skipIntro=1" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slateSub hover:text-ink hover:border-slate-400 transition-colors">
+          <span>Về nnetwork.site</span>
+        </a>
+        <a id="header-zalo-btn" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand text-white text-xs font-medium hover:bg-brand-hover transition-colors shadow-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+          </svg>
+          <span>Liên hệ Zalo OA</span>
+        </a>
+
+        <!-- Nút Menu Mobile -->
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white text-slateSub hover:text-ink" aria-label="Mở trình đơn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+      <button type="button" onclick="switchModule('overview'); toggleMobileMenu()" data-nav="overview" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Tổng quan</button>
+      <button type="button" onclick="switchModule('builder'); toggleMobileMenu()" data-nav="builder" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Soạn thảo văn bản</button>
+      <button type="button" onclick="switchModule('calculators'); toggleMobileMenu()" data-nav="calculators" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Tính toán pháp lý</button>
+      <button type="button" onclick="switchModule('audit'); toggleMobileMenu()" data-nav="audit" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Rà soát rủi ro</button>
+      <button type="button" onclick="switchModule('feedback'); toggleMobileMenu()" data-nav="feedback" class="nav-tab-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Đóng góp &amp; Đề xuất</button>
+      <div class="pt-2 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+        <a id="mobile-portal-btn" href="./index.html?skipIntro=1" class="text-center px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-ink">Về nnetwork.site</a>
+        <a id="mobile-zalo-btn" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2 rounded-lg bg-brand text-white text-xs font-medium">Liên hệ Zalo OA</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. NỘI DUNG CHÍNH (5 PHÂN HỆ) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ================================================================ -->
+    <!-- PHÂN HỆ 1: TỔNG QUAN (OVERVIEW)                                  -->
+    <!-- ================================================================ -->
+    <section id="module-overview" class="module-section space-y-10">
+      <!-- Hero 2 cột thoáng đãng -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Cột trái: Thông điệp cốt lõi -->
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 sm:p-9 shadow-card space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-status-safe"></span>
+            <span>Đơn vị Thành viên Hệ sinh thái NNetwork</span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-ink leading-[1.3] tracking-tight">
+            Nền tảng tự chủ văn bản &amp; quản trị tuân thủ pháp lý doanh nghiệp
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-slateSub leading-relaxed">
+            NLaws hỗ trợ doanh nghiệp vừa và nhỏ, hộ kinh doanh và đơn vị vận hành thương mại chủ động soạn thảo hợp đồng đúng thể thức, dự toán nghĩa vụ tài chính theo điều luật hiện hành và rà soát rủi ro pháp lý trước khi đặt bút ký kết.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="switchModule('builder')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-hover transition-colors shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+              <span>Soạn thảo văn bản</span>
+            </button>
+            <button type="button" onclick="switchModule('audit')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-ink border border-slate-300 text-sm font-medium hover:border-brand hover:text-brand transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <span>Rà soát rủi ro</span>
+            </button>
+          </div>
+
+          <!-- Dải thông tin bảo mật cục bộ -->
+          <div class="pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slateSub">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-status-safe shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+              <span><strong>Bảo mật cục bộ 100%:</strong> Toàn bộ dữ liệu hợp đồng xử lý ngay trên trình duyệt, không gửi về máy chủ.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+              <span><strong>Chuẩn hóa thể thức:</strong> Xuất file Word (.doc) khổ A4 đúng quy chuẩn Nghị định 30/2020/NĐ-CP.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thẻ Truy cập nhanh công cụ (Interactive Quick Launch Panel) -->
+        <aside class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slateSub">Truy cập nhanh công cụ</span>
+            <span class="text-[11px] font-semibold text-status-safe bg-status-safeBg px-2.5 py-0.5 rounded-full">Sẵn sàng sử dụng</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="switchModule('builder')" class="w-full text-left p-3.5 rounded-xl bg-canvas hover:bg-brand-soft border border-slate-200/80 hover:border-brand/40 transition-all flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-sm font-semibold text-ink group-hover:text-brand transition-colors">Soạn thảo Văn bản</div>
+                <div class="text-xs text-slateSub mt-0.5">6 mẫu hợp đồng chuẩn thể thức A4, xuất Word &amp; PDF</div>
+              </div>
+              <svg class="w-4 h-4 text-slateDim group-hover:text-brand shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <button type="button" onclick="switchModule('calculators')" class="w-full text-left p-3.5 rounded-xl bg-canvas hover:bg-brand-soft border border-slate-200/80 hover:border-brand/40 transition-all flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-sm font-semibold text-ink group-hover:text-brand transition-colors">Tính toán Pháp lý</div>
+                <div class="text-xs text-slateSub mt-0.5">3 bộ tính: Phạt &amp; Lãi, Án phí sơ thẩm, Chi phí BHXH</div>
+              </div>
+              <svg class="w-4 h-4 text-slateDim group-hover:text-brand shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <button type="button" onclick="switchModule('audit')" class="w-full text-left p-3.5 rounded-xl bg-canvas hover:bg-brand-soft border border-slate-200/80 hover:border-brand/40 transition-all flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-sm font-semibold text-ink group-hover:text-brand transition-colors">Rà soát Rủi ro Hợp đồng</div>
+                <div class="text-xs text-slateSub mt-0.5">8 tiêu chí kiểm soát, chấm điểm 0–100 &amp; gợi ý điều khoản</div>
+              </div>
+              <svg class="w-4 h-4 text-slateDim group-hover:text-brand shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <button type="button" onclick="switchModule('feedback')" class="w-full text-left p-3.5 rounded-xl bg-canvas hover:bg-brand-soft border border-slate-200/80 hover:border-brand/40 transition-all flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-sm font-semibold text-ink group-hover:text-brand transition-colors">Đóng góp &amp; Đề xuất</div>
+                <div class="text-xs text-slateSub mt-0.5">Đề xuất bổ sung biểu mẫu mới hoặc gửi phản hồi cải tiến</div>
+              </div>
+              <svg class="w-4 h-4 text-slateDim group-hover:text-brand shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Khối 3 nhóm dịch vụ cốt lõi -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-brand-sky">Lĩnh vực chuyên môn</div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-1">Ba nhóm dịch vụ pháp lý trọng tâm</h2>
+          </div>
+          <a id="overview-email-link" href="mailto:nlaws@nnetwork.site" class="text-xs font-semibold text-brand hover:underline">Gửi yêu cầu tư vấn trực tiếp →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-soft text-brand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">Pháp lý Doanh nghiệp &amp; Quản trị nội bộ</h3>
+            <p class="text-xs sm:text-[13px] text-slateSub leading-relaxed">
+              Xây dựng điều lệ, quy chế tài chính, nội quy lao động, hệ thống hợp đồng nhân sự và quy trình phân quyền quản trị phù hợp quy mô doanh nghiệp.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-soft text-brand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">Hợp đồng Thương mại &amp; Giao dịch</h3>
+            <p class="text-xs sm:text-[13px] text-slateSub leading-relaxed">
+              Soạn thảo và rà soát hợp đồng cung cấp dịch vụ, mua bán hàng hóa, đại lý phân phối, thỏa thuận bảo mật (NDA) và hồ sơ nghiệm thu thanh lý.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-soft text-brand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">Quản trị Rủi ro &amp; Tuân thủ</h3>
+            <p class="text-xs sm:text-[13px] text-slateSub leading-relaxed">
+              Đánh giá điểm yếu hợp đồng, chuẩn hóa chính sách bảo vệ dữ liệu cá nhân, điều khoản thương mại điện tử và quy trình xử lý khiếu nại khách hàng.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối Tuyên bố phạm vi hoạt động minh bạch -->
+      <div class="bg-canvasTint border border-brand/15 rounded-xl p-5 flex items-start gap-3.5 text-xs text-slateSub leading-relaxed">
+        <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+        </svg>
+        <div>
+          <strong class="text-ink font-semibold">Tuyên bố phạm vi hoạt động:</strong>
+          NLaws là đơn vị thành viên thuộc hệ sinh thái NNetwork, cung cấp bộ công cụ thực hành số và dịch vụ tư vấn pháp lý doanh nghiệp, quản trị tuân thủ nội bộ. NLaws không phải là tổ chức hành nghề luật sư tranh tụng theo Luật Luật sư. Mọi biểu mẫu và kết quả tính toán trên nền tảng mang tính tham khảo nghiệp vụ tại thời điểm tra cứu.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PHÂN HỆ 2: SOẠN THẢO VĂN BẢN (6 MẪU CHUẨN NĐ 30/2020/NĐ-CP)      -->
+    <!-- ================================================================ -->
+    <section id="module-builder" class="module-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ink">Soạn thảo Văn bản</h2>
+          <p class="text-xs sm:text-sm text-slateSub mt-1">6 biểu mẫu doanh nghiệp cốt lõi chuẩn thể thức Nghị định 30/2020/NĐ-CP. Nội dung cập nhật trực tiếp theo từng ký tự.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="fillSampleDocData()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-ink hover:border-brand hover:text-brand transition-colors">
+            Điền dữ liệu mẫu
+          </button>
+          <button type="button" onclick="clearDocData()" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slateSub hover:text-ink transition-colors">
+            Xóa trắng
+          </button>
+          <button type="button" onclick="exportWordDoc()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand text-white text-xs font-medium hover:bg-brand-hover transition-colors shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            <span>Tải file Word (.doc)</span>
+          </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-ink hover:border-ink transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+            <span>In / Lưu PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bố cục 2 cột: 42% (5/12) Nhập liệu | 58% (7/12) Studio giấy A4 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Khung nhập liệu cuộn độc lập -->
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-5 shadow-card space-y-5 lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto">
+          <div>
+            <label for="doc-type" class="block text-xs font-semibold text-ink mb-1.5">Chọn biểu mẫu văn bản</label>
+            <select id="doc-type" onchange="onDocTypeChange()" class="w-full rounded-lg border border-slate-300 bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand focus:ring-2 focus:ring-brand/15 outline-none">
+              <option value="service">1. Hợp đồng Dịch vụ</option>
+              <option value="nda">2. Thỏa thuận Bảo mật Thông tin (NDA)</option>
+              <option value="liquidation">3. Biên bản Thanh lý Hợp đồng</option>
+              <option value="labor">4. Hợp đồng Lao động</option>
+              <option value="poa">5. Giấy Ủy quyền Doanh nghiệp</option>
+              <option value="mou">6. Biên bản Ghi nhớ Hợp tác (MOU)</option>
+            </select>
+          </div>
+
+          <!-- Thông tin chung -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Số / Ký hiệu</label>
+              <input type="text" id="doc-number" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Ngày lập</label>
+              <input type="date" id="doc-date" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Địa danh</label>
+              <input type="text" id="doc-place" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <!-- Bên A -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <div id="label-partyA-heading" class="text-xs font-semibold uppercase tracking-wider text-brand">Bên A (Bên sử dụng dịch vụ)</div>
+            <input type="text" id="partyA-name" placeholder="Tên doanh nghiệp / Cá nhân Bên A" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="partyA-tax" placeholder="Mã số thuế / Số CCCD" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+              <input type="text" id="partyA-rep" placeholder="Người đại diện — Chức vụ" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+            </div>
+            <input type="text" id="partyA-addr" placeholder="Địa chỉ trụ sở / Thường trú" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+          </div>
+
+          <!-- Bên B -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <div id="label-partyB-heading" class="text-xs font-semibold uppercase tracking-wider text-brand">Bên B (Bên cung cấp dịch vụ)</div>
+            <input type="text" id="partyB-name" placeholder="Tên doanh nghiệp / Cá nhân Bên B" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="partyB-tax" placeholder="Mã số thuế / Số CCCD" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+              <input type="text" id="partyB-rep" placeholder="Người đại diện / Chức danh" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+            </div>
+            <input type="text" id="partyB-addr" placeholder="Địa chỉ trụ sở / Thường trú" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+          </div>
+
+          <!-- Nội dung & Điều khoản -->
+          <div class="space-y-3 pt-3 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-brand">Nội dung &amp; Điều khoản chính</div>
+            <div>
+              <label id="label-doc-scope" class="block text-xs text-slateSub mb-1">Phạm vi công việc / Nội dung</label>
+              <textarea id="doc-scope" rows="3" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label id="label-doc-value" class="block text-xs text-slateSub mb-1">Giá trị hợp đồng (VNĐ)</label>
+                <input type="text" id="doc-value" oninput="formatCurrencyInput(this); updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium tabular-nums focus:border-brand outline-none" />
+              </div>
+              <div>
+                <label id="label-doc-duration" class="block text-xs text-slateSub mb-1">Thời hạn thực hiện</label>
+                <input type="text" id="doc-duration" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label id="label-doc-extra" class="block text-xs text-slateSub mb-1">Mức phạt (%) / Phụ cấp / Ghi chú</label>
+                <input type="text" id="doc-extra" oninput="updateDocPreview()" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-slateSub mb-1">Cơ quan giải quyết tranh chấp</label>
+                <select id="doc-dispute" onchange="updateDocPreview()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:border-brand outline-none">
+                  <option value="Tòa án nhân dân có thẩm quyền tại Việt Nam">Tòa án nhân dân có thẩm quyền</option>
+                  <option value="Trung tâm Trọng tài Quốc tế Việt Nam (VIAC)">Trọng tài thương mại (VIAC)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Studio xem trước tờ giấy A4 -->
+        <div class="lg:col-span-7 bg-slate-200/70 border border-slate-300/80 rounded-2xl p-4 sm:p-8">
+          <div id="doc-preview-sheet" class="a4-sheet mx-auto max-w-[210mm] min-h-[840px] rounded-sm p-6 sm:p-12 shadow-paper">
+            <!-- Render bằng JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PHÂN HỆ 3: TÍNH TOÁN PHÁP LÝ (3 TAB CÔNG CỤ THỰC CHIẾN)          -->
+    <!-- ================================================================ -->
+    <section id="module-calculators" class="module-section hidden space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="font-serif text-2xl font-bold text-ink">Tính toán Pháp lý</h2>
+        <p class="text-xs sm:text-sm text-slateSub mt-1">Bộ công cụ dự toán nghĩa vụ tài chính dẫn chiếu Bộ luật Dân sự 2015, Luật Thương mại 2005 và Nghị quyết 326/2016/UBTVQH14.</p>
+      </div>
+
+      <!-- 3 Tab con -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchCalcTab('penalty')" data-calc-tab="penalty" class="calc-tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all">
+          1. Phạt vi phạm &amp; Lãi chậm trả
+        </button>
+        <button type="button" onclick="switchCalcTab('court')" data-calc-tab="court" class="calc-tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all">
+          2. Dự tính Án phí Sơ thẩm
+        </button>
+        <button type="button" onclick="switchCalcTab('hr')" data-calc-tab="hr" class="calc-tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all">
+          3. Dự toán Chi phí Nhân sự &amp; BHXH
+        </button>
+      </div>
+
+      <!-- TAB 1: PHẠT VI PHẠM & LÃI CHẬM TRẢ -->
+      <div id="calc-tab-penalty" class="calc-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Thông số đầu vào</div>
+
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-1">Loại hợp đồng</label>
+            <select id="pen-law" onchange="calculatePenalty()" class="w-full rounded-lg border border-slate-300 bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand outline-none">
+              <option value="commercial">Hợp đồng Thương mại (Luật Thương mại 2005)</option>
+              <option value="civil">Hợp đồng Dân sự (Bộ luật Dân sự 2015)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Giá trị phần nghĩa vụ vi phạm (VNĐ)</label>
+              <input type="text" id="pen-amount" value="300.000.000" oninput="formatCurrencyInput(this); calculatePenalty()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium tabular-nums focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Tỷ lệ phạt thỏa thuận (%)</label>
+              <input type="number" id="pen-rate" value="10" min="0" max="100" step="0.5" oninput="calculatePenalty()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Lãi suất chậm trả (%/năm)</label>
+              <input type="number" id="pen-interest" value="10" min="0" max="100" step="0.5" oninput="calculatePenalty()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Số ngày chậm thanh toán</label>
+              <input type="number" id="pen-days" value="60" min="0" oninput="calculatePenalty()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-brand outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Kết quả dự tính nghĩa vụ tài chính</div>
+
+          <!-- Cảnh báo vượt trần -->
+          <div id="pen-warnings" class="space-y-2 hidden"></div>
+
+          <!-- Bảng số liệu -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-sm text-left tabular-nums">
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-canvas">
+                  <td class="px-4 py-3 text-slateSub">Tiền phạt vi phạm hợp lệ</td>
+                  <td id="res-pen-valid" class="px-4 py-3 text-right font-semibold text-ink">0 đ</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-slateSub">Phần phạt vượt trần có nguy cơ vô hiệu</td>
+                  <td id="res-pen-excess" class="px-4 py-3 text-right font-semibold text-status-danger">0 đ</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-slateSub">Tiền lãi chậm trả (<span id="res-pen-days-lbl">60</span> ngày × <span id="res-pen-int-lbl">10</span>%/năm)</td>
+                  <td id="res-pen-interest" class="px-4 py-3 text-right font-semibold text-ink">0 đ</td>
+                </tr>
+                <tr class="bg-brand-soft">
+                  <td class="px-4 py-3.5 font-semibold text-ink">Tổng nghĩa vụ bổ sung hợp lệ (Phạt + Lãi)</td>
+                  <td id="res-pen-total" class="px-4 py-3.5 text-right font-bold text-brand text-base">0 đ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Thanh trực quan phân bổ tỷ trọng Gốc / Phạt / Lãi -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-slateSub">
+              <span class="font-medium text-ink">Tỷ trọng tổng nghĩa vụ thanh toán (Gốc + Phạt hợp lệ + Lãi)</span>
+              <span id="res-pen-grand" class="font-semibold text-ink tabular-nums">0 đ</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex">
+              <div id="bar-principal" class="bg-ink h-full transition-all duration-300" style="width: 80%"></div>
+              <div id="bar-penalty" class="bg-brand h-full transition-all duration-300" style="width: 12%"></div>
+              <div id="bar-interest" class="bg-status-warn h-full transition-all duration-300" style="width: 8%"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-[11px] text-slateSub">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-ink"></span>Nghĩa vụ gốc (<span id="pct-principal">0%</span>)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-brand"></span>Phạt hợp lệ (<span id="pct-penalty">0%</span>)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-status-warn"></span>Lãi chậm trả (<span id="pct-interest">0%</span>)</span>
+            </div>
+          </div>
+
+          <div id="res-pen-basis" class="text-xs text-slateSub bg-canvas border border-slate-200/80 rounded-xl p-4 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DỰ TÍNH ÁN PHÍ SƠ THẨM -->
+      <div id="calc-tab-court" class="calc-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Thông số vụ án</div>
+
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-1">Loại tranh chấp</label>
+            <select id="court-type" onchange="calculateCourtFee()" class="w-full rounded-lg border border-slate-300 bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand outline-none">
+              <option value="civil">Vụ án Dân sự</option>
+              <option value="commercial">Vụ án Kinh doanh thương mại</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-1">Tính chất tranh chấp</label>
+            <select id="court-priced" onchange="toggleCourtAmountInput(); calculateCourtFee()" class="w-full rounded-lg border border-slate-300 bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand outline-none">
+              <option value="yes">Tranh chấp có giá ngạch</option>
+              <option value="no">Tranh chấp không có giá ngạch</option>
+            </select>
+          </div>
+
+          <div id="court-amount-wrap">
+            <label class="block text-xs text-slateSub mb-1">Giá trị tài sản tranh chấp (VNĐ)</label>
+            <input type="text" id="court-amount" value="1.500.000.000" oninput="formatCurrencyInput(this); calculateCourtFee()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium tabular-nums focus:border-brand outline-none" />
+          </div>
+
+          <p class="text-xs text-slateDim leading-relaxed">
+            Áp dụng Danh mục án phí, lệ phí Tòa án ban hành kèm theo Nghị quyết 326/2016/UBTVQH14 ngày 30/12/2016.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Kết quả dự tính án phí</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+            <div class="p-4 rounded-xl bg-brand-soft border border-brand/15">
+              <div class="text-xs text-slateSub">Án phí sơ thẩm dự kiến (100%)</div>
+              <div id="res-court-fee" class="text-2xl font-bold text-ink mt-1">0 đ</div>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+              <div class="text-xs text-slateSub">Tạm ứng án phí khi khởi kiện (50%)</div>
+              <div id="res-court-advance" class="text-2xl font-bold text-brand mt-1">0 đ</div>
+            </div>
+          </div>
+
+          <div class="bg-canvas border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-semibold text-ink">Diễn giải bậc tính áp dụng</div>
+            <p id="res-court-formula" class="text-xs text-slateSub leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DỰ TOÁN CHI PHÍ NHÂN SỰ & BHXH -->
+      <div id="calc-tab-hr" class="calc-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Thông số quỹ lương</div>
+
+          <div>
+            <label class="block text-xs text-slateSub mb-1">Mức lương làm căn cứ đóng BHXH (VNĐ/tháng)</label>
+            <input type="text" id="hr-salary" value="15.000.000" oninput="formatCurrencyInput(this); calculateHR()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium tabular-nums focus:border-brand outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-slateSub mb-1">Vùng lương tối thiểu</label>
+            <select id="hr-region" onchange="calculateHR()" class="w-full rounded-lg border border-slate-300 bg-canvas px-3 py-2 text-sm font-medium text-ink focus:border-brand outline-none">
+              <option value="I">Vùng I (4.960.000 đ/tháng)</option>
+              <option value="II">Vùng II (4.410.000 đ/tháng)</option>
+              <option value="III">Vùng III (3.860.000 đ/tháng)</option>
+              <option value="IV">Vùng IV (3.450.000 đ/tháng)</option>
+            </select>
+          </div>
+
+          <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+            <input type="checkbox" id="hr-union" checked onchange="calculateHR()" class="w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand" />
+            <span class="text-xs font-medium text-ink">Trích nộp Kinh phí Công đoàn (2% quỹ lương đóng BHXH)</span>
+          </label>
+
+          <div id="hr-region-note" class="text-xs text-slateSub bg-canvas border border-slate-200 rounded-xl p-3.5 leading-relaxed">
+            <strong>Lưu ý quy định:</strong> Khi lập dự toán thực tế, doanh nghiệp cần đối chiếu mức lương tối thiểu vùng hiện hành và mức trần tiền lương tháng đóng BHXH, BHYT (20 lần mức tham chiếu) và BHTN (20 lần mức lương tối thiểu vùng) theo quy định tại từng thời kỳ.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Bảng tách bạch nghĩa vụ trích nộp</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+            <div class="p-4 rounded-xl bg-ink text-white">
+              <div class="text-xs text-slate-300">Tổng chi phí nhân sự thực tế của Doanh nghiệp</div>
+              <div id="res-hr-total-cost" class="text-2xl font-bold mt-1">0 đ</div>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+              <div class="text-xs text-slateSub">Thực lĩnh của Người lao động (trước thuế TNCN)</div>
+              <div id="res-hr-net" class="text-2xl font-bold text-ink mt-1">0 đ</div>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left tabular-nums min-w-[420px]">
+              <thead class="bg-canvas text-slateSub border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Khoản mục trích nộp</th>
+                  <th class="px-4 py-2.5 text-right font-semibold">Doanh nghiệp</th>
+                  <th class="px-4 py-2.5 text-right font-semibold">Người lao động</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="px-4 py-2.5 text-slateSub">BHXH (DN 17,5% — NLĐ 8%)</td>
+                  <td id="res-hr-dn-bhxh" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                  <td id="res-hr-nld-bhxh" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-slateSub">BHYT (DN 3% — NLĐ 1,5%)</td>
+                  <td id="res-hr-dn-bhyt" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                  <td id="res-hr-nld-bhyt" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-slateSub">BHTN (DN 1% — NLĐ 1%)</td>
+                  <td id="res-hr-dn-bhtn" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                  <td id="res-hr-nld-bhtn" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-slateSub">Kinh phí Công đoàn (DN 2%)</td>
+                  <td id="res-hr-dn-union" class="px-4 py-2.5 text-right font-medium text-ink">0 đ</td>
+                  <td class="px-4 py-2.5 text-right text-slateDim">—</td>
+                </tr>
+                <tr class="bg-brand-soft font-semibold text-ink">
+                  <td class="px-4 py-3">Tổng tiền trích nộp</td>
+                  <td id="res-hr-dn-total" class="px-4 py-3 text-right text-brand">0 đ</td>
+                  <td id="res-hr-nld-total" class="px-4 py-3 text-right">0 đ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PHÂN HỆ 4: RÀ SOÁT RỦI RO HỢP ĐỒNG (8 TIÊU CHÍ + SVG GAUGE)      -->
+    <!-- ================================================================ -->
+    <section id="module-audit" class="module-section hidden space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="font-serif text-2xl font-bold text-ink">Rà soát Rủi ro Hợp đồng</h2>
+        <p class="text-xs sm:text-sm text-slateSub mt-1">Đánh giá 8 hạng mục kiểm soát thiết yếu để chấm điểm an toàn 0–100 và nhận gợi ý điều khoản bổ sung thực tế.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: 8 tiêu chí -->
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-3">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slateSub">Danh mục 8 tiêu chí kiểm soát</span>
+            <button type="button" onclick="resetAudit()" class="text-xs font-medium text-slateSub hover:text-ink">Đặt lại đánh giá</button>
+          </div>
+          <div id="audit-items-container" class="divide-y divide-slate-100">
+            <!-- Render bằng JavaScript -->
+          </div>
+        </div>
+
+        <!-- Cột phải: Sticky Gauge SVG & Báo cáo -->
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-5 lg:sticky lg:top-20">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Kết quả đánh giá rủi ro</div>
+
+          <!-- Biểu đồ vòng SVG chấm điểm 0-100 -->
+          <div class="flex items-center gap-5 p-4 rounded-xl bg-canvas border border-slate-200/80">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#E2E8F0" stroke-width="8" />
+                <circle id="audit-gauge-circle" cx="50" cy="50" r="42" fill="none" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="131.95" class="transition-all duration-500" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+                <span id="audit-score" class="text-2xl font-bold text-ink leading-none">50</span>
+                <span class="text-[10px] text-slateDim mt-0.5">/ 100</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs text-slateSub">Phân loại mức độ rủi ro</div>
+              <div id="audit-level-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold"></div>
+              <p id="audit-summary-text" class="text-xs text-slateSub leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Lỗ hổng & Kiến nghị -->
+          <div>
+            <div class="text-xs font-semibold text-ink mb-2">Lỗ hổng phát hiện &amp; Gợi ý điều khoản bổ sung</div>
+            <div id="audit-gaps-container" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Hành động -->
+          <div class="pt-4 border-t border-slate-100 space-y-2">
+            <button type="button" onclick="sendAuditViaEmail()" class="w-full py-2.5 px-4 rounded-lg bg-brand text-white text-xs font-medium hover:bg-brand-hover transition-colors">
+              Gửi Email cho NLaws
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="sendAuditViaZalo()" class="py-2 px-3 rounded-lg border border-slate-300 bg-white text-ink text-xs font-medium hover:border-brand hover:text-brand transition-colors">
+                Gửi qua Zalo OA
+              </button>
+              <button type="button" onclick="copyAuditReport()" class="py-2 px-3 rounded-lg border border-slate-200 bg-canvas text-slateSub text-xs font-medium hover:text-ink transition-colors">
+                Sao chép báo cáo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PHÂN HỆ 5: ĐÓNG GÓP & ĐỀ XUẤT CẢI TIẾN                           -->
+    <!-- ================================================================ -->
+    <section id="module-feedback" class="module-section hidden space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="font-serif text-2xl font-bold text-ink">Đóng góp &amp; Đề xuất Cải tiến</h2>
+        <p class="text-xs sm:text-sm text-slateSub mt-1">Gửi đề xuất bổ sung biểu mẫu văn bản, nâng cấp công cụ tính toán hoặc phản hồi kỹ thuật trực tiếp cho đội ngũ NLaws.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Biểu mẫu đóng góp -->
+        <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateSub pb-2 border-b border-slate-100">Biểu mẫu tiếp nhận ý kiến</div>
+
+          <!-- Phân loại -->
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-2">Phân loại đóng góp</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="selectFeedbackCategory(this, 'Đề xuất mẫu văn bản')" class="fb-cat-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors">Đề xuất mẫu văn bản</button>
+              <button type="button" onclick="selectFeedbackCategory(this, 'Nâng cấp công cụ tính')" class="fb-cat-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors">Nâng cấp công cụ tính</button>
+              <button type="button" onclick="selectFeedbackCategory(this, 'Báo lỗi kỹ thuật')" class="fb-cat-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors">Báo lỗi kỹ thuật</button>
+              <button type="button" onclick="selectFeedbackCategory(this, 'Góp ý khác')" class="fb-cat-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors">Góp ý khác</button>
+            </div>
+          </div>
+
+          <!-- Chấm điểm 1-5 sao SVG -->
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-1.5">Đánh giá mức độ hữu ích</label>
+            <div id="fb-stars" class="flex items-center gap-1"></div>
+          </div>
+
+          <!-- Thông tin liên hệ (tùy chọn) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Họ tên hoặc Doanh nghiệp (tùy chọn)</label>
+              <input type="text" id="fb-name" placeholder="Ví dụ: Công ty TNHH An Phát" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slateSub mb-1">Email / Zalo liên hệ (tùy chọn)</label>
+              <input type="text" id="fb-contact" placeholder="Email hoặc số Zalo nhận phản hồi" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <!-- Nội dung chi tiết -->
+          <div>
+            <label class="block text-xs font-medium text-slateSub mb-1">Nội dung chi tiết <span class="text-status-danger">*</span></label>
+            <textarea id="fb-content" rows="4" placeholder="Mô tả chi tiết mẫu văn bản bạn muốn bổ sung, công cụ cần cải thiện hoặc lỗi gặp phải..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand outline-none"></textarea>
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" onclick="submitFeedback('email')" class="px-4 py-2.5 rounded-lg bg-brand text-white text-xs font-medium hover:bg-brand-hover transition-colors">
+              Lưu &amp; Gửi qua Email NLaws
+            </button>
+            <button type="button" onclick="submitFeedback('zalo')" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-ink text-xs font-medium hover:border-brand hover:text-brand transition-colors">
+              Lưu &amp; Gửi qua Zalo OA
+            </button>
+            <button type="button" onclick="submitFeedback('local')" class="px-3.5 py-2.5 rounded-lg border border-slate-200 bg-canvas text-slateSub text-xs font-medium hover:text-ink transition-colors">
+              Chỉ lưu cục bộ
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Nhật ký đóng góp đã gửi -->
+        <div class="lg:col-span-5 bg-white border border-slate-900/8 rounded-2xl p-6 shadow-card space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slateSub">Nhật ký đóng góp đã gửi</h3>
+            <div class="flex items-center gap-3">
+              <span id="fb-count-badge" class="text-xs font-medium text-slateDim tabular-nums">0 mục</span>
+              <button type="button" onclick="clearAllFeedback()" class="text-xs font-medium text-status-danger hover:underline">Xóa lịch sử</button>
+            </div>
+          </div>
+          <div id="fb-history-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            <!-- Render từ localStorage -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. CỤM NÚT LIÊN HỆ NHANH GÓC DƯỚI PHẢI ==================== -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-1.5 bg-white border border-slate-200 rounded-xl p-1.5 shadow-card print:hidden">
+    <a id="dock-zalo-link" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-ink hover:bg-brand-soft hover:text-brand transition-colors">
+      <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+      </svg>
+      <span class="hidden sm:inline">Zalo OA</span>
+    </a>
+    <div class="h-px bg-slate-100"></div>
+    <a id="dock-email-link" href="mailto:nlaws@nnetwork.site" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-ink hover:bg-brand-soft hover:text-brand transition-colors">
+      <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+      </svg>
+      <span class="hidden sm:inline">Email</span>
+    </a>
+  </div>
+
+  <!-- ==================== 5. TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 transition-opacity print:hidden">
+    <span id="toast-message">Đã thực hiện</span>
+  </div>
+
+  <!-- ==================== 6. FOOTER GỌN GÀNG, LỊCH SỰ ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-14 print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif text-base font-bold text-ink">NLaws</span>
+            <span class="text-xs text-brand-sky font-medium">Member of NNetwork</span>
+          </div>
+          <p class="text-xs text-slateSub">Nền tảng tự chủ văn bản &amp; quản trị tuân thủ pháp lý doanh nghiệp.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slateSub">
+          <a id="footer-portal-link" href="./index.html?skipIntro=1" class="text-ink hover:text-brand transition-colors">Cổng thông tin NNetwork (nnetwork.site)</a>
+          <a id="footer-email-link" href="mailto:nlaws@nnetwork.site" class="hover:text-brand transition-colors">nlaws@nnetwork.site</a>
+          <a id="footer-zalo-link" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">Zalo OA NLaws</a>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slateDim">
+        <span>Copyright by LeTrongNguyen</span>
+        <span>© 2026 NLaws — Member of NNetwork • Xử lý cục bộ 100% trên trình duyệt.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MÃ NGUỒN JAVASCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+       CẤU HÌNH TẬP TRUNG — CHỈ CẦN CHỈNH SỬA TẠI ĐÂY ĐỂ ÁP DỤNG TOÀN TRANG
+       ===================================================================== */
+    const NLAWS_CONFIG = {
+      portalUrl: "./index.html?skipIntro=1",
+      portalDisplayUrl: "nnetwork.site",
+      // Thay link Zalo OA thật của NLaws tại đây (ví dụ: "https://zalo.me/123456789012345")
+      zaloOAUrl: "https://zalo.me/",
+      // Thay địa chỉ Email tiếp nhận chính thức của NLaws tại đây
+      email: "nlaws@nnetwork.site",
+      // Tùy chọn: Số hotline hiển thị nếu cần
+      hotline: "",
+      // Tùy chọn: Dán URL Google Apps Script Web App để đồng bộ mục Đóng góp về Google Sheets
+      webhookUrl: ""
+    };
+
+    /* =====================================================================
+       1. TIỆN ÍCH CHUNG & ĐỌC SỐ TIỀN THÀNH CHỮ TIẾNG VIỆT
+       ===================================================================== */
+    function parseCurrency(val) {
+      if (!val) return 0;
+      return parseInt(String(val).replace(/[^\d]/g, ''), 10) || 0;
+    }
+
+    function formatNumber(num) {
+      return Math.round(num || 0).toLocaleString('vi-VN');
+    }
+
+    function formatVND(num) {
+      return formatNumber(num) + ' đ';
+    }
+
+    function formatCurrencyInput(el) {
+      const raw = parseCurrency(el.value);
+      el.value = raw > 0 ? raw.toLocaleString('vi-VN') : '';
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Hàm đọc số tiền thành chữ tiếng Việt chuẩn xác
+    function numberToVietnameseWords(number) {
+      number = Math.floor(Math.abs(Number(number) || 0));
+      if (number === 0) return 'Không đồng';
+      const digits = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+      const units = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ'];
+
+      function readThreeDigits(num, showZeroHundred) {
+        const hundred = Math.floor(num / 100);
+        const ten = Math.floor((num % 100) / 10);
+        const one = num % 10;
+        let res = '';
+
+        if (hundred > 0 || showZeroHundred) {
+          res += digits[hundred] + ' trăm';
+          if (ten === 0 && one > 0) res += ' linh';
+        }
+        if (ten > 1) {
+          res += (res ? ' ' : '') + digits[ten] + ' mươi';
+          if (one === 1) res += ' mốt';
+          else if (one === 5) res += ' lăm';
+          else if (one > 0) res += ' ' + digits[one];
+        } else if (ten === 1) {
+          res += (res ? ' ' : '') + 'mười';
+          if (one === 5) res += ' lăm';
+          else if (one > 0) res += ' ' + digits[one];
+        } else if (one > 0) {
+          res += (res ? ' ' : '') + digits[one];
+        }
+        return res;
+      }
+
+      const groups = [];
+      while (number > 0) {
+        groups.push(number % 1000);
+        number = Math.floor(number / 1000);
+      }
+
+      let result = '';
+      for (let i = groups.length - 1; i >= 0; i--) {
+        if (groups[i] > 0) {
+          const part = readThreeDigits(groups[i], i < groups.length - 1);
+          result += (result ? ' ' : '') + part + (units[i] ? ' ' + units[i] : '');
+        }
+      }
+      result = result.trim();
+      return result.charAt(0).toUpperCase() + result.slice(1) + ' đồng';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm.');
+      } catch (e) {
+        showToast('Không thể sao chép tự động. Vui lòng thử lại.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function bindConfigLinks() {
+      const mailHref = `mailto:${NLAWS_CONFIG.email}?subject=${encodeURIComponent('[NLaws] Yêu cầu tư vấn pháp lý doanh nghiệp')}`;
+      ['topbar-portal-link', 'header-portal-btn', 'mobile-portal-btn', 'footer-portal-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = NLAWS_CONFIG.portalUrl;
+      });
+      const domainEl = document.getElementById('topbar-portal-domain');
+      if (domainEl) domainEl.textContent = NLAWS_CONFIG.portalDisplayUrl;
+
+      ['header-zalo-btn', 'mobile-zalo-btn', 'dock-zalo-link', 'footer-zalo-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = NLAWS_CONFIG.zaloOAUrl;
+      });
+      ['overview-email-link', 'dock-email-link', 'footer-email-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = mailHref;
+      });
+      const footerEmail = document.getElementById('footer-email-link');
+      if (footerEmail) footerEmail.textContent = NLAWS_CONFIG.email;
+    }
+
+    /* =====================================================================
+       2. ĐIỀU HƯỚNG 5 PHÂN HỆ
+       ===================================================================== */
+    function switchModule(moduleId) {
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+      const active = document.getElementById('module-' + moduleId);
+      if (active) active.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.nav === moduleId) {
+          btn.classList.add('bg-white', 'text-brand', 'shadow-xs', 'font-semibold');
+          btn.classList.remove('text-slateSub', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand', 'shadow-xs', 'font-semibold');
+          btn.classList.add('text-slateSub', 'hover:text-ink');
+        }
+      });
+
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        if (btn.dataset.nav === moduleId) {
+          btn.classList.add('bg-brand-soft', 'text-brand', 'font-semibold');
+          btn.classList.remove('text-slateSub');
+        } else {
+          btn.classList.remove('bg-brand-soft', 'text-brand', 'font-semibold');
+          btn.classList.add('text-slateSub');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    /* =====================================================================
+       3. PHÂN HỆ 2: SOẠN THẢO VĂN BẢN (6 MẪU CHUẨN NĐ 30/2020/NĐ-CP)
+       ===================================================================== */
+    const DOC_SAMPLES = {
+      service: {
+        number: '01/2026/HĐDV',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'CÔNG TY CỔ PHẦN GIẢI PHÁP CÔNG NGHỆ MINH ĐỨC',
+        bTax: '0319876543',
+        bRep: 'Bà Lê Thu Hà — Tổng Giám đốc',
+        bAddr: 'Số 45 Điện Biên Phủ, Quận Bình Thạnh, TP. Hồ Chí Minh',
+        scope: 'Tư vấn triển khai, thiết lập và bàn giao hệ thống quản trị bán hàng đa kênh theo Phụ lục 01 đính kèm Hợp đồng.',
+        value: '180.000.000',
+        duration: '45 ngày làm việc kể từ ngày ký',
+        extra: '8',
+        labels: {
+          aHead: 'Bên A (Bên sử dụng dịch vụ)',
+          bHead: 'Bên B (Bên cung cấp dịch vụ)',
+          scope: 'Phạm vi công việc / Dịch vụ',
+          value: 'Tổng giá trị hợp đồng (VNĐ)',
+          duration: 'Thời hạn thực hiện',
+          extra: 'Mức phạt vi phạm (% — tối đa 8%)'
+        }
+      },
+      nda: {
+        number: '02/2026/NDA',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'CÔNG TY CỔ PHẦN GIẢI PHÁP CÔNG NGHỆ MINH ĐỨC',
+        bTax: '0319876543',
+        bRep: 'Bà Lê Thu Hà — Tổng Giám đốc',
+        bAddr: 'Số 45 Điện Biên Phủ, Quận Bình Thạnh, TP. Hồ Chí Minh',
+        scope: 'Dữ liệu khách hàng, báo cáo tài chính, mã nguồn phần mềm và chiến lược kinh doanh phục vụ dự án hợp tác phát triển nền tảng bán lẻ.',
+        value: '100.000.000',
+        duration: '03 năm kể từ ngày chấm dứt giao dịch chính',
+        extra: 'Mỗi lần vi phạm nghĩa vụ bảo mật',
+        labels: {
+          aHead: 'Bên A (Bên tiết lộ thông tin)',
+          bHead: 'Bên B (Bên tiếp nhận thông tin)',
+          scope: 'Phạm vi Thông tin bảo mật',
+          value: 'Mức phạt vi phạm dự kiến (VNĐ)',
+          duration: 'Thời hạn bảo mật sau chấm dứt',
+          extra: 'Ghi chú chế tài bổ sung'
+        }
+      },
+      liquidation: {
+        number: '03/2026/BBTL',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'CÔNG TY CỔ PHẦN GIẢI PHÁP CÔNG NGHỆ MINH ĐỨC',
+        bTax: '0319876543',
+        bRep: 'Bà Lê Thu Hà — Tổng Giám đốc',
+        bAddr: 'Số 45 Điện Biên Phủ, Quận Bình Thạnh, TP. Hồ Chí Minh',
+        scope: 'Hợp đồng Cung cấp Dịch vụ số 01/2026/HĐDV ký ngày 01/03/2026 về việc triển khai hệ thống quản trị bán hàng đa kênh.',
+        value: '180.000.000',
+        duration: 'Đã hoàn thành và nghiệm thu đầy đủ',
+        extra: '0 đồng (Không còn công nợ tồn đọng)',
+        labels: {
+          aHead: 'Bên A',
+          bHead: 'Bên B',
+          scope: 'Dẫn chiếu Hợp đồng gốc & Kết quả thực hiện',
+          value: 'Tổng giá trị quyết toán (VNĐ)',
+          duration: 'Tình trạng nghiệm thu',
+          extra: 'Số tiền còn phải thanh toán'
+        }
+      },
+      labor: {
+        number: '04/2026/HĐLĐ',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'Ông Trần Hoàng Nam',
+        bTax: '079095001234',
+        bRep: 'Chuyên viên Vận hành Thương mại điện tử',
+        bAddr: 'Số 28 Đường số 5, TP. Thủ Đức, TP. Hồ Chí Minh',
+        scope: 'Quản trị gian hàng thương mại điện tử, đối chiếu đơn hàng và phối hợp xử lý khiếu nại khách hàng theo bản mô tả công việc của Công ty.',
+        value: '16.000.000',
+        duration: 'Xác định thời hạn 12 tháng (01/01/2027 – 31/12/2027)',
+        extra: 'Phụ cấp ăn trưa & điện thoại: 1.500.000 đ/tháng',
+        labels: {
+          aHead: 'Bên A (Người sử dụng lao động)',
+          bHead: 'Bên B (Người lao động)',
+          scope: 'Công việc phải làm & Địa điểm làm việc',
+          value: 'Mức lương chính đóng BHXH (VNĐ/tháng)',
+          duration: 'Loại hợp đồng & Thời hạn',
+          extra: 'Phụ cấp & Các khoản bổ sung'
+        }
+      },
+      poa: {
+        number: '05/2026/GUQ',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc (Người đại diện theo PL)',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'Bà Phạm Ngọc Lan',
+        bTax: '079192004567',
+        bRep: 'Trưởng phòng Hành chính — Nhân sự',
+        bAddr: 'Số 88 Võ Văn Tần, Quận 3, TP. Hồ Chí Minh',
+        scope: 'Thay mặt Công ty ký kết các Hợp đồng dịch vụ, Biên bản nghiệm thu có giá trị dưới 100.000.000 đồng và thực hiện thủ tục hành chính tại cơ quan thuế, bảo hiểm xã hội.',
+        value: '100.000.000',
+        duration: 'Từ ngày ký đến hết ngày 31/12/2027',
+        extra: 'Không được ủy quyền lại cho bên thứ ba',
+        labels: {
+          aHead: 'Bên Ủy quyền (Doanh nghiệp / Người đại diện theo PL)',
+          bHead: 'Bên Được ủy quyền',
+          scope: 'Phạm vi công việc ủy quyền cụ thể',
+          value: 'Hạn mức giao dịch được ký (VNĐ)',
+          duration: 'Thời hạn ủy quyền',
+          extra: 'Điều kiện ủy quyền lại'
+        }
+      },
+      mou: {
+        number: '06/2026/MOU',
+        place: 'TP. Hồ Chí Minh',
+        aName: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT',
+        aTax: '0314567890',
+        aRep: 'Ông Nguyễn Minh Quân — Giám đốc',
+        aAddr: 'Số 120 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh',
+        bName: 'CÔNG TY CỔ PHẦN LOGISTICS NAM VIỆT',
+        bTax: '0317778889',
+        bRep: 'Ông Đỗ Quốc Bảo — Giám đốc Điều hành',
+        bAddr: 'Số 15 Cộng Hòa, Quận Tân Bình, TP. Hồ Chí Minh',
+        scope: 'Thiết lập khuôn khổ hợp tác chiến lược về dịch vụ hoàn tất đơn hàng (fulfillment) và vận chuyển hàng hóa thương mại điện tử trên phạm vi toàn quốc.',
+        value: '0',
+        duration: '06 tháng kể từ ngày ký',
+        extra: 'Không phát sinh nghĩa vụ tài chính ràng buộc cho đến khi ký Hợp đồng chính thức',
+        labels: {
+          aHead: 'Bên A',
+          bHead: 'Bên B',
+          scope: 'Mục tiêu & Nội dung định hướng hợp tác',
+          value: 'Giá trị dự kiến (nếu có — VNĐ)',
+          duration: 'Thời hạn hiệu lực MOU',
+          extra: 'Tính chất ràng buộc tài chính'
+        }
+      }
+    };
+
+    function updateDocFieldLabels(type) {
+      const lbl = DOC_SAMPLES[type].labels;
+      document.getElementById('label-partyA-heading').textContent = lbl.aHead;
+      document.getElementById('label-partyB-heading').textContent = lbl.bHead;
+      document.getElementById('label-doc-scope').textContent = lbl.scope;
+      document.getElementById('label-doc-value').textContent = lbl.value;
+      document.getElementById('label-doc-duration').textContent = lbl.duration;
+      document.getElementById('label-doc-extra').textContent = lbl.extra;
+    }
+
+    function fillSampleDocData() {
+      const type = document.getElementById('doc-type').value;
+      const s = DOC_SAMPLES[type];
+      updateDocFieldLabels(type);
+      document.getElementById('doc-number').value = s.number;
+      document.getElementById('doc-place').value = s.place;
+      document.getElementById('partyA-name').value = s.aName;
+      document.getElementById('partyA-tax').value = s.aTax;
+      document.getElementById('partyA-rep').value = s.aRep;
+      document.getElementById('partyA-addr').value = s.aAddr;
+      document.getElementById('partyB-name').value = s.bName;
+      document.getElementById('partyB-tax').value = s.bTax;
+      document.getElementById('partyB-rep').value = s.bRep;
+      document.getElementById('partyB-addr').value = s.bAddr;
+      document.getElementById('doc-scope').value = s.scope;
+      document.getElementById('doc-value').value = s.value;
+      document.getElementById('doc-duration').value = s.duration;
+      document.getElementById('doc-extra').value = s.extra;
+      updateDocPreview();
+    }
+
+    function clearDocData() {
+      ['doc-number', 'partyA-name', 'partyA-tax', 'partyA-rep', 'partyA-addr',
+       'partyB-name', 'partyB-tax', 'partyB-rep', 'partyB-addr',
+       'doc-scope', 'doc-value', 'doc-duration', 'doc-extra'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      updateDocPreview();
+      showToast('Đã xóa trắng biểu mẫu.');
+    }
+
+    function onDocTypeChange() {
+      fillSampleDocData();
+    }
+
+    function buildDocumentHTML() {
+      const type = document.getElementById('doc-type').value;
+      const num = escapeHTML(document.getElementById('doc-number').value || '.../2026');
+      const place = escapeHTML(document.getElementById('doc-place').value || 'TP. Hồ Chí Minh');
+      const dateVal = document.getElementById('doc-date').value;
+      const d = dateVal ? new Date(dateVal) : new Date();
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+
+      const aName = escapeHTML(document.getElementById('partyA-name').value || '..................................................');
+      const aTax = escapeHTML(document.getElementById('partyA-tax').value || '....................');
+      const aRep = escapeHTML(document.getElementById('partyA-rep').value || '..................................');
+      const aAddr = escapeHTML(document.getElementById('partyA-addr').value || '..................................................');
+
+      const bName = escapeHTML(document.getElementById('partyB-name').value || '..................................................');
+      const bTax = escapeHTML(document.getElementById('partyB-tax').value || '....................');
+      const bRep = escapeHTML(document.getElementById('partyB-rep').value || '..................................');
+      const bAddr = escapeHTML(document.getElementById('partyB-addr').value || '..................................................');
+
+      const scope = escapeHTML(document.getElementById('doc-scope').value || '..................................................');
+      const valNum = parseCurrency(document.getElementById('doc-value').value);
+      const valText = valNum > 0
+        ? `${formatNumber(valNum)} đồng (Bằng chữ: ${numberToVietnameseWords(valNum)})`
+        : '.................... đồng';
+      const duration = escapeHTML(document.getElementById('doc-duration').value || '..................................');
+      const extra = escapeHTML(document.getElementById('doc-extra').value || '....................');
+      const dispute = escapeHTML(document.getElementById('doc-dispute').value);
+
+      let title = '', basis = '', pALabel = 'BÊN A', pBLabel = 'BÊN B', clauses = '';
+
+      if (type === 'service') {
+        title = 'HỢP ĐỒNG CUNG CẤP DỊCH VỤ';
+        pALabel = 'BÊN A (BÊN SỬ DỤNG DỊCH VỤ)';
+        pBLabel = 'BÊN B (BÊN CUNG CẤP DỊCH VỤ)';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;</p>
+          <p style="font-style: italic;">- Căn cứ Luật Thương mại số 36/2005/QH11 ngày 14/06/2005;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ nhu cầu và năng lực thực tế của hai bên.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. PHẠM VI CÔNG VIỆC VÀ NGHIỆM THU</strong></p>
+          <p>1.1. Bên A thuê và Bên B đồng ý cung cấp dịch vụ với phạm vi công việc: ${scope}</p>
+          <p>1.2. Thời hạn thực hiện: ${duration}. Kết quả dịch vụ được xác nhận bằng Biên bản nghiệm thu có chữ ký của đại diện có thẩm quyền hai bên.</p>
+          <p><strong>ĐIỀU 2. PHÍ DỊCH VỤ VÀ THANH TOÁN</strong></p>
+          <p>2.1. Tổng giá trị Hợp đồng là: <strong>${valText}</strong>.</p>
+          <p>2.2. Bên A thanh toán bằng chuyển khoản trong vòng 07 ngày làm việc kể từ ngày hai bên ký Biên bản nghiệm thu và Bên B xuất hóa đơn điện tử hợp lệ.</p>
+          <p><strong>ĐIỀU 3. PHẠT VI PHẠM VÀ BẢO MẬT</strong></p>
+          <p>3.1. Bên vi phạm nghĩa vụ hợp đồng phải chịu mức phạt vi phạm bằng <strong>${extra}%</strong> giá trị phần nghĩa vụ hợp đồng bị vi phạm (không vượt quá mức trần 8% theo Điều 301 Luật Thương mại 2005).</p>
+          <p>3.2. Hai bên cam kết bảo mật toàn bộ thông tin, tài liệu và dữ liệu kinh doanh tiếp nhận trong quá trình thực hiện Hợp đồng.</p>
+          <p><strong>ĐIỀU 4. GIẢI QUYẾT TRANH CHẤP VÀ HIỆU LỰC</strong></p>
+          <p>4.1. Mọi tranh chấp không thể giải quyết qua thương lượng sẽ được đưa ra <strong>${dispute}</strong> để giải quyết theo pháp luật Việt Nam.</p>
+          <p>4.2. Hợp đồng lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản và có hiệu lực kể từ ngày ký.</p>
+        `;
+      } else if (type === 'nda') {
+        title = 'THỎA THUẬN BẢO MẬT THÔNG TIN (NDA)';
+        pALabel = 'BÊN A (BÊN TIẾT LỘ THÔNG TIN)';
+        pBLabel = 'BÊN B (BÊN TIẾP NHẬN THÔNG TIN)';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ nhu cầu bảo vệ bí mật kinh doanh và thông tin nội bộ giữa các bên.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. ĐỊNH NGHĨA THÔNG TIN BẢO MẬT VÀ NGOẠI LỆ</strong></p>
+          <p>1.1. Thông tin bảo mật bao gồm toàn bộ tài liệu, dữ liệu thuộc phạm vi: ${scope}</p>
+          <p>1.2. Nghĩa vụ bảo mật không áp dụng đối với thông tin đã công khai hợp pháp hoặc buộc phải cung cấp theo yêu cầu bằng văn bản của cơ quan nhà nước có thẩm quyền.</p>
+          <p><strong>ĐIỀU 2. NGHĨA VỤ BẢO VỆ VÀ THỜI HẠN BẢO MẬT</strong></p>
+          <p>2.1. Bên B chỉ sử dụng Thông tin bảo mật đúng mục đích hợp tác; không sao chép, tiết lộ cho bên thứ ba khi chưa có sự chấp thuận bằng văn bản của Bên A.</p>
+          <p>2.2. Nghĩa vụ bảo mật duy trì hiệu lực trong thời hạn: <strong>${duration}</strong>.</p>
+          <p><strong>ĐIỀU 3. CHẾ TÀI VI PHẠM VÀ GIẢI QUYẾT TRANH CHẤP</strong></p>
+          <p>3.1. Trường hợp vi phạm nghĩa vụ bảo mật, Bên B chịu phạt vi phạm tương đương <strong>${valText}</strong> (${extra}) và bồi thường toàn bộ thiệt hại thực tế phát sinh cho Bên A.</p>
+          <p>3.2. Tranh chấp phát sinh được giải quyết tại <strong>${dispute}</strong>. Thỏa thuận lập thành 02 bản có giá trị pháp lý như nhau.</p>
+        `;
+      } else if (type === 'liquidation') {
+        title = 'BIÊN BẢN THANH LÝ HỢP ĐỒNG';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ Hợp đồng đã ký kết và kết quả nghiệm thu thực tế giữa hai bên.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. XÁC NHẬN KẾT QUẢ THỰC HIỆN</strong></p>
+          <p>1.1. Hai bên thống nhất thanh lý Hợp đồng gốc: ${scope}</p>
+          <p>1.2. Tình trạng thực hiện và nghiệm thu: ${duration}.</p>
+          <p><strong>ĐIỀU 2. ĐỐI CHIẾU CÔNG NỢ VÀ QUYẾT TOÁN</strong></p>
+          <p>2.1. Tổng giá trị quyết toán cuối cùng của Hợp đồng là: <strong>${valText}</strong>.</p>
+          <p>2.2. Số tiền còn phải thanh toán giữa hai bên: <strong>${extra}</strong>.</p>
+          <p><strong>ĐIỀU 3. CHẤM DỨT QUYỀN VÀ NGHĨA VỤ</strong></p>
+          <p>3.1. Kể từ ngày ký Biên bản này và hoàn tất nghĩa vụ tài chính tại Điều 2, Hợp đồng gốc chấm dứt hiệu lực. Hai bên không còn khiếu nại nào liên quan (trừ nghĩa vụ bảo mật, bảo hành nếu có thỏa thuận riêng).</p>
+          <p>3.2. Biên bản lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.</p>
+        `;
+      } else if (type === 'labor') {
+        title = 'HỢP ĐỒNG LAO ĐỘNG';
+        pALabel = 'BÊN A (NGƯỜI SỬ DỤNG LAO ĐỘNG)';
+        pBLabel = 'BÊN B (NGƯỜI LAO ĐỘNG)';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Lao động số 45/2019/QH14 ngày 20/11/2019;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ nhu cầu sử dụng lao động và thỏa thuận tự nguyện giữa hai bên.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. LOẠI HỢP ĐỒNG, CÔNG VIỆC VÀ ĐỊA ĐIỂM LÀM VIỆC</strong></p>
+          <p>1.1. Loại hợp đồng và thời hạn: <strong>${duration}</strong>.</p>
+          <p>1.2. Chức danh chuyên môn: ${bRep}. Công việc phải làm: ${scope}</p>
+          <p><strong>ĐIỀU 2. THỜI GIỜ LÀM VIỆC, TIỀN LƯƠNG VÀ BẢO HIỂM</strong></p>
+          <p>2.1. Thời giờ làm việc: 08 giờ/ngày, không quá 48 giờ/tuần theo Nội quy lao động của Công ty.</p>
+          <p>2.2. Mức lương chính: <strong>${valText}/tháng</strong>. Phụ cấp và khoản bổ sung: ${extra}.</p>
+          <p>2.3. Chế độ BHXH, BHYT, BHTN: Thực hiện trích đóng đầy đủ theo quy định của pháp luật hiện hành.</p>
+          <p><strong>ĐIỀU 3. BẢO MẬT NỘI BỘ VÀ HIỆU LỰC</strong></p>
+          <p>3.1. Bên B có nghĩa vụ tuân thủ Nội quy lao động, bảo mật bí mật kinh doanh, dữ liệu khách hàng của Bên A trong và sau thời gian làm việc.</p>
+          <p>3.2. Hợp đồng lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.</p>
+        `;
+      } else if (type === 'poa') {
+        title = 'GIẤY ỦY QUYỀN';
+        pALabel = 'BÊN ỦY QUYỀN';
+        pBLabel = 'BÊN ĐƯỢC ỦY QUYỀN';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ Điều lệ tổ chức và hoạt động của Doanh nghiệp.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. PHẠM VI ỦY QUYỀN</strong></p>
+          <p>1.1. Bên Ủy quyền đồng ý ủy quyền cho Bên Được ủy quyền nhân danh Doanh nghiệp thực hiện các công việc cụ thể sau: ${scope}</p>
+          <p>1.2. Hạn mức giao dịch được ký (nếu có): <strong>${valText}</strong>.</p>
+          <p><strong>ĐIỀU 2. THỜI HẠN ỦY QUYỀN VÀ ĐIỀU KIỆN THỰC HIỆN</strong></p>
+          <p>2.1. Thời hạn ủy quyền: <strong>${duration}</strong>.</p>
+          <p>2.2. Quy định về ủy quyền lại: ${extra}.</p>
+          <p><strong>ĐIỀU 3. CAM KẾT TRÁCH NHIỆM</strong></p>
+          <p>3.1. Bên Ủy quyền chịu trách nhiệm trước pháp luật về mọi giao dịch do Bên Được ủy quyền xác lập trong đúng phạm vi ủy quyền nêu trên.</p>
+          <p>3.2. Bên Được ủy quyền có nghĩa vụ thực hiện công việc trung thực, cẩn trọng và báo cáo đầy đủ kết quả cho Bên Ủy quyền.</p>
+        `;
+      } else if (type === 'mou') {
+        title = 'BIÊN BẢN GHI NHỚ HỢP TÁC (MOU)';
+        basis = `
+          <p style="font-style: italic;">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;</p>
+          <p style="font-style: italic; margin-bottom: 10pt;">- Căn cứ thiện chí hợp tác phát triển kinh doanh giữa hai bên.</p>
+        `;
+        clauses = `
+          <p><strong>ĐIỀU 1. MỤC TIÊU VÀ NGUYÊN TẮC HỢP TÁC</strong></p>
+          <p>1.1. Hai bên thống nhất định hướng hợp tác trong lĩnh vực: ${scope}</p>
+          <p>1.2. Nguyên tắc phối hợp: Bình đẳng, tự nguyện, tôn trọng lợi ích hợp pháp của nhau và tuân thủ pháp luật Việt Nam.</p>
+          <p><strong>ĐIỀU 2. ĐẦU MỐI PHỐI HỢP VÀ BẢO MẬT</strong></p>
+          <p>2.1. Mỗi bên cử đầu mối đại diện để trao đổi kỹ thuật, phương án thương mại và tiến tới ký kết Hợp đồng chính thức trong thời hạn: <strong>${duration}</strong>.</p>
+          <p>2.2. Hai bên cam kết giữ bí mật mọi thông tin trao đổi trong khuôn khổ Biên bản ghi nhớ này.</p>
+          <p><strong>ĐIỀU 3. TÍNH CHẤT PHÁP LÝ VÀ HIỆU LỰC</strong></p>
+          <p>3.1. Trừ điều khoản Bảo mật thông tin, Biên bản ghi nhớ này ghi nhận thiện chí hợp tác và: <strong>${extra}</strong>.</p>
+          <p>3.2. Biên bản lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản và có hiệu lực kể từ ngày ký.</p>
+        `;
+      }
+
+      return `
+        <div style="text-align: center; margin-bottom: 14pt;">
+          <div style="font-weight: bold; font-size: 13pt; text-transform: uppercase;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div style="font-weight: bold; font-size: 13pt; margin-top: 2pt;">Độc lập - Tự do - Hạnh phúc</div>
+          <div style="width: 155px; border-bottom: 1px solid #000000; margin: 4pt auto 10pt auto;"></div>
+        </div>
+        <div style="text-align: right; font-style: italic; margin-bottom: 12pt;">
+          ${place}, ngày ${day} tháng ${month} năm ${year}
+        </div>
+        <div style="text-align: center; margin-bottom: 14pt;">
+          <div style="font-weight: bold; font-size: 15pt; text-transform: uppercase;">${title}</div>
+          <div style="font-style: italic; margin-top: 2pt;">Số: ${num}</div>
+        </div>
+        ${basis}
+        <p>Hôm nay, ngày ${day} tháng ${month} năm ${year}, tại ${place}, chúng tôi gồm:</p>
+        <p><strong>${pALabel}: ${aName}</strong></p>
+        <p>- Mã số thuế / CCCD: ${aTax}</p>
+        <p>- Địa chỉ: ${aAddr}</p>
+        <p style="margin-bottom: 8pt;">- Đại diện: ${aRep}</p>
+        <p><strong>${pBLabel}: ${bName}</strong></p>
+        <p>- Mã số thuế / CCCD: ${bTax}</p>
+        <p>- Địa chỉ: ${bAddr}</p>
+        <p style="margin-bottom: 10pt;">- Đại diện / Chức danh: ${bRep}</p>
+        ${clauses}
+        <table style="width: 100%; margin-top: 24pt; border-collapse: collapse; text-align: center;">
+          <tr>
+            <td style="width: 50%; vertical-align: top; padding: 6pt;">
+              <div style="font-weight: bold;">ĐẠI DIỆN ${pALabel.split('(')[0].trim()}</div>
+              <div style="font-style: italic; font-size: 11.5pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+              <div style="height: 68pt;"></div>
+              <div style="font-weight: bold;">${aRep.split('—')[0].trim()}</div>
+            </td>
+            <td style="width: 50%; vertical-align: top; padding: 6pt;">
+              <div style="font-weight: bold;">ĐẠI DIỆN ${pBLabel.split('(')[0].trim()}</div>
+              <div style="font-style: italic; font-size: 11.5pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+              <div style="height: 68pt;"></div>
+              <div style="font-weight: bold;">${bRep.split('—')[0].trim()}</div>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function updateDocPreview() {
+      document.getElementById('doc-preview-sheet').innerHTML = buildDocumentHTML();
+    }
+
+    function exportWordDoc() {
+      const type = document.getElementById('doc-type').value;
+      const fileNames = {
+        service: 'Hop_dong_Dich_vu_NLaws.doc',
+        nda: 'Thoa_thuan_Bao_mat_NDA_NLaws.doc',
+        liquidation: 'Bien_ban_Thanh_ly_NLaws.doc',
+        labor: 'Hop_dong_Lao_dong_NLaws.doc',
+        poa: 'Giay_Uy_quyen_NLaws.doc',
+        mou: 'Bien_ban_Ghi_nho_MOU_NLaws.doc'
+      };
+      const content = buildDocumentHTML();
+      const wordHTML = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>NLaws Document</title>
+          <style>
+            @page WordSection1 {
+              size: 21.0cm 29.7cm;
+              margin: 2.0cm 1.5cm 2.0cm 3.0cm;
+              mso-header-margin: 1.27cm;
+              mso-footer-margin: 1.27cm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.45; color: #000000; }
+            p { margin: 0 0 6pt 0; text-align: justify; }
+          </style>
+        </head>
+        <body><div class="WordSection1">${content}</div></body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileNames[type] || 'Van_ban_NLaws.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file Word (.doc) chuẩn thể thức Nghị định 30.');
+    }
+
+    /* =====================================================================
+       4. PHÂN HỆ 3: TÍNH TOÁN PHÁP LÝ (3 TAB)
+       ===================================================================== */
+    function switchCalcTab(tabId) {
+      document.querySelectorAll('.calc-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('calc-tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.calc-tab-btn').forEach(btn => {
+        if (btn.dataset.calcTab === tabId) {
+          btn.classList.add('bg-brand', 'text-white', 'shadow-xs');
+          btn.classList.remove('bg-white', 'text-slateSub', 'border', 'border-slate-200', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-brand', 'text-white', 'shadow-xs');
+          btn.classList.add('bg-white', 'text-slateSub', 'border', 'border-slate-200', 'hover:text-ink');
+        }
+      });
+    }
+
+    function calculatePenalty() {
+      const law = document.getElementById('pen-law').value;
+      const amt = parseCurrency(document.getElementById('pen-amount').value);
+      const rate = parseFloat(document.getElementById('pen-rate').value) || 0;
+      const interestRate = parseFloat(document.getElementById('pen-interest').value) || 0;
+      const days = parseInt(document.getElementById('pen-days').value, 10) || 0;
+
+      const warnings = [];
+      let validRate = rate;
+      let excessRate = 0;
+
+      if (law === 'commercial' && rate > 8) {
+        validRate = 8;
+        excessRate = rate - 8;
+        warnings.push('Vượt trần phạt vi phạm: Theo Điều 301 Luật Thương mại 2005, mức phạt đối với hợp đồng thương mại không được quá 8% giá trị phần nghĩa vụ bị vi phạm. Phần vượt trần có nguy cơ bị tuyên vô hiệu.');
+      }
+      if (interestRate > 20) {
+        warnings.push('Vượt trần lãi suất: Theo khoản 1 Điều 468 Bộ luật Dân sự 2015, lãi suất theo thỏa thuận không được vượt quá 20%/năm.');
+      }
+
+      const warnEl = document.getElementById('pen-warnings');
+      if (warnings.length > 0) {
+        warnEl.classList.remove('hidden');
+        warnEl.innerHTML = warnings.map(w => `
+          <div class="p-3 rounded-lg bg-status-warnBg border border-status-warn/30 text-status-warn text-xs leading-relaxed">${w}</div>
+        `).join('');
+      } else {
+        warnEl.classList.add('hidden');
+        warnEl.innerHTML = '';
+      }
+
+      const validPenalty = amt * (validRate / 100);
+      const excessPenalty = amt * (excessRate / 100);
+      const interestFee = amt * (interestRate / 100) * (days / 365);
+      const totalExtra = validPenalty + interestFee;
+      const grandTotal = amt + totalExtra;
+
+      document.getElementById('res-pen-valid').textContent = formatVND(validPenalty);
+      document.getElementById('res-pen-excess').textContent = formatVND(excessPenalty);
+      document.getElementById('res-pen-days-lbl').textContent = days;
+      document.getElementById('res-pen-int-lbl').textContent = interestRate;
+      document.getElementById('res-pen-interest').textContent = formatVND(interestFee);
+      document.getElementById('res-pen-total').textContent = formatVND(totalExtra);
+      document.getElementById('res-pen-grand').textContent = formatVND(grandTotal);
+
+      const pPrin = grandTotal > 0 ? (amt / grandTotal) * 100 : 100;
+      const pPen = grandTotal > 0 ? (validPenalty / grandTotal) * 100 : 0;
+      const pInt = grandTotal > 0 ? (interestFee / grandTotal) * 100 : 0;
+
+      document.getElementById('bar-principal').style.width = pPrin.toFixed(1) + '%';
+      document.getElementById('bar-penalty').style.width = pPen.toFixed(1) + '%';
+      document.getElementById('bar-interest').style.width = pInt.toFixed(1) + '%';
+      document.getElementById('pct-principal').textContent = pPrin.toFixed(1) + '%';
+      document.getElementById('pct-penalty').textContent = pPen.toFixed(1) + '%';
+      document.getElementById('pct-interest').textContent = pInt.toFixed(1) + '%';
+
+      document.getElementById('res-pen-basis').innerHTML = law === 'commercial'
+        ? '<strong>Căn cứ pháp lý:</strong> Điều 301 Luật Thương mại 2005 (mức phạt tối đa 8% giá trị phần nghĩa vụ bị vi phạm); Điều 306 Luật Thương mại 2005 về lãi nợ quá hạn (tính theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán) và khoản 1 Điều 468 Bộ luật Dân sự 2015.'
+        : '<strong>Căn cứ pháp lý:</strong> Điều 418 Bộ luật Dân sự 2015 (mức phạt vi phạm do các bên thỏa thuận); Điều 357 và Điều 468 Bộ luật Dân sự 2015 (trần lãi suất thỏa thuận 20%/năm; trường hợp không thỏa thuận áp dụng 10%/năm).';
+    }
+
+    function toggleCourtAmountInput() {
+      const isPriced = document.getElementById('court-priced').value === 'yes';
+      document.getElementById('court-amount-wrap').classList.toggle('hidden', !isPriced);
+    }
+
+    function calculateCourtFee() {
+      const type = document.getElementById('court-type').value;
+      const isPriced = document.getElementById('court-priced').value === 'yes';
+      const amt = parseCurrency(document.getElementById('court-amount').value);
+      const M = 1000000;
+      const B = 1000000000;
+      let fee = 0;
+      let formula = '';
+
+      if (!isPriced) {
+        fee = type === 'civil' ? 300000 : 3000000;
+        formula = type === 'civil'
+          ? 'Tranh chấp dân sự không có giá ngạch: Án phí sơ thẩm cố định 300.000 đ (Danh mục kèm Nghị quyết 326/2016/UBTVQH14).'
+          : 'Tranh chấp kinh doanh thương mại không có giá ngạch: Án phí sơ thẩm cố định 3.000.000 đ (Danh mục kèm Nghị quyết 326/2016/UBTVQH14).';
+      } else if (type === 'civil') {
+        if (amt <= 6 * M) {
+          fee = 300000;
+          formula = 'Dân sự — Bậc 1 (từ 6 triệu đ trở xuống): 300.000 đ.';
+        } else if (amt <= 400 * M) {
+          fee = amt * 0.05;
+          formula = `Dân sự — Bậc 2 (trên 6 triệu đến 400 triệu đ): 5% × ${formatVND(amt)} = ${formatVND(fee)}.`;
+        } else if (amt <= 800 * M) {
+          fee = 20 * M + (amt - 400 * M) * 0.04;
+          formula = `Dân sự — Bậc 3 (trên 400 triệu đến 800 triệu đ): 20.000.000 đ + 4% phần vượt 400 triệu đ = ${formatVND(fee)}.`;
+        } else if (amt <= 2 * B) {
+          fee = 36 * M + (amt - 800 * M) * 0.03;
+          formula = `Dân sự — Bậc 4 (trên 800 triệu đến 2 tỷ đ): 36.000.000 đ + 3% phần vượt 800 triệu đ = ${formatVND(fee)}.`;
+        } else if (amt <= 4 * B) {
+          fee = 72 * M + (amt - 2 * B) * 0.02;
+          formula = `Dân sự — Bậc 5 (trên 2 tỷ đến 4 tỷ đ): 72.000.000 đ + 2% phần vượt 2 tỷ đ = ${formatVND(fee)}.`;
+        } else {
+          fee = 112 * M + (amt - 4 * B) * 0.001;
+          formula = `Dân sự — Bậc 6 (trên 4 tỷ đ): 112.000.000 đ + 0,1% phần vượt 4 tỷ đ = ${formatVND(fee)}.`;
+        }
+      } else {
+        if (amt <= 60 * M) {
+          fee = 3000000;
+          formula = 'Kinh doanh thương mại — Bậc 1 (từ 60 triệu đ trở xuống): 3.000.000 đ.';
+        } else if (amt <= 400 * M) {
+          fee = amt * 0.05;
+          formula = `Kinh doanh thương mại — Bậc 2 (trên 60 triệu đến 400 triệu đ): 5% × ${formatVND(amt)} = ${formatVND(fee)}.`;
+        } else if (amt <= 800 * M) {
+          fee = 20 * M + (amt - 400 * M) * 0.04;
+          formula = `Kinh doanh thương mại — Bậc 3 (trên 400 triệu đến 800 triệu đ): 20.000.000 đ + 4% phần vượt 400 triệu đ = ${formatVND(fee)}.`;
+        } else if (amt <= 2 * B) {
+          fee = 36 * M + (amt - 800 * M) * 0.03;
+          formula = `Kinh doanh thương mại — Bậc 4 (trên 800 triệu đến 2 tỷ đ): 36.000.000 đ + 3% phần vượt 800 triệu đ = ${formatVND(fee)}.`;
+        } else if (amt <= 4 * B) {
+          fee = 72 * M + (amt - 2 * B) * 0.02;
+          formula = `Kinh doanh thương mại — Bậc 5 (trên 2 tỷ đến 4 tỷ đ): 72.000.000 đ + 2% phần vượt 2 tỷ đ = ${formatVND(fee)}.`;
+        } else {
+          fee = 112 * M + (amt - 4 * B) * 0.001;
+          formula = `Kinh doanh thương mại — Bậc 6 (trên 4 tỷ đ): 112.000.000 đ + 0,1% phần vượt 4 tỷ đ = ${formatVND(fee)}.`;
+        }
+      }
+
+      document.getElementById('res-court-fee').textContent = formatVND(fee);
+      document.getElementById('res-court-advance').textContent = formatVND(fee * 0.5);
+      document.getElementById('res-court-formula').textContent = formula;
+    }
+
+    function calculateHR() {
+      const salary = parseCurrency(document.getElementById('hr-salary').value);
+      const hasUnion = document.getElementById('hr-union').checked;
+
+      const dnBHXH = salary * 0.175;
+      const dnBHYT = salary * 0.03;
+      const dnBHTN = salary * 0.01;
+      const dnUnion = hasUnion ? salary * 0.02 : 0;
+      const dnTotal = dnBHXH + dnBHYT + dnBHTN + dnUnion;
+
+      const nldBHXH = salary * 0.08;
+      const nldBHYT = salary * 0.015;
+      const nldBHTN = salary * 0.01;
+      const nldTotal = nldBHXH + nldBHYT + nldBHTN;
+
+      document.getElementById('res-hr-total-cost').textContent = formatVND(salary + dnTotal);
+      document.getElementById('res-hr-net').textContent = formatVND(salary - nldTotal);
+
+      document.getElementById('res-hr-dn-bhxh').textContent = formatVND(dnBHXH);
+      document.getElementById('res-hr-dn-bhyt').textContent = formatVND(dnBHYT);
+      document.getElementById('res-hr-dn-bhtn').textContent = formatVND(dnBHTN);
+      document.getElementById('res-hr-dn-union').textContent = formatVND(dnUnion);
+      document.getElementById('res-hr-dn-total').textContent = formatVND(dnTotal);
+
+      document.getElementById('res-hr-nld-bhxh').textContent = formatVND(nldBHXH);
+      document.getElementById('res-hr-nld-bhyt').textContent = formatVND(nldBHYT);
+      document.getElementById('res-hr-nld-bhtn').textContent = formatVND(nldBHTN);
+      document.getElementById('res-hr-nld-total').textContent = formatVND(nldTotal);
+    }
+
+    /* =====================================================================
+       5. PHÂN HỆ 4: RÀ SOÁT RỦI RO HỢP ĐỒNG (8 TIÊU CHÍ + SVG GAUGE)
+       ===================================================================== */
+    const AUDIT_ITEMS = [
+      { id: 'a1', weight: 15, title: 'Tư cách chủ thể & Thẩm quyền ký kết', clause: 'Kiểm tra Giấy chứng nhận ĐKDN mới nhất và đính kèm Giấy ủy quyền hợp lệ nếu người ký không phải người đại diện theo pháp luật (Điều 142 BLDS 2015).' },
+      { id: 'a2', weight: 15, title: 'Phạm vi công việc & Tiêu chí nghiệm thu', clause: 'Quy định rõ tiêu chuẩn bàn giao, thời hạn phản hồi nghiệm thu (ví dụ: 05 ngày làm việc) và cơ chế mặc định chấp nhận khi quá hạn.' },
+      { id: 'a3', weight: 15, title: 'Điều khoản thanh toán & Chứng từ', clause: 'Nêu rõ giá trị đã/chưa gồm thuế GTGT, thời điểm xuất hóa đơn điện tử và thời hạn chuyển khoản gắn liền với Biên bản nghiệm thu.' },
+      { id: 'a4', weight: 15, title: 'Phạt vi phạm & Giới hạn bồi thường', clause: 'Quy định mức phạt 8% giá trị phần nghĩa vụ vi phạm (Điều 301 LTM 2005), lãi chậm trả và mức trần trách nhiệm bồi thường thiệt hại.' },
+      { id: 'a5', weight: 10, title: 'Bảo mật thông tin & Sở hữu trí tuệ', clause: 'Xác lập nghĩa vụ bảo mật dữ liệu sau khi chấm dứt hợp đồng và phân định rõ quyền sở hữu trí tuệ đối với sản phẩm bàn giao.' },
+      { id: 'a6', weight: 10, title: 'Sự kiện bất khả kháng', clause: 'Định nghĩa rõ sự kiện bất khả kháng, thời hạn thông báo bằng văn bản và cơ chế gia hạn hoặc chấm dứt hợp đồng không bị phạt.' },
+      { id: 'a7', weight: 10, title: 'Chấm dứt hợp đồng trước hạn', clause: 'Quy định rõ các trường hợp đơn phương chấm dứt, thời hạn báo trước và nguyên tắc quyết toán phần công việc đã hoàn thành.' },
+      { id: 'a8', weight: 10, title: 'Cơ quan giải quyết tranh chấp & Luật áp dụng', clause: 'Chỉ định pháp luật Việt Nam điều chỉnh và lựa chọn Tòa án nhân dân có thẩm quyền hoặc Trung tâm Trọng tài Quốc tế Việt Nam (VIAC).' }
+    ];
+
+    const auditState = {};
+    AUDIT_ITEMS.forEach(item => auditState[item.id] = 'partial');
+    let currentAuditReportText = '';
+
+    function renderAuditItems() {
+      const container = document.getElementById('audit-items-container');
+      container.innerHTML = AUDIT_ITEMS.map((item, idx) => {
+        const st = auditState[item.id];
+        return `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-sm text-ink">
+              <span class="text-xs font-semibold text-slateDim mr-1.5 tabular-nums">0${idx + 1}.</span>
+              <span class="font-medium">${item.title}</span>
+            </div>
+            <div class="inline-flex rounded-lg border border-slate-200 bg-canvas p-0.5 shrink-0">
+              <button type="button" onclick="setAuditStatus('${item.id}', 'full')" class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${st === 'full' ? 'bg-status-safe text-white' : 'text-slateSub hover:text-ink'}">Đã có đủ</button>
+              <button type="button" onclick="setAuditStatus('${item.id}', 'partial')" class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${st === 'partial' ? 'bg-status-warn text-white' : 'text-slateSub hover:text-ink'}">Chưa rõ ràng</button>
+              <button type="button" onclick="setAuditStatus('${item.id}', 'none')" class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${st === 'none' ? 'bg-status-danger text-white' : 'text-slateSub hover:text-ink'}">Thiếu / Rủi ro</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      evaluateAudit();
+    }
+
+    function setAuditStatus(id, status) {
+      auditState[id] = status;
+      renderAuditItems();
+    }
+
+    function resetAudit() {
+      AUDIT_ITEMS.forEach(item => auditState[item.id] = 'none');
+      renderAuditItems();
+      showToast('Đã đặt lại bảng rà soát rủi ro.');
+    }
+
+    function evaluateAudit() {
+      let score = 0;
+      const gaps = [];
+
+      AUDIT_ITEMS.forEach(item => {
+        const st = auditState[item.id];
+        if (st === 'full') score += item.weight;
+        else if (st === 'partial') {
+          score += item.weight * 0.5;
+          gaps.push({ ...item, label: 'Chưa rõ ràng', isHigh: false });
+        } else {
+          gaps.push({ ...item, label: 'Thiếu / Rủi ro', isHigh: true });
+        }
+      });
+
+      score = Math.round(score);
+      document.getElementById('audit-score').textContent = score;
+
+      const circle = document.getElementById('audit-gauge-circle');
+      const circumference = 263.89;
+      circle.style.strokeDashoffset = circumference - (score / 100) * circumference;
+
+      const badge = document.getElementById('audit-level-badge');
+      const summary = document.getElementById('audit-summary-text');
+      let riskLevel = '';
+
+      if (score >= 80) {
+        riskLevel = 'An toàn / Rủi ro Thấp';
+        circle.style.stroke = '#059669';
+        badge.className = 'inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-status-safeBg text-status-safe';
+        summary.textContent = 'Cấu trúc hợp đồng tương đối chặt chẽ, có thể tiến hành rà soát chi tiết trước khi ký.';
+      } else if (score >= 50) {
+        riskLevel = 'Rủi ro Trung bình';
+        circle.style.stroke = '#D97706';
+        badge.className = 'inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-status-warnBg text-status-warn';
+        summary.textContent = 'Còn một số điều khoản chưa rõ ràng, cần bổ sung để tránh tranh chấp khi thực hiện.';
+      } else {
+        riskLevel = 'Rủi ro Cao';
+        circle.style.stroke = '#DC2626';
+        badge.className = 'inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-status-dangerBg text-status-danger';
+        summary.textContent = 'Thiếu nhiều điều khoản bảo vệ cốt lõi. Khuyến nghị hoàn thiện lại hợp đồng trước khi ký.';
+      }
+      badge.textContent = riskLevel;
+
+      const gapsEl = document.getElementById('audit-gaps-container');
+      if (gaps.length === 0) {
+        gapsEl.innerHTML = `<div class="p-3.5 rounded-xl bg-status-safeBg text-status-safe text-xs font-medium">Hợp đồng đã đáp ứng đầy đủ 8 tiêu chí kiểm soát cơ bản.</div>`;
+      } else {
+        gapsEl.innerHTML = gaps.map((g, i) => `
+          <div class="p-3 rounded-xl bg-canvas border border-slate-200/80 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-ink">${i + 1}. ${g.title}</span>
+              <span class="text-[11px] font-semibold ${g.isHigh ? 'text-status-danger' : 'text-status-warn'}">${g.label}</span>
+            </div>
+            <p class="text-xs text-slateSub leading-relaxed"><strong>Gợi ý:</strong> ${g.clause}</p>
+          </div>
+        `).join('');
+      }
+
+      currentAuditReportText =
+`BÁO CÁO RÀ SOÁT RỦI RO HỢP ĐỒNG — NLAWS (MEMBER OF NNETWORK)
+============================================================
+- Điểm an toàn: ${score}/100 (${riskLevel})
+- Số hạng mục cần bổ sung/làm rõ: ${gaps.length}/8
+
+CHI TIẾT LỖ HỔNG & GỢI Ý ĐIỀU KHOẢN:
+${gaps.length === 0 ? '- Đạt 8/8 tiêu chí kiểm soát cơ bản.' : gaps.map((g, i) => `${i + 1}. [${g.label}] ${g.title}\n   Gợi ý: ${g.clause}`).join('\n')}`;
+    }
+
+    function sendAuditViaEmail() {
+      const subject = `[NLaws] Yêu cầu rà soát hợp đồng — Điểm rủi ro: ${document.getElementById('audit-score').textContent}/100`;
+      window.location.href = `mailto:${NLAWS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(currentAuditReportText)}`;
+    }
+
+    function sendAuditViaZalo() {
+      copyToClipboard(currentAuditReportText, 'Đã sao chép báo cáo rủi ro. Đang mở Zalo OA NLaws...');
+      window.open(NLAWS_CONFIG.zaloOAUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyAuditReport() {
+      copyToClipboard(currentAuditReportText, 'Đã sao chép báo cáo rà soát rủi ro.');
+    }
+
+    /* =====================================================================
+       6. PHÂN HỆ 5: ĐÓNG GÓP & ĐỀ XUẤT CẢI TIẾN
+       ===================================================================== */
+    const FB_STORAGE_KEY = 'nlaws_feedback_history_v2';
+    let selectedFeedbackCategory = 'Đề xuất mẫu văn bản';
+    let selectedFeedbackRating = 5;
+
+    function selectFeedbackCategory(btnEl, category) {
+      selectedFeedbackCategory = category;
+      document.querySelectorAll('.fb-cat-btn').forEach(b => {
+        if (b === btnEl) {
+          b.classList.add('border-brand', 'bg-brand-soft', 'text-brand');
+          b.classList.remove('border-slate-200', 'bg-white', 'text-slateSub');
+        } else {
+          b.classList.remove('border-brand', 'bg-brand-soft', 'text-brand');
+          b.classList.add('border-slate-200', 'bg-white', 'text-slateSub');
+        }
+      });
+    }
+
+    function renderFeedbackStars() {
+      const container = document.getElementById('fb-stars');
+      container.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" onclick="setFeedbackRating(${n})" aria-label="Đánh giá ${n} sao" class="p-0.5 focus:outline-none">
+          <svg class="w-5 h-5 ${n <= selectedFeedbackRating ? 'text-brand fill-brand' : 'text-slate-300 fill-none'}" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+          </svg>
+        </button>
+      `).join('') + `<span class="text-xs text-slateSub ml-2 tabular-nums">${selectedFeedbackRating}/5 sao</span>`;
+    }
+
+    function setFeedbackRating(n) {
+      selectedFeedbackRating = n;
+      renderFeedbackStars();
+    }
+
+    function getStoredFeedbacks() {
+      try {
+        return JSON.parse(localStorage.getItem(FB_STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderFeedbackHistory() {
+      const list = getStoredFeedbacks();
+      document.getElementById('fb-count-badge').textContent = `${list.length} mục`;
+      const container = document.getElementById('fb-history-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slateDim py-8 text-center">Chưa có đóng góp nào được lưu trên thiết bị này.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="p-3.5 rounded-xl bg-canvas border border-slate-200/80 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-brand">${escapeHTML(item.category)}</span>
+            <span class="text-[11px] text-slateDim tabular-nums">${item.rating}/5 sao • ${escapeHTML(item.time)}</span>
+          </div>
+          <p class="text-xs text-ink leading-relaxed">${escapeHTML(item.content)}</p>
+          <div class="text-[11px] text-slateSub">Người gửi: ${escapeHTML(item.sender)}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearAllFeedback() {
+      localStorage.removeItem(FB_STORAGE_KEY);
+      renderFeedbackHistory();
+      showToast('Đã xóa toàn bộ nhật ký đóng góp trên thiết bị.');
+    }
+
+    function submitFeedback(channel) {
+      const content = document.getElementById('fb-content').value.trim();
+      if (!content) {
+        showToast('Vui lòng nhập nội dung đóng góp chi tiết.');
+        return;
+      }
+
+      const sender = document.getElementById('fb-name').value.trim() || 'Ẩn danh';
+      const contact = document.getElementById('fb-contact').value.trim() || 'Không cung cấp';
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
+      const record = {
+        id: 'fb_' + Date.now(),
+        category: selectedFeedbackCategory,
+        rating: selectedFeedbackRating,
+        sender,
+        contact,
+        content,
+        time: timeStr
+      };
+
+      const list = getStoredFeedbacks();
+      list.unshift(record);
+      localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(list));
+      renderFeedbackHistory();
+
+      if (NLAWS_CONFIG.webhookUrl) {
+        fetch(NLAWS_CONFIG.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      }
+
+      const formattedBody =
+`ĐÓNG GÓP & ĐỀ XUẤT CẢI TIẾN — NLAWS (MEMBER OF NNETWORK)
+========================================================
+- Phân loại: ${record.category}
+- Đánh giá: ${record.rating}/5 sao
+- Người gửi: ${record.sender}
+- Liên hệ: ${record.contact}
+- Thời gian: ${record.time}
+
+NỘI DUNG CHI TIẾT:
+${record.content}`;
+
+      document.getElementById('fb-content').value = '';
+
+      if (channel === 'email') {
+        showToast('Đã lưu nhật ký và mở trình soạn Email NLaws.');
+        const subject = `[NLaws Đóng góp] ${record.category}`;
+        window.location.href = `mailto:${NLAWS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
+      } else if (channel === 'zalo') {
+        copyToClipboard(formattedBody, 'Đã lưu nhật ký và sao chép nội dung. Đang mở Zalo OA...');
+        window.open(NLAWS_CONFIG.zaloOAUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Đã lưu đóng góp vào nhật ký cục bộ trên trình duyệt.');
+      }
+    }
+
+    /* =====================================================================
+       7. KHỞI TẠO HỆ THỐNG
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      bindConfigLinks();
+      document.getElementById('doc-date').value = new Date().toISOString().split('T')[0];
+
+      switchModule('overview');
+      fillSampleDocData();
+      switchCalcTab('penalty');
+      calculatePenalty();
+      calculateCourtFee();
+      calculateHR();
+      renderAuditItems();
+
+      const firstCatBtn = document.querySelector('.fb-cat-btn');
+      if (firstCatBtn) selectFeedbackCategory(firstCatBtn, 'Đề xuất mẫu văn bản');
+      renderFeedbackStars();
+      renderFeedbackHistory();
+    });
+  </script>
+</body>
+</html>
+```
