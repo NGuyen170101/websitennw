@@ -756,13 +756,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       transition: transform 0.25s var(--ease-spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .console-item-live {
-      background: rgba(236, 253, 245, 0.65);
-      border-color: rgba(16, 185, 129, 0.28);
+    a.console-item.console-item-live {
+      background: linear-gradient(135deg, rgba(236, 253, 245, 0.85), rgba(240, 249, 255, 0.88));
+      border: 1px solid rgba(16, 185, 129, 0.28);
     }
 
     .console-item:hover {
@@ -772,8 +772,9 @@
       transform: translateX(5px);
     }
 
-    .console-item-live:hover {
+    a.console-item.console-item-live:hover {
       border-color: #10b981;
+      background: #ffffff;
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16);
     }
 
@@ -786,34 +787,49 @@
       flex: 1;
     }
 
-    .console-item strong {
+    .console-item-text strong {
       display: block;
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.38;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 2px;
+      word-break: break-word;
     }
 
-    .console-item span {
+    /* Chỉ áp dụng monospace cho dòng tên miền, không ảnh hưởng tới badge trạng thái */
+    .console-item-text .item-domain {
       display: block;
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--accent);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+
+    /* Chuẩn hóa đồng nhất chiều cao và căn giữa cho cả .pill-soon và .pill-beta */
+    .pill-soon,
+    .pill-beta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 26px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
     }
 
     .pill-soon {
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
       background: rgba(37, 99, 235, 0.08);
       color: var(--accent-2);
       border: 1px solid rgba(37, 99, 235, 0.18);
-      transition: all 0.2s ease;
     }
 
     .console-item:hover .pill-soon,
@@ -824,49 +840,41 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
-    /* Badge trạng thái Thử nghiệm cho NLaws */
+    /* Badge trạng thái Thử nghiệm dùng ::before để chấm xanh luôn thẳng hàng tuyệt đối */
     .pill-beta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
       background: rgba(16, 185, 129, 0.12);
       color: #047857;
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      transition: all 0.2s ease;
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
-    .pill-beta-dot {
+    .pill-beta::before {
+      content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #10b981;
       flex-shrink: 0;
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
-      animation: pulseBeta 2.2s infinite;
+      animation: pulseGreen 2s infinite;
+      transition: background 0.2s ease;
     }
 
-    @keyframes pulseBeta {
+    @keyframes pulseGreen {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
-    .console-item:hover .pill-beta,
-    .card:hover .pill-beta {
-      border-color: transparent;
-      color: #ffffff;
+    .console-item-live:hover .pill-beta,
+    .card-live:hover .pill-beta {
       background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: transparent;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
     }
 
-    .console-item:hover .pill-beta-dot,
-    .card:hover .pill-beta-dot {
+    .console-item-live:hover .pill-beta::before,
+    .card-live:hover .pill-beta::before {
       background: #ffffff;
     }
 
@@ -1281,6 +1289,16 @@
       }
     }
 
+    @media (max-width: 420px) {
+      .console-card {
+        padding: 18px;
+      }
+      .console-item {
+        padding: 12px 13px;
+        gap: 10px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1384,15 +1402,15 @@
           <a href="./nlaws.html" class="console-item console-item-live">
             <div class="console-item-text">
               <strong>Pháp lý • NLaws</strong>
-              <span>nlaws.nnetwork.site</span>
+              <span class="item-domain">nlaws.nnetwork.site</span>
             </div>
-            <span class="pill-beta"><span class="pill-beta-dot"></span>Thử nghiệm</span>
+            <span class="pill-beta">Thử nghiệm</span>
           </a>
 
           <button type="button" class="console-item" data-feature="NNetwork Commerce & Services" data-desc="Đơn vị thành viên phụ trách thương mại, phân phối dịch vụ doanh nghiệp và phát triển mạng lưới đối tác thị trường.">
             <div class="console-item-text">
               <strong>Thương mại &amp; Dịch vụ • NNetwork Commerce</strong>
-              <span>commerce.nnetwork.site</span>
+              <span class="item-domain">commerce.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
@@ -1400,7 +1418,7 @@
           <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ cung cấp dịch vụ chuyển đổi số, hạ tầng số viễn thông, xây dựng nền tảng vận hành, tự động hóa quy trình và hạ tầng ứng dụng cho doanh nghiệp.">
             <div class="console-item-text">
               <strong>Chuyển đổi số • NNetwork Tech &amp; Digital</strong>
-              <span>tech.nnetwork.site</span>
+              <span class="item-domain">tech.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
@@ -1408,7 +1426,7 @@
           <button type="button" class="console-item" data-feature="NNetwork Logistics" data-desc="Đơn vị cung cấp giải pháp logistics tổng hợp, vận tải đa phương thức, quản lý kho bãi và tối ưu chuỗi cung ứng cho doanh nghiệp.">
             <div class="console-item-text">
               <strong>Logistics Tổng hợp • NNetwork Logistics</strong>
-              <span>logistics.nnetwork.site</span>
+              <span class="item-domain">logistics.nnetwork.site</span>
             </div>
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
@@ -1427,11 +1445,11 @@
       </div>
 
       <div class="grid-2">
-        <article class="card tilt-card reveal">
+        <article class="card card-live tilt-card reveal">
           <div>
             <div class="card-top">
               <span class="card-code">01 • PHÁP LÝ</span>
-              <span class="pill-beta"><span class="pill-beta-dot"></span>Thử nghiệm</span>
+              <span class="pill-beta">Thử nghiệm</span>
             </div>
             <span class="card-domain">nlaws.nnetwork.site</span>
             <h3>NLaws — Tư vấn Pháp lý</h3>
