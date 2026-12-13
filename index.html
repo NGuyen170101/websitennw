@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -5,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NNetwork — Cổng thông tin Hệ sinh thái & Đơn vị Thành viên</title>
   <meta name="description" content="NNetwork — Hệ sinh thái đa ngành kết nối các đơn vị thành viên: NLaws (Pháp lý), Thương mại Dịch vụ, Công nghệ Chuyển đổi số và Logistics Tổng hợp." />
+
+  <!-- Kiểm tra ?skipIntro=1 ngay trước khi render body để tránh nháy màn hình Intro -->
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get("skipIntro") === "1") {
+          document.documentElement.classList.add("skip-intro");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     :root {
       --bg-base: #f2f7ff;
@@ -29,6 +42,15 @@
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Bỏ qua màn hình Intro ngay lập tức khi quay lại bằng ?skipIntro=1 */
+    html.skip-intro .intro-overlay {
+      display: none !important;
+    }
+
+    html.skip-intro body {
+      overflow: auto !important;
     }
 
     * {
@@ -70,7 +92,7 @@
       overflow: hidden;
     }
 
-    h1, h2, h3, .brand-name, .status-badge, .pill-soon, .card-code {
+    h1, h2, h3, .brand-name, .status-badge, .pill-soon, .pill-beta, .card-code {
       text-wrap: balance;
     }
 
@@ -723,6 +745,7 @@
       width: 100%;
       text-align: left;
       appearance: none;
+      text-decoration: none;
       background: rgba(240, 247, 255, 0.82);
       border: 1px solid rgba(37, 99, 235, 0.12);
       border-radius: var(--radius-md);
@@ -737,11 +760,21 @@
       transition: transform 0.25s var(--ease-spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
 
+    .console-item-live {
+      background: rgba(236, 253, 245, 0.65);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
     .console-item:hover {
       border-color: var(--accent);
       background: #ffffff;
       box-shadow: 0 10px 24px rgba(14, 116, 210, 0.12);
       transform: translateX(5px);
+    }
+
+    .console-item-live:hover {
+      border-color: #10b981;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16);
     }
 
     .console-item:active {
@@ -789,6 +822,52 @@
       color: #ffffff;
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Badge trạng thái Thử nghiệm cho NLaws */
+    .pill-beta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      transition: all 0.2s ease;
+    }
+
+    .pill-beta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: pulseBeta 2.2s infinite;
+    }
+
+    @keyframes pulseBeta {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .console-item:hover .pill-beta,
+    .card:hover .pill-beta {
+      border-color: transparent;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .console-item:hover .pill-beta-dot,
+    .card:hover .pill-beta-dot {
+      background: #ffffff;
     }
 
     /* Section Styling */
@@ -933,6 +1012,10 @@
       z-index: 1;
       width: 100%;
       appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       background: rgba(239, 246, 255, 0.9);
       border: 1px solid rgba(37, 99, 235, 0.2);
       color: var(--accent-2);
@@ -942,7 +1025,7 @@
       padding: 11px 16px;
       border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.22s var(--ease-spring), background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s var(--ease-spring), background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, filter 0.2s ease;
     }
 
     .card-btn:hover {
@@ -955,6 +1038,19 @@
 
     .card-btn:active {
       transform: scale(0.98);
+    }
+
+    /* Nút nổi bật sẵn cho đơn vị đã mở thử nghiệm (NLaws) */
+    .card-btn-live {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+    }
+
+    .card-btn-live:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
     }
 
     /* Footer */
@@ -1285,13 +1381,13 @@
           <span class="console-tag">Ecosystem</span>
         </div>
         <div class="console-list">
-          <button type="button" class="console-item" data-feature="NLaws — Tư vấn Pháp lý (Member of NNetwork)" data-desc="Đơn vị thành viên chuyên trách tư vấn pháp lý doanh nghiệp, hợp đồng thương mại và quản trị rủi ro. Cổng thông tin riêng đang hoàn thiện.">
+          <a href="./nlaws.html" class="console-item console-item-live">
             <div class="console-item-text">
               <strong>Pháp lý • NLaws</strong>
               <span>nlaws.nnetwork.site</span>
             </div>
-            <span class="pill-soon">Sắp ra mắt</span>
-          </button>
+            <span class="pill-beta"><span class="pill-beta-dot"></span>Thử nghiệm</span>
+          </a>
 
           <button type="button" class="console-item" data-feature="NNetwork Commerce & Services" data-desc="Đơn vị thành viên phụ trách thương mại, phân phối dịch vụ doanh nghiệp và phát triển mạng lưới đối tác thị trường.">
             <div class="console-item-text">
@@ -1301,7 +1397,7 @@
             <span class="pill-soon">Sắp ra mắt</span>
           </button>
 
-          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ cung cấp dịch vụ chuyển đổi số,hạ tầng số viễn thông, xây dựng nền tảng vận hành, tự động hóa quy trình và hạ tầng ứng dụng cho doanh nghiệp.">
+          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ cung cấp dịch vụ chuyển đổi số, hạ tầng số viễn thông, xây dựng nền tảng vận hành, tự động hóa quy trình và hạ tầng ứng dụng cho doanh nghiệp.">
             <div class="console-item-text">
               <strong>Chuyển đổi số • NNetwork Tech &amp; Digital</strong>
               <span>tech.nnetwork.site</span>
@@ -1335,13 +1431,13 @@
           <div>
             <div class="card-top">
               <span class="card-code">01 • PHÁP LÝ</span>
-              <span class="pill-soon">Sắp ra mắt</span>
+              <span class="pill-beta"><span class="pill-beta-dot"></span>Thử nghiệm</span>
             </div>
             <span class="card-domain">nlaws.nnetwork.site</span>
             <h3>NLaws — Tư vấn Pháp lý</h3>
             <p>Đơn vị tư vấn pháp lý thành viên (Member of NNetwork), cung cấp giải pháp pháp lý doanh nghiệp, rà soát hợp đồng thương mại và quản trị tuân thủ.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="NLaws — Tư vấn Pháp lý" data-desc="Trang web chuyên biệt của đơn vị thành viên NLaws đang được hoàn thiện giao diện và danh mục dịch vụ pháp lý.">Truy cập NLaws →</button>
+          <a href="./nlaws.html" class="card-btn card-btn-live">Truy cập NLaws →</a>
         </article>
 
         <article class="card tilt-card reveal" style="transition-delay: 0.08s;">
@@ -1469,12 +1565,28 @@
       }
     });
 
-    // ===== XỬ LÝ VIDEO INTRO: 1 CHẠM PHÁT CÓ TIẾNG NGAY, KHÔNG ĐƠ =====
+    // ===== XỬ LÝ VIDEO INTRO & THAM SỐ ?skipIntro=1 =====
     const introOverlay = document.getElementById("introOverlay");
     const enterGate = document.getElementById("enterGate");
     const introVideo = document.getElementById("introVideo");
     const skipIntroBtn = document.getElementById("skipIntroBtn");
     const replayLogoBtn = document.getElementById("replayLogoBtn");
+
+    // Xử lý bỏ qua Intro khi quay lại từ NLaws (?skipIntro=1)
+    (function handleSkipIntroParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("skipIntro") === "1") {
+          introOverlay.classList.add("hidden");
+          document.body.classList.remove("intro-lock");
+          introVideo.pause();
+          params.delete("skipIntro");
+          const cleanQuery = params.toString();
+          const cleanUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      } catch (e) {}
+    })();
 
     function playIntroWithSound() {
       enterGate.classList.add("hidden");
@@ -1500,6 +1612,7 @@
     }
 
     function openIntro() {
+      document.documentElement.classList.remove("skip-intro");
       introOverlay.classList.remove("hidden");
       document.body.classList.add("intro-lock");
       playIntroWithSound();
@@ -1608,3 +1721,4 @@
   </script>
 </body>
 </html>
+```
