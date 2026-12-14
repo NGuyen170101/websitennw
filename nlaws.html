@@ -1334,9 +1334,9 @@
             <div>
               <label for="adm-ai-model" class="block text-xs font-semibold text-ink mb-1">Model Gemini mặc định</label>
               <select id="adm-ai-model" class="w-full rounded-xl border border-slate-300 bg-canvas px-3 py-2 text-xs font-semibold text-ink focus:border-brand-blue outline-none">
-                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
                 <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                 <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
                 <option value="gemini-1.5-flash">gemini-1.5-flash</option>
               </select>
             </div>
@@ -1351,9 +1351,13 @@
             <label for="adm-ai-prompt" class="block text-xs font-semibold text-ink mb-1">Chỉ dẫn hệ thống cho AI</label>
             <textarea id="adm-ai-prompt" rows="4" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs leading-relaxed focus:border-brand-blue outline-none"></textarea>
           </div>
+          <div id="adm-ai-test-result" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line">
-            <button type="button" onclick="resetAdminAIConfig()" class="px-3 py-2 rounded-lg border border-line text-xs font-medium text-danger hover:bg-danger-soft">Khôi phục AI mặc định</button>
-            <button type="button" onclick="saveAdminAIConfig()" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Lưu &amp; Áp dụng cấu hình AI</button>
+            <button type="button" onclick="resetAdminAIConfig()" class="px-3 py-2 rounded-lg border border-line text-xs font-medium text-danger hover:bg-danger-soft">Khôi phục mặc định</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="adm-ai-test-btn" onclick="testAdminAIConnection()" class="px-3.5 py-2 rounded-lg border border-brand-blue/40 bg-brand-soft text-brand-blue hover:bg-brand-blue hover:text-white text-xs font-semibold transition-colors">Kiểm tra kết nối AI</button>
+              <button type="button" onclick="saveAdminAIConfig()" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Lưu &amp; Áp dụng cấu hình AI</button>
+            </div>
           </div>
         </div>
 
@@ -1478,7 +1482,7 @@
       webhookUrl: "",
       geminiEndpoint: "",
       geminiApiKey: "",
-      geminiModel: "gemini-2.0-flash",
+      geminiModel: "gemini-2.5-flash",
       preferAI: true,
       aiSystemPrompt: "Bạn là trợ lý pháp lý số của NLaws tại Việt Nam. Hãy phân tích ngắn gọn, trực diện và dễ hiểu (tối đa 190 từ) tình huống người dùng nêu theo pháp luật Việt Nam hiện hành (BLDS 2015, LTM 2005, BLLĐ 2019, NQ 326/2016), đề xuất 2 đến 3 bước xử lý thực tế và lưu ý tinh tế rằng NLaws không đại diện tố tụng trước Tòa án nếu vụ việc liên quan khởi kiện.",
       cmsOverrides: {}
@@ -1667,13 +1671,20 @@
       };
     }
 
+    function normalizeEndpointUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      return /^https?:\/\//i.test(s) ? s : ('https://' + s);
+    }
+
     function getEffectiveAIConfig() {
       let override = {};
       try { override = JSON.parse(safeStorageGet(AI_OVERRIDE_KEY, '{}')) || {}; } catch (e) { override = {}; }
+      const rawEp = override.geminiEndpoint !== undefined ? override.geminiEndpoint : (NLAWS_CONFIG.geminiEndpoint || '');
       return {
-        endpoint: (override.geminiEndpoint !== undefined ? override.geminiEndpoint : NLAWS_CONFIG.geminiEndpoint || '').trim(),
+        endpoint: normalizeEndpointUrl(rawEp),
         apiKey: (override.geminiApiKey !== undefined ? override.geminiApiKey : NLAWS_CONFIG.geminiApiKey || '').trim(),
-        model: (override.geminiModel || NLAWS_CONFIG.geminiModel || 'gemini-2.0-flash').trim(),
+        model: (override.geminiModel || NLAWS_CONFIG.geminiModel || 'gemini-2.5-flash').trim(),
         preferAI: override.preferAI !== undefined ? Boolean(override.preferAI) : Boolean(NLAWS_CONFIG.preferAI),
         systemPrompt: (override.aiSystemPrompt || NLAWS_CONFIG.aiSystemPrompt || '').trim()
       };
@@ -1918,8 +1929,10 @@
     }
 
     function saveAdminAIConfig() {
+      const normalizedEp = normalizeEndpointUrl(document.getElementById('adm-ai-endpoint').value);
+      document.getElementById('adm-ai-endpoint').value = normalizedEp;
       const payload = {
-        geminiEndpoint: document.getElementById('adm-ai-endpoint').value.trim(),
+        geminiEndpoint: normalizedEp,
         geminiApiKey: document.getElementById('adm-ai-key').value.trim(),
         geminiModel: document.getElementById('adm-ai-model').value,
         preferAI: document.getElementById('adm-ai-prefer').checked,
@@ -1928,6 +1941,67 @@
       safeStorageSet(AI_OVERRIDE_KEY, JSON.stringify(payload));
       updateAIModeBadge();
       showToast('Đã lưu và áp dụng cấu hình AI mới.');
+    }
+
+    async function testAdminAIConnection() {
+      saveAdminAIConfig();
+      const box = document.getElementById('adm-ai-test-result');
+      const btn = document.getElementById('adm-ai-test-btn');
+      const cfg = getEffectiveAIConfig();
+      box.classList.remove('hidden', 'bg-safe-soft', 'text-safe', 'border-safe-border', 'bg-danger-soft', 'text-danger', 'border-danger-border');
+
+      if (!cfg.endpoint && !cfg.apiKey) {
+        box.className = 'p-3 rounded-xl text-xs bg-danger-soft text-danger border border-danger-border';
+        box.textContent = 'Chưa có URL Proxy AI hoặc Gemini API Key để kiểm tra.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Đang kiểm tra...';
+      box.className = 'p-3 rounded-xl text-xs bg-canvas text-slateSub border border-line';
+      box.textContent = `Đang gửi yêu cầu thử tới ${cfg.endpoint || 'Gemini API'} với model ${cfg.model}...`;
+
+      try {
+        let res, data;
+        if (cfg.endpoint) {
+          res = await fetch(cfg.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: 'Trả lời đúng 1 câu ngắn: Xác nhận kết nối NLaws AI thành công.', system: 'Trả lời tiếng Việt ngắn gọn.', model: cfg.model, history: [] })
+          });
+          const rawTxt = await res.text();
+          try { data = JSON.parse(rawTxt); } catch (e) { data = { raw: rawTxt }; }
+          if (res.ok && (data.text || data.reply)) {
+            box.className = 'p-3 rounded-xl text-xs bg-safe-soft text-safe border border-safe-border';
+            box.textContent = `Kết nối thành công (HTTP ${res.status}): ${data.text || data.reply}`;
+          } else {
+            box.className = 'p-3 rounded-xl text-xs bg-danger-soft text-danger border border-danger-border';
+            box.textContent = `Worker phản hồi lỗi (HTTP ${res.status}). Hãy kiểm tra Secret GEMINI_API_KEY trên Cloudflare hoặc đổi sang model gemini-2.5-flash. Chi tiết: ${JSON.stringify(data).slice(0, 220)}`;
+          }
+        } else {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Trả lời 1 câu: Kết nối NLaws AI thành công.' }] }] })
+          });
+          data = await res.json();
+          const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
+          if (res.ok && txt) {
+            box.className = 'p-3 rounded-xl text-xs bg-safe-soft text-safe border border-safe-border';
+            box.textContent = `Kết nối Gemini thành công: ${txt}`;
+          } else {
+            box.className = 'p-3 rounded-xl text-xs bg-danger-soft text-danger border border-danger-border';
+            box.textContent = `Gemini API báo lỗi (HTTP ${res.status}): ${(data && data.error && data.error.message) || 'Kiểm tra lại API Key hoặc đổi model.'}`;
+          }
+        }
+      } catch (err) {
+        box.className = 'p-3 rounded-xl text-xs bg-danger-soft text-danger border border-danger-border';
+        box.textContent = `Không thể kết nối mạng tới Endpoint (${err.message || 'Network error'}). Kiểm tra lại URL Proxy có đúng https:// và đã Deploy chưa.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kiểm tra kết nối AI';
+      }
     }
 
     function resetAdminAIConfig() {
