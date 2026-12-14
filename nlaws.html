@@ -166,34 +166,37 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-brand-blue/15 selection:text-ink">
+<body class="min-h-screen flex flex-col bg-canvas text-ink overflow-x-hidden selection:bg-brand-blue/15 selection:text-ink">
 
   <!-- ==================== 1. HEADER TINH GỌN (STICKY) ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-line print:hidden">
     <!-- Dải trên cùng -->
-    <div class="bg-slate-900 text-slate-300 text-[11px] sm:text-xs">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-3">
-        <a id="topbar-portal-link" href="./index.html?skipIntro=1" class="inline-flex items-center gap-1.5 text-slate-100 hover:text-sky-300 transition-colors font-medium">
-          <span>← Về cổng NNetwork</span>
+    <div class="bg-slate-900 text-slate-300 text-[10.5px] sm:text-xs">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-[30px] py-1 flex items-center justify-between gap-2">
+        <a id="topbar-portal-link" href="./index.html?skipIntro=1" class="inline-flex items-center gap-1 text-slate-100 hover:text-sky-300 transition-colors font-medium whitespace-nowrap">
+          <span>←</span>
+          <span class="sm:hidden">Về NNetwork</span>
+          <span class="hidden sm:inline">Về cổng NNetwork</span>
         </a>
-        <span class="inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+        <span class="inline-flex items-center gap-1.5 text-emerald-300 font-medium whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
-          <span>Xử lý cục bộ bảo mật trên trình duyệt</span>
+          <span class="sm:hidden">Bảo mật cục bộ</span>
+          <span class="hidden sm:inline">Xử lý cục bộ bảo mật trên trình duyệt</span>
         </span>
       </div>
     </div>
 
     <!-- Thanh điều hướng chính -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <button type="button" onclick="switchModule('overview')" class="flex items-center gap-2.5 text-left focus:outline-none shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-sky to-brand-blue text-white flex items-center justify-center shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
+      <button type="button" onclick="switchModule('overview')" class="flex items-center gap-2 text-left focus:outline-none min-w-0 shrink">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-sky to-brand-blue text-white flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5l7 10V5m0 14h7" />
           </svg>
         </div>
-        <div class="leading-tight">
+        <div class="leading-tight min-w-0">
           <div class="text-sm sm:text-base font-extrabold tracking-tight text-ink">NLaws</div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-brand-sky">Member of NNetwork</div>
+          <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-brand-sky whitespace-nowrap">Member of NNetwork</div>
         </div>
       </button>
 
@@ -208,18 +211,18 @@
       </nav>
 
       <!-- Khu vực Tài khoản (tùy chọn) & Thẩm định 1:1 -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-open-auth" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:border-brand-blue text-ink hover:text-brand-blue text-xs font-semibold transition-colors">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="btn-open-auth" onclick="openAuthModal()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:border-brand-blue text-ink hover:text-brand-blue text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap">
           <span>Đăng nhập</span>
         </button>
-        <div id="user-session-bar" class="hidden items-center gap-1.5">
-          <button type="button" id="btn-open-admin" onclick="openAdminModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 text-xs font-semibold transition-colors">
-            <span>Cổng Admin</span>
+        <div id="user-session-bar" class="hidden items-center gap-1 sm:gap-1.5">
+          <button type="button" id="btn-open-admin" onclick="openAdminModal()" class="hidden items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap">
+            <span>Admin</span>
           </button>
           <span id="user-session-name" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg bg-brand-soft text-brand-blue text-xs font-semibold max-w-[130px] truncate"></span>
-          <button type="button" onclick="logoutSession()" class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas hover:text-danger text-slateSub text-xs font-medium transition-colors">Thoát</button>
+          <button type="button" onclick="logoutSession()" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-line bg-canvas hover:text-danger text-slateSub text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap">Thoát</button>
         </div>
-        <button type="button" onclick="openConsultModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold transition-colors shadow-sm">
+        <button type="button" onclick="openConsultModal()" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-[11px] sm:text-xs font-semibold transition-colors shadow-sm whitespace-nowrap">
           <span>Thẩm định 1:1</span>
         </button>
       </div>
@@ -244,152 +247,242 @@
     <!-- ================================================================ -->
     <!-- PHÂN HỆ 1: TỔNG QUAN                                             -->
     <!-- ================================================================ -->
-    <section id="module-overview" class="module-section space-y-8">
-      <!-- Hero ngắn gọn, trực diện -->
-      <div class="bg-white border border-line rounded-2xl p-6 sm:p-10 shadow-card">
-        <div class="max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-soft text-brand-sky text-[11px] font-semibold border border-brand-blue/15">
-            <span data-cms="hero_badge">Pháp lý doanh nghiệp &amp; Quản trị tuân thủ</span>
+    <section id="module-overview" class="module-section space-y-5">
+      <!-- Hero gọn gàng, sang trọng & dải chỉ số nhanh -->
+      <div class="bg-gradient-to-br from-white via-white to-brand-soft/60 border border-line rounded-2xl p-5 sm:p-8 shadow-card space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-sky text-[11px] font-semibold border border-brand-blue/15">
+              <span data-cms="hero_badge">Pháp lý doanh nghiệp &amp; Quản trị tuân thủ</span>
+            </div>
+            <h1 data-cms="hero_title" class="text-xl sm:text-3xl font-extrabold text-ink tracking-tight leading-tight">
+              Công cụ pháp lý số chuẩn luật Việt Nam cho doanh nghiệp &amp; người đi làm
+            </h1>
+            <p data-cms="hero_desc" class="text-xs sm:text-sm text-slateSub leading-relaxed">
+              Tra cứu tình huống, rà soát hợp đồng, soạn thảo văn bản chuẩn NĐ 30 và tính toán nghĩa vụ tài chính ngay trên trình duyệt.
+            </p>
           </div>
-          <h1 data-cms="hero_title" class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
-            Công cụ pháp lý số chuẩn luật Việt Nam cho doanh nghiệp &amp; người đi làm
-          </h1>
-          <p data-cms="hero_desc" class="text-sm sm:text-base text-slateSub leading-relaxed">
-            Chẩn đoán nhanh tình huống phát sinh, rà soát điều khoản hợp đồng đối tác, soạn thảo văn bản 4 chuẩn trình bày và tính toán nghĩa vụ tài chính ngay trên trình duyệt.
-          </p>
-          <div class="flex flex-wrap items-center gap-2.5 pt-2">
-            <button type="button" onclick="switchModule('library')" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
-              Tra cứu &amp; Hỏi đáp
-            </button>
-            <button type="button" onclick="switchModule('review')" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+          <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+            <button type="button" onclick="switchModule('review')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm whitespace-nowrap">
               Rà soát hợp đồng
             </button>
-            <button type="button" onclick="switchModule('studio')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-ink border border-slate-300 text-xs sm:text-sm font-semibold transition-colors">
-              Soạn thảo văn bản
+            <button type="button" onclick="openConsultModal('Thẩm định & Redline trong 24h')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+              Đặt chuyên viên 1:1
             </button>
-            <button type="button" onclick="switchModule('finance')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-ink border border-slate-300 text-xs sm:text-sm font-semibold transition-colors">
-              Tính toán pháp lý
-            </button>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-line/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center sm:text-left">
+          <div class="px-3 py-2 rounded-xl bg-white/80 border border-line/70">
+            <div class="text-xs sm:text-sm font-extrabold text-brand-blue">9 Biểu mẫu</div>
+            <div class="text-[11px] text-slateSub">Chuẩn NĐ 30 &amp; Song ngữ</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/80 border border-line/70">
+            <div class="text-xs sm:text-sm font-extrabold text-ink">10 Nhóm bẫy</div>
+            <div class="text-[11px] text-slateSub">Quét rủi ro &amp; Redline</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/80 border border-line/70">
+            <div class="text-xs sm:text-sm font-extrabold text-ink">22 Điều luật</div>
+            <div class="text-[11px] text-slateSub">BLDS, LTM, BLLĐ, NQ 326</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/80 border border-line/70">
+            <div class="text-xs sm:text-sm font-extrabold text-safe">Trợ lý 24/7</div>
+            <div class="text-[11px] text-slateSub">Hỗ trợ chuyển tiếp 1:1</div>
           </div>
         </div>
       </div>
 
-      <!-- 4 lối vào nhanh theo nhu cầu -->
-      <div class="space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-ink">Bạn đang cần xử lý việc gì?</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" onclick="switchModule('library')" class="text-left bg-white border border-line hover:border-brand-blue/40 rounded-2xl p-5 shadow-card transition-all group flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider text-brand-sky bg-sky-50 px-2.5 py-0.5 rounded-md">01 • Thư viện</span>
-              <h3 class="text-sm font-bold text-ink group-hover:text-brand-blue transition-colors">Chẩn đoán tình huống &amp; Tra cứu luật</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Mô tả vấn đề đang gặp để nhận căn cứ pháp lý, từ điển thuật ngữ và mở ngay mẫu đơn phù hợp.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue">Mở thư viện →</span>
-          </button>
-
-          <button type="button" onclick="switchModule('review')" class="text-left bg-white border border-line hover:border-brand-blue/40 rounded-2xl p-5 shadow-card transition-all group flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider text-danger bg-danger-soft px-2.5 py-0.5 rounded-md">02 • Rà soát</span>
-              <h3 class="text-sm font-bold text-ink group-hover:text-brand-blue transition-colors">Quét bẫy hợp đồng &amp; Tạo Redline</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Phát hiện 10 nhóm điều khoản bất lợi, tạo câu chữ sửa ngược và bảng kiểm 8 tiêu chí trước khi ký.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue">Rà soát ngay →</span>
-          </button>
-
-          <button type="button" onclick="switchModule('studio')" class="text-left bg-white border border-line hover:border-brand-blue/40 rounded-2xl p-5 shadow-card transition-all group flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider text-brand-blue bg-brand-soft px-2.5 py-0.5 rounded-md">03 • Soạn thảo</span>
-              <h3 class="text-sm font-bold text-ink group-hover:text-brand-blue transition-colors">Soạn thảo 9 biểu mẫu, 4 chuẩn A4</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Chuẩn NĐ 30, Hiện đại, Quốc tế, Song ngữ Việt–Anh kèm Kho điều khoản riêng và tải Word (.doc).</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue">Mở trình soạn thảo →</span>
-          </button>
-
-          <button type="button" onclick="switchModule('finance')" class="text-left bg-white border border-line hover:border-brand-blue/40 rounded-2xl p-5 shadow-card transition-all group flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider text-safe bg-safe-soft px-2.5 py-0.5 rounded-md">04 • Tính toán</span>
-              <h3 class="text-sm font-bold text-ink group-hover:text-brand-blue transition-colors">Tính phạt, lãi, án phí &amp; BHXH</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Tách bạch trần phạt 8%, trần lãi 20%, dự toán án phí 6 bậc NQ 326 và quỹ lương doanh nghiệp.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue">Mở bảng tính →</span>
-          </button>
+      <!-- Thanh điều khiển sắp xếp & thu gọn trang Tổng quan -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <span class="text-xs font-bold text-slateSub uppercase tracking-wider">Không gian làm việc</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="toggleAllOverviewZones(true)" class="px-2.5 py-1 rounded-lg bg-white border border-line text-[11px] font-medium text-slateSub hover:text-ink">Mở tất cả</button>
+          <button type="button" onclick="toggleAllOverviewZones(false)" class="px-2.5 py-1 rounded-lg bg-white border border-line text-[11px] font-medium text-slateSub hover:text-ink">Thu gọn</button>
+          <button type="button" onclick="resetOverviewOrder()" class="px-2.5 py-1 rounded-lg bg-white border border-line text-[11px] font-medium text-slateSub hover:text-brand-blue">Mặc định</button>
         </div>
       </div>
 
-      <!-- 3 điểm nhấn giá trị dạng hàng ngang -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white border border-line rounded-2xl p-5 shadow-card">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-safe-soft text-safe flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
-          </div>
-          <div>
-            <div class="text-xs font-bold text-ink">Xử lý cục bộ bảo mật trên trình duyệt</div>
-            <p class="text-[11.5px] text-slateSub mt-0.5">Toàn bộ dữ liệu hợp đồng, bảng kê và điều khoản riêng nằm gọn trên máy bạn, không tự ý tải lên máy chủ.</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-brand-soft text-brand-blue flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
-          </div>
-          <div>
-            <div class="text-xs font-bold text-ink">Chuẩn điều luật Việt Nam hiện hành</div>
-            <p class="text-[11.5px] text-slateSub mt-0.5">Dẫn chiếu chính xác điểm, khoản, Điều của LTM 2005, BLDS 2015, BLLĐ 2019, NĐ 30/2020 và NQ 326/2016.</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-sky-50 text-brand-sky flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
-          </div>
-          <div>
-            <div class="text-xs font-bold text-ink">Kết nối thẩm định 1:1 với chuyên viên NLaws</div>
-            <p class="text-[11.5px] text-slateSub mt-0.5">Cấp mã hồ sơ tự động kèm tóm tắt rủi ro để chuyển thẳng sang Zalo OA hoặc Email chuyên viên khi cần.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 gói hỗ trợ gọn gàng -->
-      <div class="space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-ink">Các gói hỗ trợ tại NLaws</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-line rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slateSub">Miễn phí</span>
-              <h3 class="text-sm font-bold text-ink">Tự phục vụ trực tuyến</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Sử dụng đầy đủ Thư viện pháp luật, Trợ lý chẩn đoán, Rà soát 10 nhóm bẫy, Soạn thảo 9 biểu mẫu và 3 công cụ tính toán.</p>
-            </div>
-            <button type="button" onclick="switchModule('library')" class="w-full py-2 rounded-lg border border-slate-300 text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
-              Bắt đầu sử dụng
+      <!-- Danh sách phân vùng có thể thu gọn & sắp xếp thứ tự -->
+      <div id="overview-zones-container" class="space-y-4">
+        <!-- VÙNG 1: 4 CÔNG CỤ TỰ PHỤC VỤ MIỄN PHÍ -->
+        <div class="ov-zone bg-white border border-line rounded-2xl shadow-card overflow-hidden" data-zone-id="tools">
+          <div class="px-5 py-3.5 bg-canvas border-b border-line flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleOverviewZone('tools')" class="flex items-center gap-2 text-left min-w-0 flex-1">
+              <span id="ov-chev-tools" class="text-xs text-slateSub transition-transform">▼</span>
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-bold text-ink leading-snug">1. Bộ công cụ pháp lý miễn phí</h2>
+                <p class="text-[11px] text-slateDim leading-snug">Chọn đúng phân hệ bạn cần xử lý</p>
+              </div>
             </button>
-          </div>
-
-          <div class="bg-white border-2 border-brand-blue/25 rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">Theo hồ sơ</span>
-              <h3 class="text-sm font-bold text-ink">Thẩm định &amp; Redline trong 24h</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Chuyên viên NLaws đọc soát chi tiết hợp đồng giá trị lớn, đánh dấu sửa đổi trực tiếp và đề xuất kịch bản đàm phán.</p>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveOverviewZone('tools', -1)" title="Đưa lên" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↑</button>
+              <button type="button" onclick="moveOverviewZone('tools', 1)" title="Đưa xuống" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↓</button>
             </div>
-            <button type="button" onclick="openConsultModal('Thẩm định & Redline trong 24h')" class="w-full py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold transition-colors">
-              Gửi hồ sơ thẩm định
-            </button>
           </div>
-
-          <div class="bg-white border border-line rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-safe">SME</span>
-              <h3 class="text-sm font-bold text-ink">Pháp chế doanh nghiệp định kỳ</h3>
-              <p class="text-xs text-slateSub leading-relaxed">Chuẩn hóa hệ thống hợp đồng mẫu, quy chế nội bộ, quản trị tuân thủ và rà soát giao dịch thường xuyên theo tháng.</p>
+          <div id="ov-body-tools" class="p-4 sm:p-5 space-y-4">
+            <!-- Thanh tìm nhanh tính năng & gợi ý tức thì -->
+            <div class="bg-canvas border border-line rounded-xl p-2.5 space-y-2">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <div class="relative flex-1">
+                  <input type="text" id="ov-feature-search" onfocus="showOverviewSuggestions()" oninput="filterOverviewFeatures()" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpFirstOverviewSuggestion();}" placeholder="Tìm nhanh công cụ: thời hiệu, án phí, BHXH, bẫy hợp đồng, song ngữ, đòi nợ..." class="w-full rounded-lg border border-slate-300 bg-white pl-3 pr-8 py-2 text-xs focus:border-brand-blue outline-none" />
+                  <button type="button" onclick="clearOverviewSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slateDim hover:text-ink">✕</button>
+                </div>
+                <span id="ov-feature-count" class="text-[11px] font-medium text-slateSub px-1 whitespace-nowrap">15 công cụ sẵn sàng</span>
+              </div>
+              <div id="ov-feature-suggestions" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-line/70"></div>
             </div>
-            <button type="button" onclick="openConsultModal('Pháp chế doanh nghiệp định kỳ SME')" class="w-full py-2 rounded-lg border border-slate-300 text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
-              Nhận tư vấn gói SME
-            </button>
+
+            <div id="ov-tools-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Nhóm 1: Thư viện & Trợ lý -->
+              <div class="ov-tool-card bg-canvas border border-line rounded-xl p-4 space-y-3" data-keywords="thu vien hoi dap tro ly chan doan luat 15 qa thuat ngu dieu luat">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-sky bg-sky-50 px-2 py-0.5 rounded">01 • Thư viện &amp; Trợ lý</span>
+                    <h3 class="text-sm font-bold text-ink mt-1">Chẩn đoán tình huống &amp; Tra cứu luật</h3>
+                  </div>
+                  <button type="button" onclick="switchModule('library')" class="text-xs font-semibold text-brand-blue hover:underline shrink-0">Mở →</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="jumpToFeature('library', 'diag')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Chẩn đoán Trợ lý NLaws</button>
+                  <button type="button" onclick="jumpToFeature('library', 'qa')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">15 Tình huống Q&amp;A</button>
+                  <button type="button" onclick="jumpToFeature('library', 'glossary')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">18 Thuật ngữ pháp lý</button>
+                  <button type="button" onclick="jumpToFeature('library', 'law')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">22 Điều luật trích dẫn</button>
+                </div>
+              </div>
+
+              <!-- Nhóm 2: Rà soát Hợp đồng -->
+              <div class="ov-tool-card bg-canvas border border-line rounded-xl p-4 space-y-3" data-keywords="ra soat hop dong quet bay redline tham dinh email dam phan bang kiem 8 tieu chi">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-danger bg-danger-soft px-2 py-0.5 rounded">02 • Rà soát Hợp đồng</span>
+                    <h3 class="text-sm font-bold text-ink mt-1">Phát hiện bẫy &amp; Tạo câu sửa ngược</h3>
+                  </div>
+                  <button type="button" onclick="switchModule('review')" class="text-xs font-semibold text-brand-blue hover:underline shrink-0">Mở →</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="jumpToFeature('review', 'scan')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Quét 10 nhóm bẫy HĐ</button>
+                  <button type="button" onclick="jumpToFeature('review', 'scan_ai')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Thẩm định sâu &amp; Redline</button>
+                  <button type="button" onclick="jumpToFeature('review', 'checklist')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Bảng kiểm 8 tiêu chí trước ký</button>
+                </div>
+              </div>
+
+              <!-- Nhóm 3: Soạn thảo Văn bản -->
+              <div class="ov-tool-card bg-canvas border border-line rounded-xl p-4 space-y-3" data-keywords="soan thao van ban hop dong dich vu lao dong nda thanh ly uy quyen mou thue doi no song ngu nd 30 word dieu khoan">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-blue bg-brand-soft px-2 py-0.5 rounded">03 • Soạn thảo Văn bản</span>
+                    <h3 class="text-sm font-bold text-ink mt-1">9 Biểu mẫu A4 &amp; Xuất file Word</h3>
+                  </div>
+                  <button type="button" onclick="switchModule('studio')" class="text-xs font-semibold text-brand-blue hover:underline shrink-0">Mở →</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="jumpToFeature('studio', 'step3')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Trợ lý điền nhanh A4</button>
+                  <button type="button" onclick="jumpToFeature('studio', 'step4')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Soạn điều khoản riêng</button>
+                  <button type="button" onclick="jumpToFeature('studio', 'bilingual')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Mẫu Song ngữ Việt–Anh</button>
+                  <button type="button" onclick="jumpToFeature('studio', 'payment_notice')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Thông báo đòi nợ</button>
+                </div>
+              </div>
+
+              <!-- Nhóm 4: Tính toán Pháp lý -->
+              <div class="ov-tool-card bg-canvas border border-line rounded-xl p-4 space-y-3" data-keywords="tinh toan phat vi pham lai cham tra 8% 20% an phi so tham 6 bac luong bhxh thoi hieu khoi kien">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-safe bg-safe-soft px-2 py-0.5 rounded">04 • Tính toán Pháp lý</span>
+                    <h3 class="text-sm font-bold text-ink mt-1">4 Bảng tính nghĩa vụ &amp; Thời hiệu</h3>
+                  </div>
+                  <button type="button" onclick="switchModule('finance')" class="text-xs font-semibold text-brand-blue hover:underline shrink-0">Mở →</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="jumpToFeature('finance', 'penalty')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Phạt 8% &amp; Lãi chậm trả</button>
+                  <button type="button" onclick="jumpToFeature('finance', 'court')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Án phí sơ thẩm 6 bậc</button>
+                  <button type="button" onclick="jumpToFeature('finance', 'hr')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Quỹ lương &amp; BHXH</button>
+                  <button type="button" onclick="jumpToFeature('finance', 'limitation')" class="ov-chip px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue hover:text-white border border-line text-[11px] font-medium text-ink transition-colors">Thời hiệu khởi kiện</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Tuyên bố phạm vi dịch vụ tinh tế -->
-      <div class="bg-slate-100/80 border border-line rounded-xl px-5 py-4 text-xs text-slateSub leading-relaxed">
-        <strong class="text-ink font-semibold">Phạm vi dịch vụ:</strong>
-        <span data-cms="scope_disclaimer">NLaws (Member of NNetwork) là đơn vị tư vấn pháp lý doanh nghiệp, quản trị tuân thủ và cung cấp công cụ pháp lý số; không phải tổ chức hành nghề luật sư và không đại diện tố tụng trước Tòa án. Các kết quả tra cứu, rà soát và dự toán trên nền tảng mang tính hỗ trợ thực hành tham khảo.</span>
+        <!-- VÙNG 2: DỊCH VỤ CHUYÊN VIÊN 1:1 & PHÁP CHẾ SME -->
+        <div class="ov-zone bg-white border border-line rounded-2xl shadow-card overflow-hidden" data-zone-id="services">
+          <div class="px-5 py-3.5 bg-canvas border-b border-line flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleOverviewZone('services')" class="flex items-center gap-2 text-left min-w-0 flex-1">
+              <span id="ov-chev-services" class="text-xs text-slateSub transition-transform">▼</span>
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-bold text-ink leading-snug">2. Dịch vụ chuyên viên 1:1 &amp; Pháp chế SME</h2>
+                <p class="text-[11px] text-slateDim leading-snug">Hỗ trợ hợp đồng giá trị lớn &amp; doanh nghiệp</p>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveOverviewZone('services', -1)" title="Đưa lên" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↑</button>
+              <button type="button" onclick="moveOverviewZone('services', 1)" title="Đưa xuống" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↓</button>
+            </div>
+          </div>
+          <div id="ov-body-services" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-canvas border border-line rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-slateSub">Miễn phí</span>
+                <h3 class="text-sm font-bold text-ink">Tự phục vụ trực tuyến</h3>
+                <p class="text-xs text-slateSub leading-relaxed">Dùng trọn bộ Thư viện, Rà soát, Soạn thảo và Tính toán không giới hạn.</p>
+              </div>
+              <button type="button" onclick="switchModule('library')" class="w-full py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue">Bắt đầu ngay</button>
+            </div>
+
+            <div class="bg-brand-soft/40 border-2 border-brand-blue/30 rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-brand-blue">Theo hồ sơ • 24h</span>
+                <h3 class="text-sm font-bold text-ink">Thẩm định &amp; Redline 1:1</h3>
+                <p class="text-xs text-slateSub leading-relaxed">Chuyên viên NLaws soát chi tiết trên file Word gốc và soạn kịch bản đàm phán.</p>
+              </div>
+              <button type="button" onclick="openConsultModal('Thẩm định & Redline trong 24h')" class="w-full py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Gửi hồ sơ thẩm định</button>
+            </div>
+
+            <div class="bg-canvas border border-line rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-safe">Doanh nghiệp SME</span>
+                <h3 class="text-sm font-bold text-ink">Pháp chế thuê ngoài định kỳ</h3>
+                <p class="text-xs text-slateSub leading-relaxed">Chuẩn hóa bộ hợp đồng mẫu, quy chế nội bộ và kiểm soát rủi ro hàng tháng.</p>
+              </div>
+              <button type="button" onclick="openConsultModal('Pháp chế doanh nghiệp định kỳ SME')" class="w-full py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue">Nhận tư vấn gói SME</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VÙNG 3: BẢO MẬT, CĂN CỨ LUẬT & PHẠM VI DỊCH VỤ (MẶC ĐỊNH THU GỌN ĐỂ ĐỠ RỐI) -->
+        <div class="ov-zone bg-white border border-line rounded-2xl shadow-card overflow-hidden" data-zone-id="trust">
+          <div class="px-5 py-3.5 bg-canvas border-b border-line flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleOverviewZone('trust')" class="flex items-center gap-2 text-left min-w-0 flex-1">
+              <span id="ov-chev-trust" class="text-xs text-slateSub transition-transform">▶</span>
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-bold text-ink leading-snug">3. Bảo mật dữ liệu &amp; Phạm vi dịch vụ</h2>
+                <p class="text-[11px] text-slateDim leading-snug">Nguyên tắc xử lý cục bộ và giới hạn tư vấn</p>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveOverviewZone('trust', -1)" title="Đưa lên" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↑</button>
+              <button type="button" onclick="moveOverviewZone('trust', 1)" title="Đưa xuống" class="w-7 h-7 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs text-slateSub">↓</button>
+            </div>
+          </div>
+          <div id="ov-body-trust" class="hidden p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-3.5 rounded-xl bg-canvas border border-line">
+                <div class="text-xs font-bold text-ink">Bảo mật trên trình duyệt</div>
+                <p class="text-[11.5px] text-slateSub mt-1">Dữ liệu hợp đồng và điều khoản riêng lưu cục bộ trên máy bạn.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-line">
+                <div class="text-xs font-bold text-ink">Chuẩn luật Việt Nam</div>
+                <p class="text-[11.5px] text-slateSub mt-1">Đối chiếu LTM 2005, BLDS 2015, BLLĐ 2019, NĐ 30/2020 và NQ 326/2016.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-line">
+                <div class="text-xs font-bold text-ink">Chuyển tiếp 1:1 linh hoạt</div>
+                <p class="text-[11.5px] text-slateSub mt-1">Cấp mã hồ sơ tự động để chuyển sang Zalo OA hoặc Email chuyên viên.</p>
+              </div>
+            </div>
+            <div class="bg-slate-100/80 border border-line rounded-xl px-4 py-3 text-xs text-slateSub leading-relaxed">
+              <strong class="text-ink font-semibold">Phạm vi dịch vụ:</strong>
+              <span data-cms="scope_disclaimer">NLaws (Member of NNetwork) là đơn vị tư vấn pháp lý doanh nghiệp, quản trị tuân thủ và cung cấp công cụ pháp lý số; không phải tổ chức hành nghề luật sư và không đại diện tố tụng trước Tòa án. Các kết quả tra cứu, rà soát và dự toán trên nền tảng mang tính hỗ trợ thực hành tham khảo.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -603,6 +696,12 @@
               <button type="button" onclick="copyTextFromEl('scanner-ai-content', 'Đã sao chép bản thẩm định của Trợ lý NLaws.')" class="text-[11px] font-semibold text-brand-blue hover:underline">Sao chép toàn bộ</button>
             </div>
             <div id="scanner-ai-content" class="text-xs sm:text-[13px] text-ink leading-relaxed space-y-2"></div>
+            <div class="pt-3 mt-2 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-canvas -mx-5 -mb-5 px-5 py-3 rounded-b-2xl">
+              <span class="text-[11.5px] text-slateSub">Cần chuyên viên NLaws hiệu đính trực tiếp file Word gốc trước khi ký?</span>
+              <button type="button" onclick="escalateScannerToExpert()" class="px-3 py-1.5 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-[11.5px] font-semibold shrink-0 transition-colors">
+                Gửi thẩm định 1:1 (24h) →
+              </button>
+            </div>
           </div>
 
           <div id="scanner-results-list" class="space-y-3">
@@ -691,6 +790,19 @@
           <button type="button" id="btn-ai-studio-audit" onclick="runAIStudioAudit()" class="px-3 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors shadow-sm">Trợ lý NLaws rà soát bản thảo</button>
           <button type="button" onclick="exportWordDoc()" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold transition-colors shadow-sm">Tải Word (.doc)</button>
           <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-ink transition-colors">In / Lưu PDF</button>
+        </div>
+      </div>
+
+      <!-- Gợi ý thẩm định 1:1 sau khi xuất văn bản -->
+      <div id="studio-export-cta" class="hidden bg-brand-soft border border-brand-blue/25 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+        <div class="text-xs text-ink">
+          <strong class="text-brand-blue">Bản thảo đã được xuất thành công.</strong> Để hạn chế tối đa rủi ro tranh chấp khi ký kết chính thức, bạn có thể gửi bản thảo để chuyên viên NLaws kiểm tra chéo lần cuối.
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="escalateStudioToExpert()" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold transition-colors">
+            Đặt rà soát 1:1 (24h)
+          </button>
+          <button type="button" onclick="document.getElementById('studio-export-cta').classList.add('hidden')" class="px-2 py-2 text-xs text-slateDim hover:text-ink">Ẩn</button>
         </div>
       </div>
 
@@ -845,6 +957,15 @@
 
           <!-- BƯỚC 3: PHẠM VI, GIÁ TRỊ, THANH TOÁN & TRANH CHẤP -->
           <div id="studio-step-3" class="studio-step-panel hidden space-y-4">
+            <div class="p-3.5 rounded-xl bg-brand-soft/60 border border-brand-blue/25 space-y-2">
+              <div class="text-[11.5px] font-bold text-brand-blue">Trợ lý NLaws điền nhanh nội dung từ mô tả ngắn</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="ai-step3-prompt" placeholder="Ví dụ: Thiết kế website 45 triệu, xong trong 30 ngày, cọc 50%..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-brand-blue outline-none" />
+                <button type="button" id="btn-ai-step3-fill" onclick="generateStudioStep3WithAI()" class="px-3.5 py-1.5 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0">
+                  Điền vào bản A4
+                </button>
+              </div>
+            </div>
             <div>
               <label id="label-doc-scope" class="block text-xs font-semibold text-ink mb-1">Phạm vi công việc</label>
               <textarea id="doc-scope" rows="3" oninput="updateDocPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs leading-relaxed focus:border-brand-blue outline-none"></textarea>
@@ -955,6 +1076,7 @@
           <button type="button" onclick="switchCalcTab('penalty')" data-calc-tab="penalty" class="calc-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Phạt &amp; Lãi chậm trả</button>
           <button type="button" onclick="switchCalcTab('court')" data-calc-tab="court" class="calc-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Án phí sơ thẩm</button>
           <button type="button" onclick="switchCalcTab('hr')" data-calc-tab="hr" class="calc-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Quỹ lương &amp; BHXH</button>
+          <button type="button" onclick="switchCalcTab('limitation')" data-calc-tab="limitation" class="calc-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Thời hiệu khởi kiện</button>
         </div>
       </div>
 
@@ -1200,6 +1322,46 @@
               <div id="ai-fin-hr-content" class="leading-relaxed space-y-1.5"></div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- CÔNG CỤ 4: TÍNH THỜI HIỆU KHỞI KIỆN -->
+      <div id="calc-tab-limitation" class="calc-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-card space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Loại tranh chấp</label>
+            <select id="lim-type" onchange="calculateLimitation()" class="w-full rounded-xl border border-slate-300 bg-canvas px-3 py-2 text-xs sm:text-sm font-semibold text-ink focus:border-brand-blue outline-none">
+              <option value="2">Thương mại (2 năm — Đ.319 LTM 2005)</option>
+              <option value="3">Hợp đồng Dân sự (3 năm — Đ.429 BLDS 2015)</option>
+              <option value="1">Tranh chấp Lao động tại Tòa án (1 năm — Đ.190 BLLĐ 2019)</option>
+              <option value="3_tort">Bồi thường thiệt hại ngoài HĐ (3 năm — Đ.588 BLDS 2015)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Ngày biết quyền lợi bị xâm phạm / phát sinh tranh chấp</label>
+            <input type="date" id="lim-start-date" onchange="calculateLimitation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-brand-blue outline-none" />
+          </div>
+          <p class="text-[11.5px] text-slateSub leading-relaxed bg-canvas border border-line rounded-xl p-3">
+            Lưu ý: Thời hiệu có thể được bắt đầu lại nếu bên có nghĩa vụ thừa nhận một phần/toàn bộ nghĩa vụ hoặc hai bên có văn bản cam kết trả nợ (Điều 157 BLDS 2015).
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-card space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slateSub pb-2 border-b border-line">Kết quả kiểm tra thời hiệu khởi kiện</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+            <div class="p-4 rounded-xl bg-brand-soft border border-brand-blue/20">
+              <div class="text-xs text-slateSub">Ngày hết thời hiệu dự kiến</div>
+              <div id="res-lim-deadline" class="text-xl sm:text-2xl font-extrabold text-ink mt-1">--/--/----</div>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-line">
+              <div class="text-xs text-slateSub">Thời gian còn lại</div>
+              <div id="res-lim-remaining" class="text-xl sm:text-2xl font-extrabold text-brand-blue mt-1">-- ngày</div>
+            </div>
+          </div>
+          <div id="res-lim-alert" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+          <button type="button" onclick="escalateLimitationToExpert()" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+            Nhờ chuyên viên NLaws kiểm tra cách bảo toàn thời hiệu (1:1) →
+          </button>
         </div>
       </div>
     </section>
@@ -1522,7 +1684,7 @@
   </div>
 
   <!-- ==================== 4. FOOTER ==================== -->
-  <footer class="bg-white border-t border-line mt-10 print:hidden">
+  <footer class="bg-white border-t border-line mt-10 pb-16 sm:pb-0 print:hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slateDim">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span class="font-bold text-ink">NLaws</span>
@@ -1552,6 +1714,7 @@
         <div id="studio-audit-content" class="text-xs sm:text-[13px] text-ink leading-relaxed space-y-2"></div>
       </div>
       <div class="px-6 py-3.5 bg-canvas border-t border-line flex flex-wrap gap-2 justify-end">
+        <button type="button" onclick="closeStudioAuditModal(); escalateStudioToExpert();" class="px-4 py-2 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-semibold">Nhờ chuyên viên NLaws sửa 1:1</button>
         <button type="button" onclick="copyTextFromEl('studio-audit-content', 'Đã sao chép nhận xét bản thảo.')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue">Sao chép nhận xét</button>
         <button type="button" onclick="closeStudioAuditModal()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Đóng</button>
       </div>
@@ -1579,6 +1742,10 @@
 
       <div class="px-3 py-2 bg-white border-t border-line space-y-2">
         <div id="copilot-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center justify-between text-[10.5px] text-slateSub">
+          <span>Cần chuyên viên xử lý trực tiếp?</span>
+          <button type="button" onclick="escalateCopilotToExpert()" class="font-semibold text-brand-blue hover:underline">Gửi hồ sơ 1:1 (Zalo / Email) →</button>
+        </div>
         <div class="flex gap-1.5">
           <input type="text" id="copilot-input" onkeydown="if(event.key==='Enter'){event.preventDefault();sendCopilotMessage();}" placeholder="Hỏi nhanh tình huống, điều luật, cách sửa HĐ..." class="flex-1 rounded-xl border border-slate-300 bg-canvas px-3 py-2 text-xs focus:border-brand-blue outline-none" />
           <button type="button" id="copilot-send-btn" onclick="sendCopilotMessage()" class="px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold shrink-0">Gửi</button>
@@ -2776,7 +2943,7 @@
         btn.disabled = true;
         btn.textContent = 'Đang phân tích...';
         resultBox.classList.remove('hidden');
-        resultBox.innerHTML = `<div class="text-xs text-slateSub py-3">Đang kết nối Gemini AI (${escapeHTML(aiCfg.model)}) phân tích tình huống theo pháp luật Việt Nam...</div>`;
+        resultBox.innerHTML = `<div class="text-xs text-slateSub py-3">Vui lòng chờ NLaws phân tích tình huống theo pháp luật Việt Nam...</div>`;
         try {
           const lawContext = collectRelevantLawContext(norm);
           const aiReply = await callGeminiDiagnosis(rawText, lawContext, []);
@@ -2804,28 +2971,34 @@
     }
 
     function renderAIMarkdown(raw) {
-      const safe = escapeHtml(raw || '');
+      const safe = escapeHTML(raw || '');
       const lines = safe.split(/\r?\n/);
       let html = '';
       let inList = false;
+      const formatInline = (txt) => txt
+        .replace(/\*\*\*(.+?)\*\*\*/g, '<strong class="font-bold italic text-ink">$1</strong>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ink">$1</strong>')
+        .replace(/(^|[^\*])\*([^\*\n]+?)\*(?!\*)/g, '$1<em class="italic text-slateSub">$2</em>')
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-[11px] font-mono">$1</code>');
+
       lines.forEach(line => {
         const t = line.trim();
         if (!t) {
           if (inList) { html += '</ul>'; inList = false; }
           return;
         }
-        const fmt = t
-          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ink">$1</strong>')
-          .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-[11px] font-mono">$1</code>');
-        if (/^[-*•]\s+/.test(t)) {
+        if (/^#{1,4}\s+/.test(t)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<div class="font-bold text-ink pt-1">${formatInline(t.replace(/^#{1,4}\s+/, ''))}</div>`;
+        } else if (/^[-*•]\s+/.test(t)) {
           if (!inList) { html += '<ul class="list-disc pl-4 space-y-1">'; inList = true; }
-          html += `<li>${fmt.replace(/^[-*•]\s+/, '')}</li>`;
+          html += `<li>${formatInline(t.replace(/^[-*•]\s+/, ''))}</li>`;
         } else if (/^\d+[.)]\s+/.test(t)) {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<p class="font-medium text-ink">${fmt}</p>`;
+          html += `<p class="text-ink leading-relaxed">${formatInline(t)}</p>`;
         } else {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<p>${fmt}</p>`;
+          html += `<p class="leading-relaxed">${formatInline(t)}</p>`;
         }
       });
       if (inList) html += '</ul>';
@@ -2909,7 +3082,7 @@
             thread.insertAdjacentHTML('beforeend', `
               <div class="p-3 rounded-lg bg-white border border-brand-blue/25 text-xs text-ink leading-relaxed whitespace-pre-line">
                 <div class="text-[10.5px] font-bold text-brand-sky mb-1">Trợ lý NLaws:</div>
-                ${escapeHTML(reply)}
+                <div class="space-y-1">${renderAIMarkdown(reply)}</div>
               </div>
             `);
             btn.disabled = false;
@@ -2949,7 +3122,7 @@
             <span class="text-xs font-bold text-brand-blue">Phân tích từ Trợ lý NLaws</span>
             <span class="font-mono text-[11px] font-bold text-brand-sky bg-white px-2.5 py-0.5 rounded border border-brand-blue/20">${caseId}</span>
           </div>
-          <div class="text-xs sm:text-[13px] text-ink leading-relaxed whitespace-pre-line">${escapeHTML(aiText)}</div>
+          <div class="text-xs sm:text-[13px] text-ink leading-relaxed space-y-1.5">${renderAIMarkdown(aiText)}</div>
           ${scenario && scenario.laws ? `
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-semibold text-slateSub mr-1">Căn cứ trong Thư viện:</span>
@@ -4430,6 +4603,8 @@ ${gaps.map((g, i) => `${i + 1}. [${g.label}] ${g.title} — ${g.clause}`).join('
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('Đã tải file Word (.doc) chuẩn khổ A4 lề Nghị định 30.');
+      const cta = document.getElementById('studio-export-cta');
+      if (cta) cta.classList.remove('hidden');
     }
 
     /* =====================================================================
@@ -4574,6 +4749,7 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       const val = document.getElementById('hr-region').value;
       document.getElementById('hr-min-wage').value = formatNumber(parseInt(val, 10));
       calculateHR();
+      calculateLimitation();
     }
 
     function calculateHR() {
@@ -4609,6 +4785,56 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       document.getElementById('res-hr-nld-bhyt').textContent = formatVND(nldBHYT);
       document.getElementById('res-hr-nld-bhtn').textContent = formatVND(nldBHTN);
       document.getElementById('res-hr-nld-total').textContent = formatVND(nldTotal);
+    }
+
+    function calculateLimitation() {
+      const typeSel = document.getElementById('lim-type');
+      const startInp = document.getElementById('lim-start-date');
+      const deadEl = document.getElementById('res-lim-deadline');
+      const remEl = document.getElementById('res-lim-remaining');
+      const alertEl = document.getElementById('res-lim-alert');
+      if (!typeSel || !startInp || !deadEl || !remEl || !alertEl) return;
+
+      const years = parseInt(typeSel.value, 10) || 2;
+      if (!startInp.value) {
+        const d0 = new Date();
+        d0.setFullYear(d0.getFullYear() - 1);
+        startInp.value = d0.toISOString().split('T')[0];
+      }
+      const startDate = new Date(startInp.value + 'T00:00:00');
+      const deadline = new Date(startDate);
+      deadline.setFullYear(deadline.getFullYear() + years);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+
+      deadEl.textContent = deadline.toLocaleDateString('vi-VN');
+      if (diffDays < 0) {
+        remEl.textContent = `Quá ${Math.abs(diffDays)} ngày`;
+        remEl.className = 'text-xl sm:text-2xl font-extrabold text-danger mt-1';
+        alertEl.className = 'p-3.5 rounded-xl border bg-danger-soft border-danger-border text-danger text-xs leading-relaxed';
+        alertEl.innerHTML = '<strong>Cảnh báo hết thời hiệu:</strong> Theo quy định thông thường, vụ việc đã quá thời hiệu khởi kiện. Tuy nhiên vẫn có thể khôi phục nếu có bằng chứng bên kia thừa nhận nợ (Đ.157 BLDS 2015) hoặc cần đánh giá thời điểm bắt đầu lại thời hiệu.';
+      } else if (diffDays <= 60) {
+        remEl.textContent = `Còn ${diffDays} ngày`;
+        remEl.className = 'text-xl sm:text-2xl font-extrabold text-warn mt-1';
+        alertEl.className = 'p-3.5 rounded-xl border bg-warn-soft border-warn-border text-warn text-xs leading-relaxed';
+        alertEl.innerHTML = '<strong>Sắp hết thời hiệu:</strong> Cần lập tức gửi Thông báo yêu cầu thanh toán/nghĩa vụ bằng văn bản hoặc nộp đơn khởi kiện để tránh mất quyền yêu cầu Tòa án giải quyết.';
+      } else {
+        remEl.textContent = `Còn ${diffDays} ngày`;
+        remEl.className = 'text-xl sm:text-2xl font-extrabold text-safe mt-1';
+        alertEl.className = 'p-3.5 rounded-xl border bg-safe-soft border-safe/25 text-ink text-xs leading-relaxed';
+        alertEl.innerHTML = `<strong>Còn trong thời hiệu (${years} năm):</strong> Bạn vẫn còn đủ thời gian chuẩn bị chứng cứ, gửi công văn đàm phán hoặc khởi kiện nếu đối tác không thiện chí.`;
+      }
+    }
+
+    function escalateLimitationToExpert() {
+      const typeTxt = document.getElementById('lim-type')?.selectedOptions?.[0]?.text || '';
+      const dead = document.getElementById('res-lim-deadline')?.textContent || '';
+      const rem = document.getElementById('res-lim-remaining')?.textContent || '';
+      const caseId = 'NL-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const summary = `[NLaws ${caseId}] KIỂM TRA THỜI HIỆU KHỞI KIỆN\n- Loại tranh chấp: ${typeTxt}\n- Hạn cuối dự kiến: ${dead} (${rem})\n- Đề nghị chuyên viên tư vấn phương án bảo toàn thời hiệu.`;
+      openConsultModal(`Kiểm tra thời hiệu (${caseId})`, summary, caseId);
     }
 
     /* =====================================================================
@@ -4751,7 +4977,7 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
           contentEl.innerHTML = '<p class="text-danger">Trợ lý NLaws chưa phản hồi. Hãy thử lại sau ít giây.</p>';
         }
       } catch (err) {
-        contentEl.innerHTML = '<p class="text-danger">Lỗi kết nối Trợ lý NLaws: ' + escapeHtml(String(err)) + '</p>';
+        contentEl.innerHTML = '<p class="text-danger">Lỗi kết nối Trợ lý NLaws: ' + escapeHTML(String(err)) + '</p>';
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = '<span>Thẩm định chuyên sâu (Trợ lý NLaws)</span>'; }
       }
@@ -4795,7 +5021,7 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       contentEl.innerHTML = '<div class="text-slateDim italic">Trợ lý NLaws đang kiểm tra toàn bộ bản thảo A4...</div>';
 
       const docText = (sheet?.innerText || '').trim().slice(0, 6500);
-      const prompt = `Bạn đang rà soát bản thảo "${docTypeName}" với vị thế đàm phán "${docState?.position || 'balanced'}" và hình thức "${docState?.style || 'basic'}". Hãy kiểm tra nhanh:\n1) **Thông tin còn thiếu hoặc chưa khớp** (nếu còn [chưa điền], ngày tháng, số tài khoản, thẩm quyền ký).\n2) **Điểm rủi ro cần siết thêm** theo pháp luật Việt Nam hiện hành.\n3) **Gợi ý 1-2 điều khoản bổ sung** nên thêm ở Bước 4.\n\nNội dung bản thảo:\n---\n${docText}\n---`;
+      const prompt = `Bạn đang rà soát bản thảo "${docTypeName}" với vị thế đàm phán "${currentDocPosition || 'balanced'}" và hình thức "${currentDocStyle || 'basic'}". Hãy kiểm tra nhanh:\n1) **Thông tin còn thiếu hoặc chưa khớp** (nếu còn [chưa điền], ngày tháng, số tài khoản, thẩm quyền ký).\n2) **Điểm rủi ro cần siết thêm** theo pháp luật Việt Nam hiện hành.\n3) **Gợi ý 1-2 điều khoản bổ sung** nên thêm ở Bước 4.\n\nNội dung bản thảo:\n---\n${docText}\n---`;
 
       try {
         const reply = await callGeminiDiagnosis(prompt, '', []);
@@ -4822,8 +5048,8 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       }
       if (!requireAIConfiguredOrPrompt()) return;
 
-      const isBilingual = docState?.style === 'bilingual';
-      const posLabel = docState?.position === 'partyA' ? 'Bảo vệ Bên A' : (docState?.position === 'partyB' ? 'Bảo vệ Bên B' : 'Cân bằng hai bên');
+      const isBilingual = currentDocStyle === 'bilingual';
+      const posLabel = currentDocPosition === 'partyA' ? 'Bảo vệ Bên A' : (currentDocPosition === 'partyB' ? 'Bảo vệ Bên B' : 'Cân bằng hai bên');
       if (btn) { btn.disabled = true; btn.textContent = 'Đang soạn...'; }
 
       const prompt = `Hãy soạn 1 điều khoản hợp đồng chuẩn mực theo pháp luật Việt Nam với vị thế "${posLabel}" cho yêu cầu: "${idea}".\nTrả về ĐÚNG định dạng JSON sau (không thêm markdown thừa ngoài JSON):\n{"title":"Tên điều khoản ngắn gọn","vi":"Nội dung điều khoản tiếng Việt chuẩn văn phong hợp đồng Việt Nam (2-4 câu rõ ràng)","en":"${isBilingual ? 'Bản dịch tiếng Anh pháp lý chuẩn xác tương ứng' : 'Bản tiếng Anh tóm tắt nếu cần'}"}`;
@@ -4905,6 +5131,67 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       }
     }
 
+    async function generateStudioStep3WithAI() {
+      const inp = document.getElementById('ai-step3-prompt');
+      const btn = document.getElementById('btn-ai-step3-fill');
+      const idea = (inp?.value || '').trim();
+      if (!idea) {
+        showToast('Hãy mô tả ngắn gọn giao dịch của bạn để Trợ lý NLaws điền giúp.');
+        return;
+      }
+      if (!requireAIConfiguredOrPrompt()) return;
+      const docTypeEl = document.getElementById('doc-type');
+      const docTypeName = docTypeEl ? docTypeEl.options[docTypeEl.selectedIndex].text : 'Văn bản pháp lý';
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang soạn...'; }
+
+      const prompt = `Dựa trên yêu cầu "${idea}" cho mẫu "${docTypeName}", hãy trả về ĐÚNG JSON sau (không kèm chữ thừa) để điền thẳng vào hợp đồng:
+{"scope":"Mô tả chi tiết phạm vi công việc / nội dung giao dịch chuẩn pháp lý (2-3 câu)","value":"Số tiền VNĐ chỉ gồm chữ số hoặc chuỗi rỗng nếu không nêu","payment":"Điều khoản tiến độ thanh toán / xử lý rõ ràng","duration":"Thời hạn thực hiện cụ thể"}`;
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        let parsed = null;
+        try {
+          const m = (reply || '').match(/\{[\s\S]*\}/);
+          if (m) parsed = JSON.parse(m[0]);
+        } catch (e) {}
+        if (parsed) {
+          if (parsed.scope) document.getElementById('doc-scope').value = parsed.scope;
+          if (parsed.value && String(parsed.value).replace(/\D/g, '')) {
+            const valEl = document.getElementById('doc-value');
+            valEl.value = String(parsed.value).replace(/\D/g, '');
+            formatCurrencyInput(valEl);
+          }
+          if (parsed.payment) document.getElementById('doc-payment').value = parsed.payment;
+          if (parsed.duration) document.getElementById('doc-duration').value = parsed.duration;
+          updateDocPreview();
+          showToast('Trợ lý NLaws đã điền nội dung vào bản A4!');
+        } else {
+          showToast('Trợ lý NLaws chưa nhận dạng được dữ liệu, vui lòng thử mô tả rõ hơn.');
+        }
+      } catch (e) {
+        showToast('Lỗi kết nối Trợ lý NLaws.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Điền vào bản A4'; }
+      }
+    }
+
+    function escalateStudioToExpert() {
+      const docTypeEl = document.getElementById('doc-type');
+      const docTypeName = docTypeEl ? docTypeEl.options[docTypeEl.selectedIndex].text : 'Văn bản';
+      const caseId = 'NL-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const val = document.getElementById('doc-value')?.value || 'Chưa ghi';
+      const summary = `[NLaws ${caseId}] YÊU CẦU RÀ SOÁT 1:1 BẢN THẢO\n- Biểu mẫu: ${docTypeName}\n- Hình thức: ${currentDocStyle} | Vị thế: ${currentDocPosition}\n- Giá trị: ${val} VNĐ\n- Ghi chú: Khách hàng vừa soạn thảo trên NLaws và cần chuyên viên kiểm tra lần cuối trước khi ký.`;
+      openConsultModal(`Rà soát 1:1 bản thảo (${caseId})`, summary, caseId);
+    }
+
+    function escalateCopilotToExpert() {
+      const caseId = 'NL-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const info = getModuleContextInfo();
+      const recent = copilotHistory.slice(-4).map(h => `${h.role === 'user' ? 'Khách' : 'Trợ lý'}: ${h.text}`).join('\n');
+      const summary = `[NLaws ${caseId}] CHUYỂN HỒ SƠ TỪ TRỢ LÝ NLaws\n- Phân hệ: ${info.label}\n- Trao đổi gần nhất:\n${recent || 'Khách hàng cần tư vấn trực tiếp.'}`;
+      toggleCopilotPanel(false);
+      openConsultModal(`Tư vấn chuyên viên 1:1 (${caseId})`, summary, caseId);
+    }
+
     // ---- TRỢ LÝ AI NỔI TOÀN TRANG (FLOATING COPILOT) ----
     const copilotHistory = [];
     let currentActiveModule = 'overview';
@@ -4925,7 +5212,7 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
         return {
           label: 'Soạn thảo Văn bản',
           chips: ['Cần lưu ý gì khi ký mẫu này?', 'Soạn giúp điều khoản phạt vi phạm', 'Nên chọn Tòa án hay Trọng tài VIAC?'],
-          ctx: `Người dùng đang ở tab Soạn thảo Văn bản, chọn mẫu: "${dType}", vị thế "${docState?.position || 'balanced'}", hình thức "${docState?.style || 'basic'}".`
+          ctx: `Người dùng đang ở tab Soạn thảo Văn bản, chọn mẫu: "${dType}", vị thế "${currentDocPosition || 'balanced'}", hình thức "${currentDocStyle || 'basic'}".`
         };
       }
       if (mod === 'finance') {
@@ -4993,7 +5280,7 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
       }
       box.innerHTML = copilotHistory.map(m => {
         if (m.role === 'user') {
-          return `<div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-brand-blue text-white leading-relaxed">${escapeHtml(m.text)}</div></div>`;
+          return `<div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-brand-blue text-white leading-relaxed">${escapeHTML(m.text)}</div></div>`;
         }
         return `<div class="flex justify-start"><div class="max-w-[92%] px-3 py-2 rounded-2xl rounded-bl-sm bg-white border border-line text-ink leading-relaxed space-y-1.5">${renderAIMarkdown(m.text)}</div></div>`;
       }).join('');
@@ -5038,7 +5325,191 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
     /* =====================================================================
        8. KHỞI TẠO HỆ THỐNG
        ===================================================================== */
+    // ---- QUẢN LÝ PHÂN VÙNG THU GỌN & SẮP XẾP TRANG TỔNG QUAN ----
+    const OV_ORDER_KEY = 'nlaws_ov_order_v1';
+    const OV_STATE_KEY = 'nlaws_ov_collapsed_v1';
+
+    function jumpToFeature(mod, sub) {
+      switchModule(mod);
+      if (mod === 'library') {
+        if (sub === 'diag') {
+          setTimeout(() => document.getElementById('diag-input')?.focus(), 120);
+        } else {
+          switchLibraryTab(sub);
+        }
+      } else if (mod === 'review') {
+        if (sub === 'checklist') {
+          switchReviewMode('checklist');
+        } else {
+          switchReviewMode('scan');
+          if (sub === 'scan_ai') setTimeout(() => document.getElementById('scanner-input')?.focus(), 120);
+        }
+      } else if (mod === 'studio') {
+        if (sub === 'step3') {
+          setStudioStep(3);
+          setTimeout(() => document.getElementById('ai-step3-prompt')?.focus(), 120);
+        } else if (sub === 'step4') {
+          setStudioStep(4);
+          setTimeout(() => document.getElementById('ai-clause-prompt')?.focus(), 120);
+        } else if (sub === 'bilingual') {
+          setDocStyle('bilingual');
+          setStudioStep(1);
+        } else if (sub === 'payment_notice') {
+          const sel = document.getElementById('doc-type');
+          if (sel) { sel.value = 'payment_notice'; onDocTypeChange(); }
+          setStudioStep(2);
+        }
+      } else if (mod === 'finance') {
+        switchCalcTab(sub || 'penalty');
+      }
+    }
+
+    function normalizeVN(str) {
+      return String(str || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').trim();
+    }
+
+    const OV_FEATURE_INDEX = [
+      { label: 'Chẩn đoán Trợ lý NLaws', mod: 'library', sub: 'diag', kw: 'chan doan tro ly hoi dap tinh huong tu van luat' },
+      { label: '15 Tình huống Q&A', mod: 'library', sub: 'qa', kw: '15 tinh huong qa hoi dap thuong gap' },
+      { label: '18 Thuật ngữ pháp lý', mod: 'library', sub: 'glossary', kw: '18 thuat ngu tu dien giai thich' },
+      { label: '22 Điều luật trích dẫn', mod: 'library', sub: 'law', kw: '22 dieu luat trich dan blds ltm blld' },
+      { label: 'Quét 10 nhóm bẫy HĐ', mod: 'review', sub: 'scan', kw: 'quet 10 nhom bay hop dong ra soat rui ro' },
+      { label: 'Thẩm định sâu & Redline', mod: 'review', sub: 'scan_ai', kw: 'tham dinh sau redline sua nguoc email dam phan' },
+      { label: 'Bảng kiểm 8 tiêu chí trước ký', mod: 'review', sub: 'checklist', kw: 'bang kiem 8 tieu chi truoc ky cham diem' },
+      { label: 'Trợ lý điền nhanh A4', mod: 'studio', sub: 'step3', kw: 'tro ly dien nhanh a4 soan thao tu dong' },
+      { label: 'Soạn điều khoản riêng', mod: 'studio', sub: 'step4', kw: 'soan dieu khoan rieng tuy chinh bo sung' },
+      { label: 'Mẫu Song ngữ Việt–Anh', mod: 'studio', sub: 'bilingual', kw: 'mau song ngu viet anh quoc te' },
+      { label: 'Thông báo đòi nợ', mod: 'studio', sub: 'payment_notice', kw: 'thong bao doi no cong no thanh toan' },
+      { label: 'Phạt 8% & Lãi chậm trả', mod: 'finance', sub: 'penalty', kw: 'phat 8% lai cham tra 20% thuong mai dan su' },
+      { label: 'Án phí sơ thẩm 6 bậc', mod: 'finance', sub: 'court', kw: 'an phi so tham 6 bac nq 326 tam ung' },
+      { label: 'Quỹ lương & BHXH', mod: 'finance', sub: 'hr', kw: 'quy luong bhxh bhyt bhtn cong doan vung' },
+      { label: 'Thời hiệu khởi kiện', mod: 'finance', sub: 'limitation', kw: 'thoi hieu khoi kien 1 nam 2 nam 3 nam mat quyen' }
+    ];
+
+    function showOverviewSuggestions() {
+      const sugBox = document.getElementById('ov-feature-suggestions');
+      if (!sugBox) return;
+      const q = normalizeVN(document.getElementById('ov-feature-search')?.value || '');
+      const matches = q
+        ? OV_FEATURE_INDEX.filter(item => normalizeVN(item.label).includes(q) || item.kw.includes(q))
+        : OV_FEATURE_INDEX.slice(0, 5);
+
+      sugBox.classList.remove('hidden');
+      if (matches.length === 0) {
+        sugBox.innerHTML = `<span class="text-[11px] text-slateDim">Không thấy công cụ khớp — bạn có thể hỏi thẳng <button type="button" onclick="toggleCopilotPanel(true)" class="text-brand-blue font-semibold underline">Trợ lý NLaws</button>.</span>`;
+        return;
+      }
+      sugBox.innerHTML = `<span class="text-[10.5px] font-semibold text-slateSub mr-0.5">${q ? 'Gợi ý khớp:' : 'Gợi ý nhanh:'}</span>` +
+        matches.slice(0, 6).map(m => `<button type="button" onclick="jumpToFeature('${m.mod}', '${m.sub}')" class="px-2.5 py-1 rounded-full bg-brand-soft hover:bg-brand-blue text-brand-blue hover:text-white border border-brand-blue/20 text-[11px] font-semibold transition-colors">${m.label} →</button>`).join('');
+    }
+
+    function jumpFirstOverviewSuggestion() {
+      const q = normalizeVN(document.getElementById('ov-feature-search')?.value || '');
+      const match = OV_FEATURE_INDEX.find(item => !q || normalizeVN(item.label).includes(q) || item.kw.includes(q));
+      if (match) jumpToFeature(match.mod, match.sub);
+    }
+
+    function clearOverviewSearch() {
+      const inp = document.getElementById('ov-feature-search');
+      if (inp) inp.value = '';
+      filterOverviewFeatures();
+      const sugBox = document.getElementById('ov-feature-suggestions');
+      if (sugBox) sugBox.classList.add('hidden');
+    }
+
+    function filterOverviewFeatures() {
+      const q = normalizeVN(document.getElementById('ov-feature-search')?.value || '');
+      const cards = document.querySelectorAll('#ov-tools-grid .ov-tool-card');
+      let visibleChips = 0;
+      cards.forEach(card => {
+        const cardTitle = normalizeVN(card.querySelector('h3')?.textContent || '');
+        const chips = card.querySelectorAll('.ov-chip');
+        let anyChip = false;
+        chips.forEach(ch => {
+          const chText = normalizeVN(ch.textContent);
+          const idxItem = OV_FEATURE_INDEX.find(it => normalizeVN(it.label) === chText);
+          const kwMatch = idxItem ? idxItem.kw.includes(q) : false;
+          const match = !q || chText.includes(q) || kwMatch || cardTitle.includes(q);
+          ch.classList.toggle('hidden', !match);
+          if (match) { anyChip = true; visibleChips++; }
+        });
+        card.classList.toggle('hidden', !anyChip);
+      });
+      const countEl = document.getElementById('ov-feature-count');
+      if (countEl) countEl.textContent = q ? `${visibleChips} công cụ khớp` : '15 công cụ sẵn sàng';
+      showOverviewSuggestions();
+    }
+
+    function toggleOverviewZone(zoneId, forceOpen) {
+      const body = document.getElementById('ov-body-' + zoneId);
+      const chev = document.getElementById('ov-chev-' + zoneId);
+      if (!body) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : body.classList.contains('hidden');
+      body.classList.toggle('hidden', !shouldOpen);
+      if (chev) chev.textContent = shouldOpen ? '▼' : '▶';
+      try {
+        const state = JSON.parse(safeStorageGet(OV_STATE_KEY, '{}')) || {};
+        state[zoneId] = shouldOpen;
+        safeStorageSet(OV_STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function toggleAllOverviewZones(openAll) {
+      ['tools', 'services', 'trust'].forEach(id => toggleOverviewZone(id, openAll));
+    }
+
+    function moveOverviewZone(zoneId, dir) {
+      const container = document.getElementById('overview-zones-container');
+      if (!container) return;
+      const zones = Array.from(container.children);
+      const idx = zones.findIndex(z => z.dataset.zoneId === zoneId);
+      if (idx < 0) return;
+      const target = idx + dir;
+      if (target < 0 || target >= zones.length) return;
+      if (dir < 0) container.insertBefore(zones[idx], zones[target]);
+      else container.insertBefore(zones[target], zones[idx]);
+      const order = Array.from(container.children).map(z => z.dataset.zoneId);
+      safeStorageSet(OV_ORDER_KEY, JSON.stringify(order));
+      showToast('Đã cập nhật thứ tự hiển thị.');
+    }
+
+    function resetOverviewOrder() {
+      const container = document.getElementById('overview-zones-container');
+      if (!container) return;
+      ['tools', 'services', 'trust'].forEach(id => {
+        const el = container.querySelector(`[data-zone-id="${id}"]`);
+        if (el) container.appendChild(el);
+      });
+      safeStorageRemove(OV_ORDER_KEY);
+      safeStorageRemove(OV_STATE_KEY);
+      toggleOverviewZone('tools', true);
+      toggleOverviewZone('services', true);
+      toggleOverviewZone('trust', false);
+      showToast('Đã khôi phục bố cục mặc định.');
+    }
+
+    function initOverviewLayout() {
+      const container = document.getElementById('overview-zones-container');
+      if (!container) return;
+      try {
+        const order = JSON.parse(safeStorageGet(OV_ORDER_KEY, '[]'));
+        if (Array.isArray(order) && order.length) {
+          order.forEach(id => {
+            const el = container.querySelector(`[data-zone-id="${id}"]`);
+            if (el) container.appendChild(el);
+          });
+        }
+        const state = JSON.parse(safeStorageGet(OV_STATE_KEY, '{}')) || {};
+        ['tools', 'services', 'trust'].forEach(id => {
+          if (typeof state[id] === 'boolean') toggleOverviewZone(id, state[id]);
+        });
+      } catch (e) {}
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initOverviewLayout();
       bindConfigLinks();
       applyCMSOverridesToDOM();
       renderSessionUI();
