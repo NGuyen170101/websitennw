@@ -399,7 +399,7 @@
     <section id="module-library" class="module-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h2 data-cms="lib_title" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">Thư viện Pháp luật &amp; Trợ lý AI Tra cứu</h2>
+          <h2 data-cms="lib_title" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">Thư viện Pháp luật &amp; Trợ lý NLaws</h2>
           <p data-cms="lib_desc" class="text-xs sm:text-sm text-slateSub mt-0.5">Mô tả vấn đề đang gặp để nhận phân tích theo luật Việt Nam, tra cứu kho điều luật nội bộ hoặc mở nhanh cổng dữ liệu pháp luật chính thống.</p>
         </div>
         <span id="ai-mode-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft border border-brand-blue/20 text-[11px] font-semibold text-brand-sky self-start sm:self-auto">
@@ -415,7 +415,7 @@
             <label for="diag-input" class="block text-xs font-bold text-ink">Mô tả tình huống hoặc câu hỏi pháp lý của bạn</label>
             <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slateSub cursor-pointer select-none">
               <input type="checkbox" id="diag-prefer-ai" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-blue" />
-              <span>Ưu tiên AI phân tích chuyên sâu</span>
+              <span>Ưu tiên Trợ lý NLaws phân tích chuyên sâu</span>
             </label>
           </div>
           <div class="flex flex-col sm:flex-row gap-2.5">
@@ -554,9 +554,14 @@
             </div>
           </div>
 
-          <button type="button" onclick="runTrapScanner()" class="w-full py-2.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-sm font-semibold transition-colors shadow-sm">
-            Phân tích 10 nhóm rủi ro
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="runTrapScanner()" class="w-full py-2.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+              Phân tích 10 nhóm rủi ro
+            </button>
+            <button type="button" id="btn-ai-review" onclick="runAIContractReview()" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm flex items-center justify-center gap-1.5">
+              <span>Thẩm định chuyên sâu (Trợ lý NLaws)</span>
+            </button>
+          </div>
         </div>
 
         <div class="lg:col-span-7 space-y-4">
@@ -587,6 +592,17 @@
                 Gửi chuyên viên NLaws
               </button>
             </div>
+          </div>
+
+          <div id="scanner-ai-box" class="hidden bg-white border border-brand-blue/30 rounded-2xl p-5 shadow-card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-line">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-brand-soft text-brand-blue text-[11px] font-bold">Trợ lý NLaws Thẩm định</span>
+                <span id="scanner-ai-meta" class="text-[11px] text-slateDim">Phân tích ngữ cảnh &amp; điều khoản thiếu</span>
+              </div>
+              <button type="button" onclick="copyTextFromEl('scanner-ai-content', 'Đã sao chép bản thẩm định của Trợ lý NLaws.')" class="text-[11px] font-semibold text-brand-blue hover:underline">Sao chép toàn bộ</button>
+            </div>
+            <div id="scanner-ai-content" class="text-xs sm:text-[13px] text-ink leading-relaxed space-y-2"></div>
           </div>
 
           <div id="scanner-results-list" class="space-y-3">
@@ -672,6 +688,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="fillSampleDocData()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue transition-colors">Điền mẫu</button>
           <button type="button" onclick="clearDocData()" class="px-3 py-2 rounded-lg border border-line bg-white text-xs font-medium text-slateSub hover:text-ink transition-colors">Xóa trắng</button>
+          <button type="button" id="btn-ai-studio-audit" onclick="runAIStudioAudit()" class="px-3 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors shadow-sm">Trợ lý NLaws rà soát bản thảo</button>
           <button type="button" onclick="exportWordDoc()" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold transition-colors shadow-sm">Tải Word (.doc)</button>
           <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-ink transition-colors">In / Lưu PDF</button>
         </div>
@@ -876,6 +893,19 @@
               </div>
             </div>
 
+            <!-- AI Soạn điều khoản theo yêu cầu -->
+            <div class="p-3.5 rounded-xl bg-brand-soft/60 border border-brand-blue/25 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11.5px] font-bold text-brand-blue">Trợ lý NLaws soạn điều khoản chuẩn theo yêu cầu</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="ai-clause-prompt" placeholder="Ví dụ: Phạt giao trễ 1%/ngày tối đa 8%, quá 10 ngày được hủy HĐ..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-brand-blue outline-none" />
+                <button type="button" id="btn-ai-clause-gen" onclick="generateAICustomClause()" class="px-3.5 py-1.5 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors shrink-0">
+                  Soạn điều khoản
+                </button>
+              </div>
+            </div>
+
             <!-- Form thêm/sửa điều khoản riêng -->
             <div class="p-3.5 rounded-xl bg-canvas border border-line space-y-2.5">
               <div class="flex items-center justify-between">
@@ -1011,6 +1041,18 @@
           </div>
 
           <div id="res-pen-basis" class="text-xs text-slateSub bg-canvas border border-line rounded-xl p-3.5 leading-relaxed"></div>
+          <div class="pt-1 space-y-2.5">
+            <button type="button" id="btn-ai-fin-penalty" onclick="runAIFinanceExplain('penalty')" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+              Trợ lý NLaws soạn lập luận đòi nợ &amp; căn cứ pháp lý
+            </button>
+            <div id="ai-fin-penalty-box" class="hidden p-3.5 rounded-xl bg-brand-soft/60 border border-brand-blue/25 text-xs text-ink space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-blue/15 pb-1.5">
+                <span class="font-bold text-brand-blue">Lập luận pháp lý (Trợ lý NLaws)</span>
+                <button type="button" onclick="copyTextFromEl('ai-fin-penalty-content', 'Đã sao chép lập luận pháp lý.')" class="text-[11px] font-semibold text-brand-blue hover:underline">Sao chép</button>
+              </div>
+              <div id="ai-fin-penalty-content" class="leading-relaxed space-y-1.5"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1050,6 +1092,18 @@
             </div>
           </div>
           <p id="res-court-formula" class="text-xs text-slateSub bg-canvas border border-line rounded-xl p-3.5 leading-relaxed"></p>
+          <div class="pt-1 space-y-2.5">
+            <button type="button" id="btn-ai-fin-court" onclick="runAIFinanceExplain('court')" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+              Trợ lý NLaws hướng dẫn nộp tạm ứng án phí
+            </button>
+            <div id="ai-fin-court-box" class="hidden p-3.5 rounded-xl bg-brand-soft/60 border border-brand-blue/25 text-xs text-ink space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-blue/15 pb-1.5">
+                <span class="font-bold text-brand-blue">Hướng dẫn thủ tục án phí (Trợ lý NLaws)</span>
+                <button type="button" onclick="copyTextFromEl('ai-fin-court-content', 'Đã sao chép hướng dẫn án phí.')" class="text-[11px] font-semibold text-brand-blue hover:underline">Sao chép</button>
+              </div>
+              <div id="ai-fin-court-content" class="leading-relaxed space-y-1.5"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1133,6 +1187,18 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="pt-1 space-y-2.5">
+            <button type="button" id="btn-ai-fin-hr" onclick="runAIFinanceExplain('hr')" class="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+              Trợ lý NLaws phân tích tuân thủ BHXH
+            </button>
+            <div id="ai-fin-hr-box" class="hidden p-3.5 rounded-xl bg-brand-soft/60 border border-brand-blue/25 text-xs text-ink space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-blue/15 pb-1.5">
+                <span class="font-bold text-brand-blue">Phân tích chi phí nhân sự (Trợ lý NLaws)</span>
+                <button type="button" onclick="copyTextFromEl('ai-fin-hr-content', 'Đã sao chép phân tích BHXH.')" class="text-[11px] font-semibold text-brand-blue hover:underline">Sao chép</button>
+              </div>
+              <div id="ai-fin-hr-content" class="leading-relaxed space-y-1.5"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1233,6 +1299,7 @@
       </div>
       <textarea id="nego-output-text" rows="12" class="w-full rounded-xl border border-slate-300 bg-canvas p-3.5 text-xs leading-relaxed text-ink outline-none"></textarea>
       <div class="flex flex-wrap justify-end gap-2">
+        <button type="button" id="btn-ai-neg-email" onclick="enhanceNegotiationEmailWithAI()" class="px-4 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold">Trợ lý NLaws viết lại sắc bén hơn</button>
         <button type="button" onclick="closeNegotiationModal()" class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-slateSub hover:text-ink">Đóng</button>
         <button type="button" onclick="copyNegotiationText()" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Sao chép toàn bộ</button>
       </div>
@@ -1327,13 +1394,15 @@
             </div>
             <div>
               <label for="adm-ai-key" class="block text-xs font-semibold text-ink mb-1">Gemini API Key</label>
-              <input type="password" id="adm-ai-key" placeholder="AIza..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-brand-blue outline-none" />
+              <input type="password" id="adm-ai-key" placeholder="AQ.Ab... hoặc AIza..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-brand-blue outline-none" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="adm-ai-model" class="block text-xs font-semibold text-ink mb-1">Model Gemini mặc định</label>
               <select id="adm-ai-model" class="w-full rounded-xl border border-slate-300 bg-canvas px-3 py-2 text-xs font-semibold text-ink focus:border-brand-blue outline-none">
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-3.5-flash">gemini-3.5-flash</option>
                 <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                 <option value="gemini-2.5-pro">gemini-2.5-pro</option>
                 <option value="gemini-2.0-flash">gemini-2.0-flash</option>
@@ -1469,6 +1538,60 @@
     </div>
   </footer>
 
+  <!-- MODAL KẾT QUẢ AI RÀ SOÁT BẢN THẢO STUDIO -->
+  <div id="studio-audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 print:hidden">
+    <div class="bg-white border border-line rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-6 py-4 bg-ink text-white flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Trợ lý NLaws — Rà soát bản thảo</div>
+          <h3 class="text-base font-bold">Kết quả rà soát bản thảo A4</h3>
+        </div>
+        <button type="button" onclick="closeStudioAuditModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="studio-audit-content" class="text-xs sm:text-[13px] text-ink leading-relaxed space-y-2"></div>
+      </div>
+      <div class="px-6 py-3.5 bg-canvas border-t border-line flex flex-wrap gap-2 justify-end">
+        <button type="button" onclick="copyTextFromEl('studio-audit-content', 'Đã sao chép nhận xét bản thảo.')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-ink hover:border-brand-blue hover:text-brand-blue">Sao chép nhận xét</button>
+        <button type="button" onclick="closeStudioAuditModal()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRỢ LÝ AI NỔI TOÀN TRANG (FLOATING LEGAL COPILOT) -->
+  <div id="nlaws-copilot-wrap" class="fixed bottom-4 right-4 z-40 print:hidden">
+    <div id="nlaws-copilot-panel" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[390px] bg-white border border-line rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+      <div class="px-4 py-3 bg-ink text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">Trợ lý NLaws</div>
+            <div id="copilot-ctx-badge" class="text-[10px] text-sky-300 truncate">Ngữ cảnh: Tổng quan</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="clearCopilotChat()" title="Làm mới hội thoại" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold">Mới</button>
+          <button type="button" onclick="toggleCopilotPanel(false)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+        </div>
+      </div>
+
+      <div id="copilot-messages" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-canvas min-h-[220px] max-h-[360px] text-xs"></div>
+
+      <div class="px-3 py-2 bg-white border-t border-line space-y-2">
+        <div id="copilot-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-1.5">
+          <input type="text" id="copilot-input" onkeydown="if(event.key==='Enter'){event.preventDefault();sendCopilotMessage();}" placeholder="Hỏi nhanh tình huống, điều luật, cách sửa HĐ..." class="flex-1 rounded-xl border border-slate-300 bg-canvas px-3 py-2 text-xs focus:border-brand-blue outline-none" />
+          <button type="button" id="copilot-send-btn" onclick="sendCopilotMessage()" class="px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold shrink-0">Gửi</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="nlaws-copilot-fab" onclick="toggleCopilotPanel()" class="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink hover:bg-slate-800 text-white text-xs font-bold shadow-xl border border-white/15 transition-transform active:scale-95">
+      <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+      <span>Trợ lý NLaws</span>
+    </button>
+  </div>
+
   <!-- ==================== MÃ NGUỒN JAVASCRIPT ==================== -->
   <script>
     /* =====================================================================
@@ -1480,9 +1603,9 @@
       zaloOAUrl: "https://zalo.me/nnetwork_nlaws",
       email: "nlaws@nnetwork.site",
       webhookUrl: "",
-      geminiEndpoint: "",
+      geminiEndpoint: "https://script.google.com/macros/s/AKfycbzapsl-Oc5z3svUJt6iBS2kT8hvRls6Q3ZiE3G8HJwVu2n6clOKjgsAtHYEGQMz3k4/exec",
       geminiApiKey: "",
-      geminiModel: "gemini-2.5-flash",
+      geminiModel: "gemini-3.5-flash-lite",
       preferAI: true,
       aiSystemPrompt: "Bạn là trợ lý pháp lý số của NLaws tại Việt Nam. Hãy phân tích ngắn gọn, trực diện và dễ hiểu (tối đa 190 từ) tình huống người dùng nêu theo pháp luật Việt Nam hiện hành (BLDS 2015, LTM 2005, BLLĐ 2019, NQ 326/2016), đề xuất 2 đến 3 bước xử lý thực tế và lưu ý tinh tế rằng NLaws không đại diện tố tụng trước Tòa án nếu vụ việc liên quan khởi kiện.",
       cmsOverrides: {}
@@ -1684,7 +1807,7 @@
       return {
         endpoint: normalizeEndpointUrl(rawEp),
         apiKey: (override.geminiApiKey !== undefined ? override.geminiApiKey : NLAWS_CONFIG.geminiApiKey || '').trim(),
-        model: (override.geminiModel || NLAWS_CONFIG.geminiModel || 'gemini-2.5-flash').trim(),
+        model: (override.geminiModel || NLAWS_CONFIG.geminiModel || 'gemini-3.5-flash-lite').trim(),
         preferAI: override.preferAI !== undefined ? Boolean(override.preferAI) : Boolean(NLAWS_CONFIG.preferAI),
         systemPrompt: (override.aiSystemPrompt || NLAWS_CONFIG.aiSystemPrompt || '').trim()
       };
@@ -1697,7 +1820,7 @@
       if (preferChk) preferChk.checked = cfg.preferAI;
       if (!aiBadge) return;
       if (cfg.endpoint || cfg.apiKey) {
-        aiBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-safe"></span><span>Trợ lý AI trực tuyến đang hoạt động</span>`;
+        aiBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-safe"></span><span>Trợ lý NLaws đang sẵn sàng</span>`;
       } else {
         aiBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-sky"></span><span>Trợ lý pháp lý sẵn sàng</span>`;
       }
@@ -1964,9 +2087,10 @@
       try {
         let res, data;
         if (cfg.endpoint) {
+          const isGas = cfg.endpoint.includes('script.google.com');
           res = await fetch(cfg.endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': isGas ? 'text/plain;charset=utf-8' : 'application/json' },
             body: JSON.stringify({ prompt: 'Trả lời đúng 1 câu ngắn: Xác nhận kết nối NLaws AI thành công.', system: 'Trả lời tiếng Việt ngắn gọn.', model: cfg.model, history: [] })
           });
           const rawTxt = await res.text();
@@ -1976,7 +2100,7 @@
             box.textContent = `Kết nối thành công (HTTP ${res.status}): ${data.text || data.reply}`;
           } else {
             box.className = 'p-3 rounded-xl text-xs bg-danger-soft text-danger border border-danger-border';
-            box.textContent = `Worker phản hồi lỗi (HTTP ${res.status}). Hãy kiểm tra Secret GEMINI_API_KEY trên Cloudflare hoặc đổi sang model gemini-2.5-flash. Chi tiết: ${JSON.stringify(data).slice(0, 220)}`;
+            box.textContent = `Worker phản hồi lỗi (HTTP ${res.status}). Hãy kiểm tra Secret GEMINI_API_KEY trên Cloudflare hoặc đổi sang model gemini-3.5-flash-lite. Chi tiết: ${JSON.stringify(data).slice(0, 220)}`;
           }
         } else {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
@@ -2137,7 +2261,7 @@
           safeStorageSet(AI_OVERRIDE_KEY, JSON.stringify({
             geminiEndpoint: obj.geminiEndpoint || '',
             geminiApiKey: obj.geminiApiKey || '',
-            geminiModel: obj.geminiModel || 'gemini-2.0-flash',
+            geminiModel: obj.geminiModel || 'gemini-3.5-flash-lite',
             preferAI: obj.preferAI !== false,
             aiSystemPrompt: obj.aiSystemPrompt || NLAWS_CONFIG.aiSystemPrompt
           }));
@@ -2162,6 +2286,8 @@
        2. ĐIỀU HƯỚNG & MODAL
        ===================================================================== */
     function switchModule(moduleId, skipScroll) {
+      currentActiveModule = moduleId;
+      if (typeof updateCopilotContextUI === 'function') updateCopilotContextUI();
       document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
       const active = document.getElementById('module-' + moduleId);
       if (active) active.classList.remove('hidden');
@@ -2573,7 +2699,7 @@
           <div id="diag-followup-thread" class="space-y-2"></div>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" id="diag-followup-input" onkeydown="if(event.key==='Enter'){event.preventDefault();runFollowupDiagnosis();}" placeholder="Hỏi tiếp về tình huống này..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-ink focus:border-brand-blue outline-none" />
-            <button type="button" id="diag-followup-btn" onclick="runFollowupDiagnosis()" class="px-3.5 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition-colors">Hỏi tiếp AI</button>
+            <button type="button" id="diag-followup-btn" onclick="runFollowupDiagnosis()" class="px-3.5 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition-colors">Hỏi tiếp Trợ lý</button>
           </div>
         </div>
       `;
@@ -2672,16 +2798,62 @@
       renderLocalDiagnosisResult(rawText, bestMatch, needsEscalation);
     }
 
+    function hasAIConfigured() {
+      const cfg = getEffectiveAIConfig();
+      return Boolean((cfg.endpoint && cfg.endpoint.trim()) || (cfg.apiKey && cfg.apiKey.trim()));
+    }
+
+    function renderAIMarkdown(raw) {
+      const safe = escapeHtml(raw || '');
+      const lines = safe.split(/\r?\n/);
+      let html = '';
+      let inList = false;
+      lines.forEach(line => {
+        const t = line.trim();
+        if (!t) {
+          if (inList) { html += '</ul>'; inList = false; }
+          return;
+        }
+        const fmt = t
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ink">$1</strong>')
+          .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-[11px] font-mono">$1</code>');
+        if (/^[-*•]\s+/.test(t)) {
+          if (!inList) { html += '<ul class="list-disc pl-4 space-y-1">'; inList = true; }
+          html += `<li>${fmt.replace(/^[-*•]\s+/, '')}</li>`;
+        } else if (/^\d+[.)]\s+/.test(t)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p class="font-medium text-ink">${fmt}</p>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p>${fmt}</p>`;
+        }
+      });
+      if (inList) html += '</ul>';
+      return html || '<p class="text-slateDim">Không có nội dung phản hồi.</p>';
+    }
+
+    function copyTextFromEl(elId, toastMsg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      copyToClipboard(el.innerText || el.textContent || '', toastMsg || 'Đã sao chép.');
+    }
+
     async function callGeminiDiagnosis(userPrompt, lawContext, history) {
       const aiCfg = getEffectiveAIConfig();
       const basePrompt = aiCfg.systemPrompt || NLAWS_CONFIG.aiSystemPrompt;
       const systemText = basePrompt + (lawContext ? '\n\nCăn cứ tham khảo từ Thư viện NLaws:\n' + lawContext : '');
 
       if (aiCfg.endpoint) {
+        const isGas = aiCfg.endpoint.includes('script.google.com');
+        let finalPrompt = userPrompt;
+        if (isGas && Array.isArray(history) && history.length > 0) {
+          const histText = history.slice(-6).map(h => `${h.role === 'model' ? 'NLaws AI' : 'Khách hàng'}: ${h.text}`).join('\n');
+          finalPrompt = `[Lịch sử trao đổi trước đó]\n${histText}\n\n[Yêu cầu hiện tại]\n${userPrompt}`;
+        }
         const res = await fetch(aiCfg.endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: userPrompt, system: systemText, model: aiCfg.model, history: history || [] })
+          headers: { 'Content-Type': isGas ? 'text/plain;charset=utf-8' : 'application/json' },
+          body: JSON.stringify({ prompt: finalPrompt, system: systemText, model: aiCfg.model, history: history || [] })
         });
         if (!res.ok) return null;
         const data = await res.json();
@@ -2736,17 +2908,17 @@
             lastDiagnosisCase.history.push({ role: 'user', text: q }, { role: 'model', text: reply });
             thread.insertAdjacentHTML('beforeend', `
               <div class="p-3 rounded-lg bg-white border border-brand-blue/25 text-xs text-ink leading-relaxed whitespace-pre-line">
-                <div class="text-[10.5px] font-bold text-brand-sky mb-1">Gemini AI trả lời:</div>
+                <div class="text-[10.5px] font-bold text-brand-sky mb-1">Trợ lý NLaws:</div>
                 ${escapeHTML(reply)}
               </div>
             `);
             btn.disabled = false;
-            btn.textContent = 'Hỏi tiếp AI';
+            btn.textContent = 'Hỏi tiếp Trợ lý';
             return;
           }
         } catch (e) {}
         btn.disabled = false;
-        btn.textContent = 'Hỏi tiếp AI';
+        btn.textContent = 'Hỏi tiếp Trợ lý';
       }
 
       // Phản hồi cục bộ thông minh khi chưa bật Gemini API
@@ -2763,7 +2935,7 @@
 
     function renderGeminiDiagnosisResult(rawText, aiText, scenario, needsEscalation) {
       const caseId = generateCaseId();
-      const summaryText = `[NLaws ${caseId}] TÌNH HUỐNG CẦN CHUYÊN VIÊN HỖ TRỢ\n- Mô tả của khách hàng: ${rawText}\n- Tóm tắt AI: ${aiText.slice(0, 320)}`;
+      const summaryText = `[NLaws ${caseId}] TÌNH HUỐNG CẦN CHUYÊN VIÊN HỖ TRỢ\n- Mô tả của khách hàng: ${rawText}\n- Tóm tắt Trợ lý NLaws: ${aiText.slice(0, 320)}`;
       lastDiagnosisCase = {
         id: caseId, summary: summaryText, rawText, lastAnswer: aiText,
         history: [{ role: 'user', text: rawText }, { role: 'model', text: aiText }]
@@ -2774,7 +2946,7 @@
       resultBox.innerHTML = `
         <div class="p-4 sm:p-5 rounded-xl bg-brand-soft/60 border border-brand-blue/20 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-brand-blue">Phân tích tình huống từ Trợ lý AI</span>
+            <span class="text-xs font-bold text-brand-blue">Phân tích từ Trợ lý NLaws</span>
             <span class="font-mono text-[11px] font-bold text-brand-sky bg-white px-2.5 py-0.5 rounded border border-brand-blue/20">${caseId}</span>
           </div>
           <div class="text-xs sm:text-[13px] text-ink leading-relaxed whitespace-pre-line">${escapeHTML(aiText)}</div>
@@ -2802,7 +2974,7 @@
       const title = scenario ? scenario.title : 'Tình huống đặc thù cần phân tích sâu hơn';
       const summaryBody = scenario
         ? scenario.summary
-        : 'Tình huống bạn mô tả nằm ngoài các kịch bản phổ thông chuẩn hóa sẵn. Bạn có thể cấu hình Gemini AI để phân tích tự do, tra cứu trực tiếp trên các cổng pháp luật chính thống bên dưới hoặc chuyển hồ sơ cho chuyên viên NLaws.';
+        : 'Tình huống bạn mô tả nằm ngoài các kịch bản phổ thông chuẩn hóa sẵn. Bạn có thể sử dụng Trợ lý NLaws để phân tích tự do, tra cứu trực tiếp trên các cổng pháp luật chính thống bên dưới hoặc chuyển hồ sơ cho chuyên viên NLaws.';
       const caseSummary = `[NLaws ${caseId}] HỒ SƠ CHẨN ĐOÁN TÌNH HUỐNG\n- Phân loại: ${title}\n- Mô tả của khách hàng: ${rawText}`;
       lastDiagnosisCase = {
         id: caseId, summary: caseSummary, rawText, lastAnswer: summaryBody,
@@ -2930,7 +3102,7 @@
             <div class="text-xs text-ink">Tra cứu ngoài hệ thống cho <strong class="text-brand-blue">"${escapeHTML(qRaw)}"</strong>:</div>
             <div class="flex flex-wrap items-center gap-1.5">
               ${links.slice(0, 4).map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-blue border border-brand-blue/25 text-[11px] font-semibold text-brand-blue hover:text-white transition-colors">${escapeHTML(l.label)}</a>`).join('')}
-              <button type="button" onclick="fillDiagnosisPrompt('${escapeHTML(qRaw).replace(/'/g, '&#39;')}')" class="px-2.5 py-1 rounded-lg bg-ink hover:bg-slate-800 text-white text-[11px] font-semibold">Hỏi AI ngay</button>
+              <button type="button" onclick="fillDiagnosisPrompt('${escapeHTML(qRaw).replace(/'/g, '&#39;')}')" class="px-2.5 py-1 rounded-lg bg-ink hover:bg-slate-800 text-white text-[11px] font-semibold">Hỏi Trợ lý ngay</button>
             </div>
           `;
         } else {
@@ -2977,7 +3149,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-line">
             <div class="flex flex-wrap items-center gap-2.5">
               <button type="button" onclick="jumpToLaw('${item.lawId}')" class="text-[11.5px] font-semibold text-slateSub hover:text-brand-blue">Xem căn cứ</button>
-              <button type="button" onclick="askAIAboutItem('qa', '${item.id}')" class="text-[11.5px] font-semibold text-brand-sky hover:underline">Hỏi AI</button>
+              <button type="button" onclick="askAIAboutItem('qa', '${item.id}')" class="text-[11.5px] font-semibold text-brand-sky hover:underline">Hỏi Trợ lý</button>
               <a href="https://www.google.com/search?q=${encodeURIComponent(item.q + ' site:thuvienphapluat.vn OR site:vbpl.vn')}" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-medium text-slateDim hover:text-brand-blue">Tra cứu ngoài ↗</a>
             </div>
             <button type="button" onclick="${item.actionFn}" class="px-3 py-1.5 rounded-lg bg-brand-soft hover:bg-brand-blue text-brand-blue hover:text-white text-[11.5px] font-semibold transition-colors">${escapeHTML(item.actionLabel)} →</button>
@@ -3009,7 +3181,7 @@
             <p class="text-xs text-slateSub leading-relaxed">${escapeHTML(item.def)}</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-line">
-            <button type="button" onclick="askAIAboutItem('glossary', '${item.id}')" class="text-[11.5px] font-semibold text-brand-blue hover:underline">Hỏi AI lấy ví dụ thực tế</button>
+            <button type="button" onclick="askAIAboutItem('glossary', '${item.id}')" class="text-[11.5px] font-semibold text-brand-blue hover:underline">Hỏi Trợ lý lấy ví dụ thực tế</button>
             <a href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(item.term)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-slateDim hover:text-brand-blue">Tra cứu VBPL ↗</a>
           </div>
         </div>
@@ -3037,7 +3209,7 @@
               <span class="text-xs sm:text-sm font-bold text-ink">${escapeHTML(item.ref)} — ${escapeHTML(item.title)}</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="askAIAboutItem('law', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-brand-soft hover:bg-brand-blue text-brand-blue hover:text-white text-[11px] font-semibold transition-colors">Hỏi AI áp dụng</button>
+              <button type="button" onclick="askAIAboutItem('law', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-brand-soft hover:bg-brand-blue text-brand-blue hover:text-white text-[11px] font-semibold transition-colors">Hỏi Trợ lý áp dụng</button>
               <a href="https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=${encodeURIComponent(item.ref)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-line bg-white hover:border-brand-blue text-[11px] font-semibold text-slateSub hover:text-brand-blue transition-colors">Toàn văn VBPL ↗</a>
               <button type="button" onclick="copyLawCitation('${item.id}')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-canvas hover:bg-brand-blue hover:text-white hover:border-brand-blue text-[11px] font-semibold text-ink transition-colors">Sao chép trích dẫn</button>
             </div>
@@ -4538,6 +4710,328 @@ TỔNG SỐ TIỀN CẦN THANH TOÁN: ${formatVND(grandTotal)}
         window.open(NLAWS_CONFIG.zaloOAUrl, '_blank', 'noopener,noreferrer');
       } else {
         showToast('Đã lưu đóng góp vào nhật ký cục bộ.');
+      }
+    }
+
+    /* =====================================================================
+       7B. NÂNG CẤP AI CHUYÊN SÂU CHO HỢP ĐỒNG, SOẠN THẢO, TÍNH TOÁN & COPILOT
+       ===================================================================== */
+    function requireAIConfiguredOrPrompt() {
+      if (hasAIConfigured()) return true;
+      showToast('Chưa cấu hình AI Proxy. Hãy vào Cổng Admin để kết nối.');
+      return false;
+    }
+
+    async function runAIContractReview() {
+      const raw = (document.getElementById('scanner-input')?.value || '').trim();
+      if (!raw) {
+        showToast('Hãy dán nội dung hợp đồng hoặc chọn 1 kịch bản mẫu trước.');
+        return;
+      }
+      if (!requireAIConfiguredOrPrompt()) return;
+
+      // Chạy quét cục bộ trước để lấy điểm nền & ngữ cảnh rủi ro
+      runTrapScanner();
+      const box = document.getElementById('scanner-ai-box');
+      const contentEl = document.getElementById('scanner-ai-content');
+      const btn = document.getElementById('btn-ai-review');
+      box.classList.remove('hidden');
+      contentEl.innerHTML = '<div class="text-slateDim italic">Trợ lý NLaws đang đọc toàn văn điều khoản, đối chiếu BLDS 2015 / LTM 2005 / BLLĐ 2019...</div>';
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span>Đang thẩm định...</span>'; }
+
+      const findingsSummary = ((lastScannerResult && lastScannerResult.findings) || []).map(f => `- ${f.title} (${(f.severity || f.level || "")}): ${(f.basis || "")}`).join('\\n') || 'Chưa phát hiện từ khóa bẫy cứng.';
+      const prompt = `Hãy thẩm định chuyên sâu đoạn điều khoản hợp đồng sau theo pháp luật Việt Nam hiện hành (BLDS 2015, LTM 2005, BLLĐ 2019). Trình bày ngắn gọn, sắc bén theo đúng 3 mục:\n1) **Đánh giá rủi ro cốt lõi** (2-3 gạch đầu dòng ngắn).\n2) **Điều khoản quan trọng đang bị thiếu** (nếu có).\n3) **Câu chữ Redline đề xuất thay thế** (viết sẵn 1-2 đoạn điều khoản cân bằng để copy đàm phán).\n\nKết quả quét sơ bộ:\n${findingsSummary}\n\nNội dung hợp đồng:\n---\n${raw.slice(0, 6000)}\n---`;
+
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        if (reply) {
+          contentEl.innerHTML = renderAIMarkdown(reply);
+          showToast('Đã hoàn tất thẩm định.');
+        } else {
+          contentEl.innerHTML = '<p class="text-danger">Trợ lý NLaws chưa phản hồi. Hãy thử lại sau ít giây.</p>';
+        }
+      } catch (err) {
+        contentEl.innerHTML = '<p class="text-danger">Lỗi kết nối Trợ lý NLaws: ' + escapeHtml(String(err)) + '</p>';
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span>Thẩm định chuyên sâu (Trợ lý NLaws)</span>'; }
+      }
+    }
+
+    async function enhanceNegotiationEmailWithAI() {
+      const ta = document.getElementById('nego-output-text');
+      const btn = document.getElementById('btn-ai-neg-email');
+      if (!ta || !requireAIConfiguredOrPrompt()) return;
+
+      const currentDraft = ta.value.trim();
+      const rawContract = (document.getElementById('scanner-input')?.value || '').trim().slice(0, 2500);
+      if (btn) { btn.disabled = true; btn.textContent = 'Trợ lý NLaws đang viết lại...'; }
+
+      const prompt = `Hãy viết lại Email phản hồi đàm phán hợp đồng dưới đây sao cho chuyên nghiệp, lịch sự, thiện chí nhưng giữ lập trường pháp lý chặt chẽ theo luật Việt Nam. Giữ nguyên định dạng Tiêu đề + Nội dung email để người dùng copy gửi ngay.\n\nBản nháp hiện tại:\n${currentDraft}\n\nNgữ cảnh điều khoản gốc:\n${rawContract}`;
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        if (reply) {
+          ta.value = reply.trim();
+          showToast('Trợ lý NLaws đã hoàn thiện Email đàm phán.');
+        } else {
+          showToast('Chưa nhận được phản hồi từ Trợ lý NLaws.');
+        }
+      } catch (e) {
+        showToast('Lỗi kết nối Trợ lý NLaws.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Trợ lý NLaws viết lại sắc bén hơn'; }
+      }
+    }
+
+    async function runAIStudioAudit() {
+      if (!requireAIConfiguredOrPrompt()) return;
+      const modal = document.getElementById('studio-audit-modal');
+      const contentEl = document.getElementById('studio-audit-content');
+      const sheet = document.getElementById('doc-preview-sheet');
+      const docTypeEl = document.getElementById('doc-type');
+      const docTypeName = docTypeEl ? docTypeEl.options[docTypeEl.selectedIndex].text : 'Văn bản pháp lý';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      contentEl.innerHTML = '<div class="text-slateDim italic">Trợ lý NLaws đang kiểm tra toàn bộ bản thảo A4...</div>';
+
+      const docText = (sheet?.innerText || '').trim().slice(0, 6500);
+      const prompt = `Bạn đang rà soát bản thảo "${docTypeName}" với vị thế đàm phán "${docState?.position || 'balanced'}" và hình thức "${docState?.style || 'basic'}". Hãy kiểm tra nhanh:\n1) **Thông tin còn thiếu hoặc chưa khớp** (nếu còn [chưa điền], ngày tháng, số tài khoản, thẩm quyền ký).\n2) **Điểm rủi ro cần siết thêm** theo pháp luật Việt Nam hiện hành.\n3) **Gợi ý 1-2 điều khoản bổ sung** nên thêm ở Bước 4.\n\nNội dung bản thảo:\n---\n${docText}\n---`;
+
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        contentEl.innerHTML = reply ? renderAIMarkdown(reply) : '<p class="text-danger">Trợ lý NLaws chưa phản hồi. Hãy thử lại sau ít giây.</p>';
+      } catch (e) {
+        contentEl.innerHTML = '<p class="text-danger">Lỗi kết nối Trợ lý NLaws.</p>';
+      }
+    }
+
+    function closeStudioAuditModal() {
+      const modal = document.getElementById('studio-audit-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function generateAICustomClause() {
+      const reqInput = document.getElementById('ai-clause-prompt');
+      const btn = document.getElementById('btn-ai-clause-gen');
+      const idea = (reqInput?.value || '').trim();
+      if (!idea) {
+        showToast('Hãy nhập ngắn gọn ý điều khoản bạn muốn Trợ lý NLaws soạn.');
+        return;
+      }
+      if (!requireAIConfiguredOrPrompt()) return;
+
+      const isBilingual = docState?.style === 'bilingual';
+      const posLabel = docState?.position === 'partyA' ? 'Bảo vệ Bên A' : (docState?.position === 'partyB' ? 'Bảo vệ Bên B' : 'Cân bằng hai bên');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang soạn...'; }
+
+      const prompt = `Hãy soạn 1 điều khoản hợp đồng chuẩn mực theo pháp luật Việt Nam với vị thế "${posLabel}" cho yêu cầu: "${idea}".\nTrả về ĐÚNG định dạng JSON sau (không thêm markdown thừa ngoài JSON):\n{"title":"Tên điều khoản ngắn gọn","vi":"Nội dung điều khoản tiếng Việt chuẩn văn phong hợp đồng Việt Nam (2-4 câu rõ ràng)","en":"${isBilingual ? 'Bản dịch tiếng Anh pháp lý chuẩn xác tương ứng' : 'Bản tiếng Anh tóm tắt nếu cần'}"}`;
+
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        if (!reply) {
+          showToast('Trợ lý NLaws chưa phản hồi.');
+          return;
+        }
+        let parsed = null;
+        try {
+          const jsonMatch = reply.match(/\\{[\\s\\S]*\\}/);
+          if (jsonMatch) parsed = JSON.parse(jsonMatch[0]);
+        } catch (e) {}
+
+        if (parsed && parsed.vi) {
+          document.getElementById('cc-title').value = parsed.title || 'Điều khoản bổ sung';
+          document.getElementById('cc-content').value = parsed.vi;
+          document.getElementById('cc-content-en').value = parsed.en || '';
+          showToast('Trợ lý NLaws đã soạn xong! Hãy kiểm tra và bấm "+ Thêm vào Kho điều khoản riêng".');
+        } else {
+          document.getElementById('cc-title').value = 'Điều khoản bổ sung';
+          document.getElementById('cc-content').value = reply.trim();
+          showToast('Trợ lý NLaws đã điền nội dung vào ô bên dưới.');
+        }
+      } catch (e) {
+        showToast('Lỗi khi gọi Trợ lý NLaws soạn điều khoản.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Soạn điều khoản'; }
+      }
+    }
+
+    async function runAIFinanceExplain(kind) {
+      if (!requireAIConfiguredOrPrompt()) return;
+      const box = document.getElementById(`ai-fin-${kind}-box`);
+      const contentEl = document.getElementById(`ai-fin-${kind}-content`);
+      const btn = document.getElementById(`btn-ai-fin-${kind}`);
+      if (!box || !contentEl) return;
+
+      box.classList.remove('hidden');
+      contentEl.innerHTML = '<div class="text-slateDim italic">Trợ lý NLaws đang soạn lập luận pháp lý từ số liệu vừa tính...</div>';
+      if (btn) btn.disabled = true;
+
+      let prompt = '';
+      if (kind === 'penalty') {
+        const law = document.getElementById('pen-law')?.selectedOptions?.[0]?.text || '';
+        const amount = document.getElementById('pen-amount')?.value || '';
+        const rate = document.getElementById('pen-rate')?.value || '';
+        const interest = document.getElementById('pen-interest')?.value || '';
+        const days = document.getElementById('pen-days')?.value || '';
+        const validPen = document.getElementById('res-pen-valid')?.textContent || '';
+        const excessPen = document.getElementById('res-pen-excess')?.textContent || '';
+        const intVal = document.getElementById('res-pen-interest')?.textContent || '';
+        const grand = document.getElementById('res-pen-grand')?.textContent || '';
+        prompt = `Dựa trên số liệu tính toán (${law}): Giá trị vi phạm ${amount} VNĐ, thỏa thuận phạt ${rate}%, lãi ${interest}%/năm trong ${days} ngày. Kết quả: Phạt hợp lệ = ${validPen}, Phần vượt trần = ${excessPen}, Lãi chậm trả = ${intVal}, Tổng nghĩa vụ = ${grand}.\nHãy viết 1 đoạn lập luận pháp lý súc tích (khoảng 120-160 từ) dẫn Điều 301 Luật Thương mại 2005 hoặc Điều 418, 357, 468 BLDS 2015 để người dùng copy dán thẳng vào Công văn yêu cầu thanh toán gửi đối tác.`;
+      } else if (kind === 'court') {
+        const cType = document.getElementById('court-type')?.selectedOptions?.[0]?.text || '';
+        const priced = document.getElementById('court-priced')?.selectedOptions?.[0]?.text || '';
+        const amount = document.getElementById('court-amount')?.value || '';
+        const fee = document.getElementById('res-court-fee')?.textContent || '';
+        const adv = document.getElementById('res-court-advance')?.textContent || '';
+        prompt = `Với ${cType} (${priced}, giá trị ${amount} VNĐ), dự toán theo Nghị quyết 326/2016/UBTVQH14 là: Án phí sơ thẩm = ${fee}, Tạm ứng án phí 50% = ${adv}.\nHãy hướng dẫn ngắn gọn (3-4 gạch đầu dòng): thời hạn nộp tạm ứng tại Chi cục THADS, hồ sơ cần mang theo và trường hợp được hoàn lại tạm ứng án phí khi thắng kiện.`;
+      } else {
+        const salary = document.getElementById('hr-salary')?.value || '';
+        const region = document.getElementById('hr-region')?.selectedOptions?.[0]?.text || '';
+        const totalCost = document.getElementById('res-hr-total-cost')?.textContent || '';
+        const net = document.getElementById('res-hr-net')?.textContent || '';
+        prompt = `Doanh nghiệp đóng BHXH trên mức ${salary} VNĐ/tháng (${region}). Tổng chi phí DN chịu = ${totalCost}/tháng, thực lĩnh NLĐ (trước thuế TNCN) = ${net}/tháng.\nHãy đưa ra 3 lưu ý thực tế ngắn gọn về tuân thủ BHXH/Lương tối thiểu vùng và cách cơ cấu phụ cấp hợp lệ tại Việt Nam (không vi phạm pháp luật lao động).`;
+      }
+
+      try {
+        const reply = await callGeminiDiagnosis(prompt, '', []);
+        contentEl.innerHTML = reply ? renderAIMarkdown(reply) : '<p class="text-danger">Trợ lý NLaws chưa phản hồi.</p>';
+      } catch (e) {
+        contentEl.innerHTML = '<p class="text-danger">Lỗi kết nối Trợ lý NLaws.</p>';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // ---- TRỢ LÝ AI NỔI TOÀN TRANG (FLOATING COPILOT) ----
+    const copilotHistory = [];
+    let currentActiveModule = 'overview';
+
+    function getModuleContextInfo() {
+      const mod = currentActiveModule || 'overview';
+      if (mod === 'review') {
+        const txt = (document.getElementById('scanner-input')?.value || '').trim().slice(0, 1200);
+        const score = document.getElementById('scanner-score-val')?.textContent || '--';
+        return {
+          label: 'Rà soát Hợp đồng',
+          chips: ['Điều khoản nào nguy hiểm nhất?', 'Viết câu từ sửa ngược Redline', 'Khiếu nại đối tác phạt 15% thế nào?'],
+          ctx: `Người dùng đang ở tab Rà soát Hợp đồng (Điểm hiện tại: ${score}/100). Đoạn hợp đồng đang xem: ${txt || 'Chưa dán nội dung'}`
+        };
+      }
+      if (mod === 'studio') {
+        const dType = document.getElementById('doc-type')?.selectedOptions?.[0]?.text || '';
+        return {
+          label: 'Soạn thảo Văn bản',
+          chips: ['Cần lưu ý gì khi ký mẫu này?', 'Soạn giúp điều khoản phạt vi phạm', 'Nên chọn Tòa án hay Trọng tài VIAC?'],
+          ctx: `Người dùng đang ở tab Soạn thảo Văn bản, chọn mẫu: "${dType}", vị thế "${docState?.position || 'balanced'}", hình thức "${docState?.style || 'basic'}".`
+        };
+      }
+      if (mod === 'finance') {
+        return {
+          label: 'Tính toán Pháp lý',
+          chips: ['Trần phạt 8% và lãi 20% có tính gộp không?', 'Thắng kiện có được đòi lại án phí?', 'Khoản phụ cấp nào không phải đóng BHXH?'],
+          ctx: `Người dùng đang ở tab Tính toán Pháp lý (Phạt & Lãi / Án phí / Lương BHXH).`
+        };
+      }
+      if (mod === 'library') {
+        return {
+          label: 'Thư viện Pháp luật',
+          chips: ['Đòi nợ quá hạn cần hồ sơ gì?', 'Đơn phương chấm dứt HĐ dịch vụ có bị phạt?', 'Thời hiệu khởi kiện tranh chấp thương mại'],
+          ctx: `Người dùng đang ở tab Thư viện Pháp luật.`
+        };
+      }
+      return {
+        label: 'Tổng quan NLaws',
+        chips: ['NLaws hỗ trợ doanh nghiệp gì?', 'Kiểm tra rủi ro hợp đồng ở đâu?', 'Cách tính lãi chậm trả thương mại'],
+        ctx: `Người dùng đang xem trang Tổng quan NLaws.`
+      };
+    }
+
+    function updateCopilotContextUI() {
+      const info = getModuleContextInfo();
+      const badge = document.getElementById('copilot-ctx-badge');
+      const chipsEl = document.getElementById('copilot-quick-chips');
+      if (badge) badge.textContent = 'Ngữ cảnh: ' + info.label;
+      if (chipsEl) {
+        chipsEl.innerHTML = info.chips.map(c => `<button type="button" onclick="askCopilotQuick('${c.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-full bg-canvas hover:bg-brand-soft border border-line text-[10.5px] font-medium text-ink transition-colors">${c}</button>`).join('');
+      }
+    }
+
+    function toggleCopilotPanel(forceState) {
+      const panel = document.getElementById('nlaws-copilot-panel');
+      if (!panel) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      if (shouldOpen) {
+        panel.classList.remove('hidden');
+        updateCopilotContextUI();
+        if (copilotHistory.length === 0) renderCopilotMessages();
+        setTimeout(() => document.getElementById('copilot-input')?.focus(), 80);
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function clearCopilotChat() {
+      copilotHistory.length = 0;
+      renderCopilotMessages();
+    }
+
+    function askCopilotQuick(text) {
+      const inp = document.getElementById('copilot-input');
+      if (inp) inp.value = text;
+      sendCopilotMessage();
+    }
+
+    function renderCopilotMessages() {
+      const box = document.getElementById('copilot-messages');
+      if (!box) return;
+      if (copilotHistory.length === 0) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-white border border-line text-slateSub leading-relaxed">Xin chào! Tôi là <strong class="text-ink">Trợ lý NLaws</strong>. Bạn có thể hỏi ngay về tình huống đang xử lý ở màn hình hiện tại hoặc chọn 1 gợi ý nhanh bên dưới.</div>`;
+        return;
+      }
+      box.innerHTML = copilotHistory.map(m => {
+        if (m.role === 'user') {
+          return `<div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-brand-blue text-white leading-relaxed">${escapeHtml(m.text)}</div></div>`;
+        }
+        return `<div class="flex justify-start"><div class="max-w-[92%] px-3 py-2 rounded-2xl rounded-bl-sm bg-white border border-line text-ink leading-relaxed space-y-1.5">${renderAIMarkdown(m.text)}</div></div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendCopilotMessage() {
+      const inp = document.getElementById('copilot-input');
+      const btn = document.getElementById('copilot-send-btn');
+      if (!inp) return;
+      const q = inp.value.trim();
+      if (!q) return;
+      if (!requireAIConfiguredOrPrompt()) return;
+
+      const info = getModuleContextInfo();
+      const prevHist = copilotHistory.slice();
+      copilotHistory.push({ role: 'user', text: q });
+      inp.value = '';
+      renderCopilotMessages();
+
+      const box = document.getElementById('copilot-messages');
+      if (box) {
+        box.insertAdjacentHTML('beforeend', '<div id="copilot-typing" class="text-[11px] text-slateDim italic px-1">Trợ lý NLaws đang trả lời...</div>');
+        box.scrollTop = box.scrollHeight;
+      }
+      if (btn) btn.disabled = true;
+
+      try {
+        const reply = await callGeminiDiagnosis(q, info.ctx, prevHist);
+        document.getElementById('copilot-typing')?.remove();
+        copilotHistory.push({ role: 'model', text: reply || 'Chưa nhận được phản hồi từ Trợ lý NLaws. Vui lòng thử lại.' });
+        renderCopilotMessages();
+      } catch (e) {
+        document.getElementById('copilot-typing')?.remove();
+        copilotHistory.push({ role: 'model', text: 'Lỗi kết nối Trợ lý NLaws. Vui lòng thử lại.' });
+        renderCopilotMessages();
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
