@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NNetwork — Cổng thông tin Hệ sinh thái & Đơn vị Thành viên</title>
-  <meta name="description" content="NNetwork — Hệ sinh thái đa ngành kết nối các đơn vị thành viên: NLaws (Pháp lý), Thương mại Dịch vụ, Công nghệ Chuyển đổi số và Logistics Tổng hợp." />
+  <meta name="description" content="NNetwork — Hệ sinh thái giải pháp doanh nghiệp đa ngành: Pháp lý (NLaws), Thương mại & Dịch vụ, Công nghệ Chuyển đổi số và Logistics." />
 
   <!-- Kiểm tra ?skipIntro=1 ngay trước khi render body để tránh nháy màn hình Intro -->
+
   <script>
     (function () {
       try {
@@ -15,6 +16,7 @@
         }
       } catch (e) {}
     })();
+
   </script>
 
   <style>
@@ -668,10 +670,10 @@
 
     .hero p {
       color: var(--text-muted);
-      font-size: 15.5px;
-      line-height: 1.7;
-      max-width: 580px;
-      margin-bottom: 28px;
+      font-size: 13.5px;
+      line-height: 1.58;
+      max-width: 540px;
+      margin-bottom: 24px;
     }
 
     .hero-cta {
@@ -910,9 +912,9 @@
 
     .section-desc {
       color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.62;
-      max-width: 520px;
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 480px;
     }
 
     /* Grid Cards */
@@ -996,8 +998,8 @@
     }
 
     .card p {
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 13px;
+      line-height: 1.55;
       color: var(--text-muted);
     }
 
@@ -1168,10 +1170,10 @@
     }
 
     .modal-box p {
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 13px;
+      line-height: 1.55;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .notify-form {
@@ -1223,6 +1225,304 @@
       margin-top: 4px;
     }
 
+
+    .mobile-only-nav {
+      display: none;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.95) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-banner-copy {
+      max-width: 580px;
+    }
+
+    .cta-banner-copy h2 {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner-copy p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .cta-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .contact-form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .contact-form-grid label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .contact-form-grid input,
+    .contact-form-grid select,
+    .contact-form-grid textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form-grid input:focus,
+    .contact-form-grid select:focus,
+    .contact-form-grid textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+
+    .contact-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+
+    /* ================= IMPRESSIVE HERO & GATE ENHANCEMENTS ================= */
+    .gate-logo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 34px;
+      border: 1.5px solid rgba(14, 165, 233, 0.32);
+      animation: gateHalo 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gateHalo {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    .hero-spotlight {
+      position: relative;
+      padding: 46px 32px 36px !important;
+      margin: 18px auto 8px !important;
+      max-width: 880px !important;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.13), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.76) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      box-shadow: 0 22px 54px rgba(15, 58, 130, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero-spotlight .hero-cta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 210px));
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .hero-spotlight .hero-cta .btn-primary,
+    .hero-spotlight .hero-cta .btn-outline {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+
+    .hero-dock {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 720px;
+      margin-top: 22px;
+    }
+
+    .hero-dock-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(37, 99, 235, 0.13);
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-dock-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(14, 116, 210, 0.12);
+    }
+
+    .hero-dock-item.is-live {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+    }
+
+    .hero-dock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #cbd5e1;
+    }
+
+    .hero-dock-item.is-live .hero-dock-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      width: 100%;
+      max-width: 560px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(37, 99, 235, 0.11);
+    }
+
+    .hero-metric-item {
+      position: relative;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    .hero-metric-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: rgba(37, 99, 235, 0.14);
+    }
+
+    .hero-metric-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .hero-metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .card.card-live {
+      border-top: 3px solid #0ea5e9;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.88) 100%);
+    }
+
+
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 14px;
+      }
+      .hero-spotlight {
+        padding: 28px 16px 24px !important;
+        margin-top: 12px !important;
+        border-radius: 22px;
+      }
+      .hero-spotlight .status-badge {
+        margin-bottom: 14px;
+        font-size: 12px;
+        padding: 6px 13px;
+      }
+      .hero-spotlight h1 {
+        font-size: 26px;
+        line-height: 1.24;
+        margin-bottom: 12px;
+      }
+      .hero-spotlight p {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      .hero-spotlight .hero-cta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 100%;
+      }
+      .hero-spotlight .hero-cta .btn-primary,
+      .hero-spotlight .hero-cta .btn-outline {
+        height: 42px;
+        font-size: 13px;
+        padding: 0 10px;
+      }
+      .hero-dock {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .hero-dock-item {
+        height: 40px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+      .hero-metrics {
+        margin-top: 18px;
+        padding-top: 14px;
+      }
+      .hero-metric-val {
+        font-size: 16px;
+      }
+      .hero-metric-label {
+        font-size: 11px;
+      }
+    }
+
     /* ================= RESPONSIVE ================= */
     @media (max-width: 960px) {
       .hero {
@@ -1268,6 +1568,12 @@
       .status-badge {
         border-radius: 12px;
         line-height: 1.45;
+      }
+      .mobile-only-nav {
+        display: block;
+      }
+      .cta-banner {
+        padding: 24px 20px;
       }
       .grid-2,
       .grid-3 {
@@ -1317,18 +1623,18 @@
     <div id="enterGate" class="enter-gate">
       <div class="gate-logo-ring">
         <div class="gate-logo-box">
-          <img src="./logonnw.jpg" alt="Logo NNetwork" draggable="false" />
+          <img src="./logonnw.jpg" alt="Logo NNetwork" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://nnetwork.site/logonnw.jpg';}" />
         </div>
       </div>
       <div class="gate-title">NNetwork</div>
-      <div class="gate-sub">Multi-Sector Ecosystem Hub</div>
-      <button id="enterBtn" class="gate-btn" type="button">Chạm để bắt đầu</button>
+      <div class="gate-sub">Multi-Sector Business Ecosystem</div>
+      <button id="enterBtn" class="gate-btn" type="button">Khám phá Hệ sinh thái</button>
     </div>
 
     <video id="introVideo" src="./video_1.webm" playsinline preload="auto"></video>
     <div class="media-shield" aria-hidden="true"></div>
     <div class="intro-controls">
-      <button id="skipIntroBtn" class="glass-pill" type="button">Vào cổng thông tin</button>
+      <button id="skipIntroBtn" class="glass-pill" type="button">Bỏ qua Intro</button>
     </div>
   </div>
 
@@ -1337,24 +1643,26 @@
     <div class="nav-container">
       <a href="#" class="brand">
         <div class="brand-logo-wrap">
-          <img src="./logonnw.jpg" alt="Logo NNetwork" class="brand-logo-img" draggable="false" />
+          <img src="./logonnw.jpg" alt="Logo NNetwork" class="brand-logo-img" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://nnetwork.site/logonnw.jpg';}" />
           <div class="brand-logo-shield" aria-hidden="true"></div>
         </div>
         <div class="brand-text">
           <span class="brand-name">NNetwork</span>
-          <span class="brand-sub">Multi-Sector Ecosystem</span>
+          <span class="brand-sub">Enterprise Ecosystem</span>
         </div>
       </a>
 
       <ul class="nav-links">
         <li><a href="#don-vi-thanh-vien">Đơn vị Thành viên</a></li>
-        <li><a href="#ve-nnetwork">Mô hình Vận hành</a></li>
-        <li><button type="button" data-feature="Cổng Hợp tác & Đối tác NNetwork" data-desc="Kênh tiếp nhận đề xuất hợp tác chiến lược, liên kết kinh doanh và kết nối trực tiếp với các đơn vị thành viên thuộc NNetwork.">Hợp tác Đối tác</button></li>
+        <li><a href="#ve-nnetwork">Chuẩn mực Vận hành</a></li>
+        <li><button type="button" data-contact-topic="Hợp tác Đối tác & B2B">Hợp tác</button></li>
+        <li class="mobile-only-nav"><button type="button" data-contact-topic="Tư vấn & Liên hệ trực tiếp">Liên hệ ngay</button></li>
+        <li class="mobile-only-nav"><button type="button" id="replayLogoMobileBtn">Xem lại Intro</button></li>
       </ul>
 
       <div class="nav-actions">
         <button type="button" id="replayLogoBtn" class="btn-outline">Xem lại Intro</button>
-        <button type="button" class="btn-primary" data-feature="Liên hệ Hệ sinh thái NNetwork" data-desc="Kênh tiếp nhận thông tin chung của NNetwork và điều phối yêu cầu đến đúng đơn vị thành viên phụ trách.">Liên hệ</button>
+        <button type="button" class="btn-primary" data-contact-topic="Tư vấn & Hợp tác NNetwork">Liên hệ ngay</button>
       </div>
 
       <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Mở menu">☰</button>
@@ -1363,19 +1671,53 @@
 
   <!-- HERO PORTAL -->
   <main class="container">
-    <section class="hero" style="grid-template-columns: 1fr; text-align: center; padding: 72px 0 56px; max-width: 780px; margin: 0 auto;">
+    <section class="hero hero-spotlight" style="grid-template-columns: 1fr; text-align: center;">
       <div class="reveal is-visible" style="display:flex; flex-direction:column; align-items:center;">
         <div class="status-badge">
           <span class="dot-pulse"></span>
-          <span>Hệ sinh thái NNetwork • nnetwork.site</span>
+          <span>NNetwork • nnetwork.site</span>
         </div>
-        <h1 style="max-width: 700px;">NNetwork — <span>Hệ sinh thái Đa ngành</span> &amp; Mạng lưới Thành viên</h1>
-        <p style="max-width: 580px; margin-left: auto; margin-right: auto;">
-          Trung tâm kết nối và vận hành bốn trụ cột chuyên biệt: Pháp lý (NLaws), Thương mại Dịch vụ, Chuyển đổi số và Logistics Tổng hợp.
+        <h1 style="max-width: 680px;"><span>Hệ sinh thái</span> Giải pháp Doanh nghiệp</h1>
+        <p style="max-width: 500px; margin-left: auto; margin-right: auto;">
+          Kết nối chuyên sâu 4 lĩnh vực: Pháp lý (NLaws), Thương mại &amp; Dịch vụ, Công nghệ Số và Logistics — tối ưu vận hành và tăng trưởng bền vững.
         </p>
-        <div class="hero-cta" style="justify-content: center;">
-          <a href="https://nlaws.nnetwork.site" class="btn-primary">Truy cập Pháp lý NLaws →</a>
-          <a href="#don-vi-thanh-vien" class="btn-outline">Xem 4 Đơn vị Thành viên</a>
+        <div class="hero-cta">
+          <a href="https://nlaws.nnetwork.site" class="btn-primary">Khám phá NLaws →</a>
+          <button type="button" class="btn-outline" data-contact-topic="Tư vấn & Hợp tác NNetwork">Liên hệ &amp; Hợp tác</button>
+        </div>
+
+        <div class="hero-dock" aria-label="Truy cập nhanh đơn vị thành viên">
+          <a href="https://nlaws.nnetwork.site" class="hero-dock-item is-live">
+            <span>NLaws • Pháp lý</span>
+            <span class="hero-dock-dot" title="Đang hoạt động"></span>
+          </a>
+          <button type="button" class="hero-dock-item" data-feature="NNetwork Commerce & Services" data-desc="Trang thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">
+            <span>Thương mại</span>
+            <span class="hero-dock-dot" title="Sắp ra mắt"></span>
+          </button>
+          <button type="button" class="hero-dock-item" data-feature="NNetwork Technology & Digital" data-desc="Trang giới thiệu giải pháp chuyển đổi số, nền tảng công nghệ và dịch vụ hạ tầng số của NNetwork đang được hoàn tất.">
+            <span>Công nghệ Số</span>
+            <span class="hero-dock-dot" title="Sắp ra mắt"></span>
+          </button>
+          <button type="button" class="hero-dock-item" data-feature="NNetwork Logistics" data-desc="Trang thông tin dịch vụ logistics tổng hợp, vận tải và chuỗi cung ứng của NNetwork đang trong giai đoạn chuẩn bị vận hành.">
+            <span>Logistics</span>
+            <span class="hero-dock-dot" title="Sắp ra mắt"></span>
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">04</div>
+            <div class="hero-metric-label">Lĩnh vực</div>
+          </div>
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">15+</div>
+            <div class="hero-metric-label">Công cụ số</div>
+          </div>
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">1:1</div>
+            <div class="hero-metric-label">Chuyên viên</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1384,10 +1726,10 @@
     <section id="don-vi-thanh-vien" class="section">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Lĩnh vực hoạt động</div>
-          <h2>Hệ thống Đơn vị Thành viên</h2>
+          <div class="section-kicker">Hệ sinh thái</div>
+          <h2>Đơn vị Thành viên</h2>
         </div>
-        <p class="section-desc">Truy cập trực tiếp từng đơn vị thành viên thuộc hệ sinh thái NNetwork.</p>
+        <p class="section-desc">Các đơn vị vận hành độc lập theo chuyên môn, kết nối trên cùng một tiêu chuẩn chất lượng.</p>
       </div>
 
       <div class="grid-2">
@@ -1398,8 +1740,8 @@
               <span class="pill-beta">Đang hoạt động</span>
             </div>
             <span class="card-domain">nlaws.nnetwork.site</span>
-            <h3>NLaws — Tư vấn Pháp lý</h3>
-            <p>Tư vấn pháp lý doanh nghiệp, rà soát hợp đồng thương mại, soạn thảo văn bản chuẩn và quản trị tuân thủ.</p>
+            <h3>NLaws — Pháp lý Doanh nghiệp</h3>
+            <p>Tư vấn pháp lý, rà soát hợp đồng thương mại, chuẩn hóa văn bản và quản trị rủi ro tuân thủ.</p>
           </div>
           <a href="https://nlaws.nnetwork.site" class="card-btn card-btn-live">Truy cập NLaws →</a>
         </article>
@@ -1412,9 +1754,9 @@
             </div>
             <span class="card-domain">commerce.nnetwork.site</span>
             <h3>NNetwork Commerce &amp; Services</h3>
-            <p>Kết nối nguồn cung, phát triển dịch vụ vận hành doanh nghiệp và mở rộng đối tác thị trường.</p>
+            <p>Phát triển nguồn cung, giải pháp thương mại và mở rộng mạng lưới đối tác thị trường.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="NNetwork Commerce & Services" data-desc="Trang thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Truy cập Thương mại &amp; Dịch vụ →</button>
+          <button type="button" class="card-btn" data-feature="NNetwork Commerce & Services" data-desc="Trang thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Nhận thông báo ra mắt</button>
         </article>
 
         <article class="card tilt-card reveal" style="transition-delay: 0.14s;">
@@ -1425,9 +1767,9 @@
             </div>
             <span class="card-domain">tech.nnetwork.site</span>
             <h3>NNetwork Technology &amp; Digital</h3>
-            <p>Cung cấp giải pháp chuyển đổi số, tự động hóa quy trình và phát triển hạ tầng ứng dụng doanh nghiệp.</p>
+            <p>Tư vấn chuyển đổi số, tự động hóa quy trình và xây dựng hạ tầng ứng dụng doanh nghiệp.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="NNetwork Technology & Digital" data-desc="Trang giới thiệu giải pháp chuyển đổi số, nền tảng công nghệ và dịch vụ hạ tầng số của NNetwork đang được hoàn tất.">Truy cập Công nghệ &amp; Chuyển đổi số →</button>
+          <button type="button" class="card-btn" data-feature="NNetwork Technology & Digital" data-desc="Trang giới thiệu giải pháp chuyển đổi số, nền tảng công nghệ và dịch vụ hạ tầng số của NNetwork đang được hoàn tất.">Nhận thông báo ra mắt</button>
         </article>
 
         <article class="card tilt-card reveal" style="transition-delay: 0.2s;">
@@ -1438,53 +1780,69 @@
             </div>
             <span class="card-domain">logistics.nnetwork.site</span>
             <h3>NNetwork Logistics</h3>
-            <p>Vận tải đa phương thức, quản lý kho bãi, giao nhận hàng hóa và tối ưu hóa chuỗi cung ứng.</p>
+            <p>Vận tải đa phương thức, quản trị kho bãi và tối ưu hiệu suất chuỗi cung ứng.</p>
           </div>
-          <button type="button" class="card-btn" data-feature="NNetwork Logistics" data-desc="Trang thông tin dịch vụ logistics tổng hợp, vận tải và chuỗi cung ứng của NNetwork đang trong giai đoạn chuẩn bị vận hành.">Truy cập Logistics Tổng hợp →</button>
+          <button type="button" class="card-btn" data-feature="NNetwork Logistics" data-desc="Trang thông tin dịch vụ logistics tổng hợp, vận tải và chuỗi cung ứng của NNetwork đang trong giai đoạn chuẩn bị vận hành.">Nhận thông báo ra mắt</button>
         </article>
       </div>
     </section>
 
-    <!-- VỀ MÔ HÌNH HỆ SINH THÁI NNETWORK -->
+    <!-- CHUẨN MỰC VẬN HÀNH NNETWORK -->
     <section id="ve-nnetwork" class="section">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Vai trò điều phối</div>
-          <h2>Mô hình Vận hành Hệ sinh thái</h2>
+          <div class="section-kicker">Định vị</div>
+          <h2>Chuẩn mực Vận hành</h2>
         </div>
-        <p class="section-desc">Độc lập về chuyên môn, đồng bộ về tiêu chuẩn vận hành và hạ tầng số.</p>
+        <p class="section-desc">Chuyên môn hóa sâu theo từng ngành, đồng nhất về chất lượng và trải nghiệm đối tác.</p>
       </div>
 
       <div class="grid-3">
-        <article class="card tilt-card reveal">
+        <article class="card reveal">
           <div>
             <div class="card-top">
-              <span class="card-code">TRỤ CỘT 01</span>
+              <span class="card-code">01 • QUẢN TRỊ</span>
             </div>
-            <h3>Định hướng &amp; Quản trị</h3>
-            <p>Thiết lập tiêu chuẩn chất lượng, quản trị rủi ro và định hướng phát triển dài hạn cho từng đơn vị thành viên theo đặc thù từng ngành.</p>
+            <h3>Chuẩn mực &amp; Minh bạch</h3>
+            <p>Áp dụng quy trình kiểm soát chất lượng, bảo mật thông tin và quản trị rủi ro nhất quán tại mọi đơn vị thành viên.</p>
           </div>
         </article>
 
-        <article class="card tilt-card reveal" style="transition-delay: 0.09s;">
+        <article class="card reveal" style="transition-delay: 0.09s;">
           <div>
             <div class="card-top">
-              <span class="card-code">TRỤ CỘT 02</span>
+              <span class="card-code">02 • KẾT NỐI</span>
             </div>
-            <h3>Liên kết Đa ngành</h3>
-            <p>Tạo chuỗi giá trị khép kín: khách hàng có thể tiếp cận đồng thời giải pháp pháp lý NLaws, thương mại, chuyển đổi số và logistics trong cùng một mạng lưới.</p>
+            <h3>Giải pháp Toàn diện</h3>
+            <p>Phối hợp linh hoạt giữa pháp lý, thương mại, công nghệ và logistics — đồng hành xuyên suốt hành trình phát triển của doanh nghiệp.</p>
           </div>
         </article>
 
-        <article class="card tilt-card reveal" style="transition-delay: 0.18s;">
+        <article class="card reveal" style="transition-delay: 0.18s;">
           <div>
             <div class="card-top">
-              <span class="card-code">TRỤ CỘT 03</span>
+              <span class="card-code">03 • HẠ TẦNG</span>
             </div>
-            <h3>Hạ tầng Số Đồng bộ</h3>
-            <p>Thống nhất hệ thống tên miền, định danh thương hiệu và nền tảng công nghệ dùng chung trên hệ sinh thái nnetwork.site.</p>
+            <h3>Nền tảng Đồng bộ</h3>
+            <p>Đồng nhất hệ thống định danh, hạ tầng tên miền và công cụ số hóa trên toàn mạng lưới nnetwork.site.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- CỔNG LIÊN HỆ & HỢP TÁC TRỰC TIẾP -->
+    <section id="lien-he-hop-tac" class="section">
+      <div class="cta-banner reveal">
+        <div class="cta-banner-copy">
+          <div class="section-kicker">Liên hệ &amp; Hợp tác</div>
+          <h2>Đồng hành cùng Doanh nghiệp &amp; Đối tác</h2>
+          <p>Trao đổi nhu cầu tư vấn chuyên sâu hoặc đề xuất hợp tác chiến lược trực tiếp với đội ngũ NNetwork.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <button type="button" class="btn-primary" data-contact-topic="Hợp tác Đối tác & B2B">Gửi yêu cầu Hợp tác</button>
+          <a href="https://zalo.me/nnetwork_nlaws" target="_blank" rel="noopener" class="btn-outline">Kết nối qua Zalo</a>
+          <a href="mailto:nlaws@nnetwork.site?subject=Lien%20he%20Hop%20tac%20NNetwork" class="btn-outline">Gửi Email</a>
+        </div>
       </div>
     </section>
   </main>
@@ -1515,6 +1873,56 @@
 
       <div class="modal-footer">
         <button type="button" id="closeModalBtn" class="btn-outline">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP LIÊN HỆ & HỢP TÁC TRỰC TIẾP -->
+  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-box">
+      <div class="modal-header-row">
+        <span class="modal-badge">NNetwork • Kết nối Trực tiếp</span>
+        <button type="button" id="contactCloseX" class="modal-close-x" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <h3 id="contactModalTitle">Liên hệ Tư vấn &amp; Hợp tác</h3>
+      <p>Vui lòng cung cấp thông tin cơ bản — chuyên viên phụ trách sẽ tiếp nhận và phản hồi trong thời gian sớm nhất.</p>
+
+      <form id="portalContactForm" class="contact-form-grid">
+        <div>
+          <label for="contactTopic">Lĩnh vực quan tâm</label>
+          <select id="contactTopic">
+            <option value="Tư vấn Pháp lý (NLaws)">Tư vấn Pháp lý doanh nghiệp / Hợp đồng (NLaws)</option>
+            <option value="Hợp tác Đối tác & B2B">Hợp tác Đối tác chiến lược / B2B</option>
+            <option value="Giải pháp Chuyển đổi số">Giải pháp Công nghệ &amp; Chuyển đổi số</option>
+            <option value="Thương mại & Logistics">Thương mại Dịch vụ &amp; Logistics</option>
+            <option value="Tư vấn & Liên hệ chung">Liên hệ chung NNetwork</option>
+          </select>
+        </div>
+        <div>
+          <label for="contactSender">Họ tên / Tên doanh nghiệp</label>
+          <input type="text" id="contactSender" placeholder="Ví dụ: Nguyễn Văn A — Công ty ABC" required />
+        </div>
+        <div>
+          <label for="contactChannel">Số Zalo hoặc Email liên hệ</label>
+          <input type="text" id="contactChannel" placeholder="Số điện thoại Zalo hoặc email của bạn..." required />
+        </div>
+        <div>
+          <label for="contactNote">Nội dung trao đổi ngắn gọn</label>
+          <textarea id="contactNote" rows="2" placeholder="Mô tả nhu cầu tư vấn hoặc đề xuất hợp tác..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Gửi thông tin &amp; Nhận mã hồ sơ</button>
+      </form>
+
+      <div id="contactFeedback" class="notify-feedback">
+        <div id="contactFeedbackText"></div>
+        <div class="contact-quick-links">
+          <a id="contactZaloLink" href="https://zalo.me/nnetwork_nlaws" target="_blank" rel="noopener" class="btn-primary">Mở Zalo ngay →</a>
+          <a id="contactMailLink" href="mailto:nlaws@nnetwork.site" class="btn-outline">Gửi qua Email</a>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="closeContactBtn" class="btn-outline">Đóng</button>
       </div>
     </div>
   </div>
@@ -1607,6 +2015,12 @@
       navbar.classList.toggle("mobile-open");
     });
 
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("mobile-open");
+      });
+    });
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1663,6 +2077,72 @@
       notifyFeedback.style.display = "block";
       notifyEmail.value = "";
     });
+    // ===== POPUP LIÊN HỆ & HỢP TÁC TRỰC TIẾP =====
+    const contactModal = document.getElementById("contactModal");
+    const contactCloseX = document.getElementById("contactCloseX");
+    const closeContactBtn = document.getElementById("closeContactBtn");
+    const contactTopic = document.getElementById("contactTopic");
+    const contactSender = document.getElementById("contactSender");
+    const contactChannel = document.getElementById("contactChannel");
+    const contactNote = document.getElementById("contactNote");
+    const portalContactForm = document.getElementById("portalContactForm");
+    const contactFeedback = document.getElementById("contactFeedback");
+    const contactFeedbackText = document.getElementById("contactFeedbackText");
+    const contactMailLink = document.getElementById("contactMailLink");
+    const replayLogoMobileBtn = document.getElementById("replayLogoMobileBtn");
+
+    if (replayLogoMobileBtn) {
+      replayLogoMobileBtn.addEventListener("click", () => {
+        navbar.classList.remove("mobile-open");
+        openIntro();
+      });
+    }
+
+    function openContactModal(topicLabel) {
+      navbar.classList.remove("mobile-open");
+      if (topicLabel) {
+        const opts = Array.from(contactTopic.options);
+        const match = opts.find((o) => o.value === topicLabel || topicLabel.includes(o.value.split(" ")[0]));
+        if (match) contactTopic.value = match.value;
+      }
+      contactFeedback.style.display = "none";
+      contactModal.classList.add("open");
+    }
+
+    function closeContactModal() {
+      contactModal.classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-contact-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openContactModal(btn.getAttribute("data-contact-topic"));
+      });
+    });
+
+    contactCloseX.addEventListener("click", closeContactModal);
+    closeContactBtn.addEventListener("click", closeContactModal);
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && contactModal.classList.contains("open")) closeContactModal();
+    });
+
+    portalContactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sender = contactSender.value.trim();
+      const channel = contactChannel.value.trim();
+      const note = contactNote.value.trim();
+      const topic = contactTopic.value;
+      if (!sender || !channel) return;
+      const caseId = "NNW-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+      const subject = `[${caseId}] ${topic} — ${sender}`;
+      const body = `Mã hồ sơ: ${caseId}\nLĩnh vực: ${topic}\nNgười liên hệ: ${sender}\nZalo/Email: ${channel}\nNội dung: ${note || "(Trao đổi trực tiếp)"}`;
+      contactMailLink.href = `mailto:nlaws@nnetwork.site?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      contactFeedbackText.textContent = `Đã tạo mã kết nối ${caseId}. Chọn Zalo hoặc Email bên dưới để gửi trực tiếp cho đội ngũ NNetwork:`;
+      contactFeedback.style.display = "block";
+    });
+
   </script>
 </body>
 </html>
