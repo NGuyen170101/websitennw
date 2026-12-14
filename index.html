@@ -124,7 +124,7 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(75px);
-      opacity: 0.55;
+      opacity: 0.35;
       will-change: transform;
     }
 
@@ -658,7 +658,7 @@
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerGradient 6s linear infinite;
+      
     }
 
     @keyframes shimmerGradient {
@@ -948,24 +948,11 @@
       transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.3s ease, background 0.25s ease;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.18), transparent 65%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
     .card:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-active);
       box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
     }
 
     .card-top {
@@ -1315,11 +1302,11 @@
 <body class="intro-lock">
 
   <!-- NỀN SÁNG TONE XANH DƯƠNG CHUYỂN ĐỘNG MƯỢT -->
-  <div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-bg" style="opacity:0.45;" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <div class="ambient-grid"></div>
+    
   </div>
 
   <!-- THANH TIẾN ĐỘ CUỘN TRANG -->
@@ -1376,61 +1363,21 @@
 
   <!-- HERO PORTAL -->
   <main class="container">
-    <section class="hero">
-      <div class="reveal is-visible">
+    <section class="hero" style="grid-template-columns: 1fr; text-align: center; padding: 72px 0 56px; max-width: 780px; margin: 0 auto;">
+      <div class="reveal is-visible" style="display:flex; flex-direction:column; align-items:center;">
         <div class="status-badge">
           <span class="dot-pulse"></span>
-          <span>Cổng thông tin Chính thức • Hệ sinh thái NNetwork</span>
+          <span>Hệ sinh thái NNetwork • nnetwork.site</span>
         </div>
-        <h1>NNetwork — <span>Hệ sinh thái Đa ngành</span> &amp; Mạng lưới Thành viên</h1>
-        <p>
-          Trung tâm định hướng chiến lược, quản trị thương hiệu và kết nối vận hành các đơn vị thành viên chuyên biệt trong bốn trụ cột cốt lõi: Pháp lý (NLaws), Thương mại Dịch vụ, Công nghệ Chuyển đổi số và Logistics Tổng hợp.
+        <h1 style="max-width: 700px;">NNetwork — <span>Hệ sinh thái Đa ngành</span> &amp; Mạng lưới Thành viên</h1>
+        <p style="max-width: 580px; margin-left: auto; margin-right: auto;">
+          Trung tâm kết nối và vận hành bốn trụ cột chuyên biệt: Pháp lý (NLaws), Thương mại Dịch vụ, Chuyển đổi số và Logistics Tổng hợp.
         </p>
-        <div class="hero-cta">
-          <a href="#don-vi-thanh-vien" class="btn-primary">Khám phá Đơn vị Thành viên</a>
-          <a href="#ve-nnetwork" class="btn-outline">Tìm hiểu Cấu trúc NNetwork</a>
+        <div class="hero-cta" style="justify-content: center;">
+          <a href="https://nlaws.nnetwork.site" class="btn-primary">Truy cập Pháp lý NLaws →</a>
+          <a href="#don-vi-thanh-vien" class="btn-outline">Xem 4 Đơn vị Thành viên</a>
         </div>
       </div>
-
-      <aside class="console-card reveal is-visible" style="transition-delay: 0.12s;">
-        <div class="console-header">
-          <span class="console-title">Mạng lưới Đơn vị Thành viên</span>
-          <span class="console-tag">Ecosystem</span>
-        </div>
-        <div class="console-list">
-          <a href="./nlaws.html" class="console-item console-item-live">
-            <div class="console-item-text">
-              <strong>Pháp lý • NLaws</strong>
-              <span class="item-domain">nlaws.nnetwork.site</span>
-            </div>
-            <span class="pill-beta">Thử nghiệm</span>
-          </a>
-
-          <button type="button" class="console-item" data-feature="NNetwork Commerce & Services" data-desc="Đơn vị thành viên phụ trách thương mại, phân phối dịch vụ doanh nghiệp và phát triển mạng lưới đối tác thị trường.">
-            <div class="console-item-text">
-              <strong>Thương mại &amp; Dịch vụ • NNetwork Commerce</strong>
-              <span class="item-domain">commerce.nnetwork.site</span>
-            </div>
-            <span class="pill-soon">Sắp ra mắt</span>
-          </button>
-
-          <button type="button" class="console-item" data-feature="NNetwork Technology & Digital" data-desc="Đơn vị công nghệ cung cấp dịch vụ chuyển đổi số, hạ tầng số viễn thông, xây dựng nền tảng vận hành, tự động hóa quy trình và hạ tầng ứng dụng cho doanh nghiệp.">
-            <div class="console-item-text">
-              <strong>Chuyển đổi số • NNetwork Tech &amp; Digital</strong>
-              <span class="item-domain">tech.nnetwork.site</span>
-            </div>
-            <span class="pill-soon">Sắp ra mắt</span>
-          </button>
-
-          <button type="button" class="console-item" data-feature="NNetwork Logistics" data-desc="Đơn vị cung cấp giải pháp logistics tổng hợp, vận tải đa phương thức, quản lý kho bãi và tối ưu chuỗi cung ứng cho doanh nghiệp.">
-            <div class="console-item-text">
-              <strong>Logistics Tổng hợp • NNetwork Logistics</strong>
-              <span class="item-domain">logistics.nnetwork.site</span>
-            </div>
-            <span class="pill-soon">Sắp ra mắt</span>
-          </button>
-        </div>
-      </aside>
     </section>
 
     <!-- CÁC ĐƠN VỊ THÀNH VIÊN -->
@@ -1440,7 +1387,7 @@
           <div class="section-kicker">Lĩnh vực hoạt động</div>
           <h2>Hệ thống Đơn vị Thành viên</h2>
         </div>
-        <p class="section-desc">Chọn lĩnh vực bạn quan tâm để truy cập trực tiếp vào trang thông tin của từng đơn vị thành viên thuộc hệ sinh thái NNetwork.</p>
+        <p class="section-desc">Truy cập trực tiếp từng đơn vị thành viên thuộc hệ sinh thái NNetwork.</p>
       </div>
 
       <div class="grid-2">
@@ -1448,13 +1395,13 @@
           <div>
             <div class="card-top">
               <span class="card-code">01 • PHÁP LÝ</span>
-              <span class="pill-beta">Thử nghiệm</span>
+              <span class="pill-beta">Đang hoạt động</span>
             </div>
             <span class="card-domain">nlaws.nnetwork.site</span>
             <h3>NLaws — Tư vấn Pháp lý</h3>
-            <p>Đơn vị tư vấn pháp lý thành viên (Member of NNetwork), cung cấp giải pháp pháp lý doanh nghiệp, rà soát hợp đồng thương mại và quản trị tuân thủ.</p>
+            <p>Tư vấn pháp lý doanh nghiệp, rà soát hợp đồng thương mại, soạn thảo văn bản chuẩn và quản trị tuân thủ.</p>
           </div>
-          <a href="./nlaws.html" class="card-btn card-btn-live">Truy cập NLaws →</a>
+          <a href="https://nlaws.nnetwork.site" class="card-btn card-btn-live">Truy cập NLaws →</a>
         </article>
 
         <article class="card tilt-card reveal" style="transition-delay: 0.08s;">
@@ -1465,7 +1412,7 @@
             </div>
             <span class="card-domain">commerce.nnetwork.site</span>
             <h3>NNetwork Commerce &amp; Services</h3>
-            <p>Khối thương mại và dịch vụ tổng hợp, tập trung kết nối nguồn cung, phát triển dịch vụ hỗ trợ vận hành doanh nghiệp và mở rộng đối tác thị trường.</p>
+            <p>Kết nối nguồn cung, phát triển dịch vụ vận hành doanh nghiệp và mở rộng đối tác thị trường.</p>
           </div>
           <button type="button" class="card-btn" data-feature="NNetwork Commerce & Services" data-desc="Trang thông tin khối Thương mại & Dịch vụ trực thuộc NNetwork đang trong giai đoạn chuẩn bị ra mắt chính thức.">Truy cập Thương mại &amp; Dịch vụ →</button>
         </article>
@@ -1478,7 +1425,7 @@
             </div>
             <span class="card-domain">tech.nnetwork.site</span>
             <h3>NNetwork Technology &amp; Digital</h3>
-            <p>Khối công nghệ cung cấp dịch vụ chuyển đổi số toàn diện, xây dựng hệ thống quản trị, tự động hóa quy trình và phát triển hạ tầng số cho doanh nghiệp.</p>
+            <p>Cung cấp giải pháp chuyển đổi số, tự động hóa quy trình và phát triển hạ tầng ứng dụng doanh nghiệp.</p>
           </div>
           <button type="button" class="card-btn" data-feature="NNetwork Technology & Digital" data-desc="Trang giới thiệu giải pháp chuyển đổi số, nền tảng công nghệ và dịch vụ hạ tầng số của NNetwork đang được hoàn tất.">Truy cập Công nghệ &amp; Chuyển đổi số →</button>
         </article>
@@ -1491,7 +1438,7 @@
             </div>
             <span class="card-domain">logistics.nnetwork.site</span>
             <h3>NNetwork Logistics</h3>
-            <p>Khối logistics tổng hợp cung cấp dịch vụ vận tải đa phương thức, quản lý kho bãi, giao nhận hàng hóa và giải pháp tối ưu hóa chuỗi cung ứng.</p>
+            <p>Vận tải đa phương thức, quản lý kho bãi, giao nhận hàng hóa và tối ưu hóa chuỗi cung ứng.</p>
           </div>
           <button type="button" class="card-btn" data-feature="NNetwork Logistics" data-desc="Trang thông tin dịch vụ logistics tổng hợp, vận tải và chuỗi cung ứng của NNetwork đang trong giai đoạn chuẩn bị vận hành.">Truy cập Logistics Tổng hợp →</button>
         </article>
@@ -1505,7 +1452,7 @@
           <div class="section-kicker">Vai trò điều phối</div>
           <h2>Mô hình Vận hành Hệ sinh thái</h2>
         </div>
-        <p class="section-desc">NNetwork đóng vai trò trung tâm kết nối, đảm bảo các đơn vị thành viên vận hành độc lập về chuyên môn nhưng đồng bộ về tiêu chuẩn.</p>
+        <p class="section-desc">Độc lập về chuyên môn, đồng bộ về tiêu chuẩn vận hành và hạ tầng số.</p>
       </div>
 
       <div class="grid-3">
@@ -1673,27 +1620,8 @@
       revealObserver.observe(el);
     });
 
-    // ===== HIỆU ỨNG TILT 3D NHẸ + ÁNH SÁNG THEO CON TRỎ TRÊN CARD =====
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", x + "px");
-        card.style.setProperty("--my", y + "px");
-
-        if (canHover) {
-          const rx = ((y / rect.height) - 0.5) * -5;
-          const ry = ((x / rect.width) - 0.5) * 5;
-          card.style.transform = `translateY(-5px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        }
-      });
-
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
+    // ===== HIỆU ỨNG HOVER NHẸ NHÀNG TRÊN CARD (ĐÃ TẮT XOAY 3D GÂY RỐI MẮT) =====
+    // Hiệu ứng nâng nhẹ được xử lý mượt bằng CSS thuần trên .card:hover
 
     // ===== POPUP SẮP RA MẮT =====
     const modal = document.getElementById("comingSoonModal");
