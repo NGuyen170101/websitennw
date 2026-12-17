@@ -3,241 +3,365 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chính sách Bảo vệ dữ liệu cá nhân — NNetwork</title>
-  <meta name="description" content="Chính sách Bảo vệ dữ liệu cá nhân của cổng thông tin NNetwork (nnetwork.site) và nền tảng thử nghiệm NLaws theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15." />
-  <link rel="canonical" href="https://nnetwork.site/privacy.html" />
-  <link rel="icon" type="image/jpeg" href="./logonnw.jpg" />
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta property="og:url" content="https://nnetwork.site/privacy.html" />
-  <meta property="og:title" content="Chính sách Bảo vệ dữ liệu cá nhân — NNetwork" />
-  <meta property="og:description" content="Cam kết minh bạch về thu thập, xử lý và bảo vệ dữ liệu cá nhân theo Luật số 91/2025/QH15 trên hệ sinh thái NNetwork." />
-  <meta property="og:image" content="https://nnetwork.site/logonnw.jpg" />
+  <title>Chính sách bảo mật &amp; Bảo vệ dữ liệu cá nhân | Hệ sinh thái NNetwork</title>
+  <meta name="description" content="Chính sách bảo mật và bảo vệ dữ liệu cá nhân chung của Hệ sinh thái NNetwork (nnetwork.site và các nền tảng thành viên), tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15." />
   <style>
     :root {
-      --bg-base: #f2f7ff;
-      --border-subtle: rgba(37, 99, 235, 0.14);
-      --accent: #0284c7;
-      --accent-2: #2563eb;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #334155;
+      --heading: #0b1b36;
+      --muted: #64748b;
+      --accent: #047857;
+      --link: #1d4ed8;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background: linear-gradient(160deg, #f8fbff 0%, #eaf3ff 55%, #f4f9ff 100%);
-      color: var(--text-main);
-      line-height: 1.68;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
     }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(244, 249, 255, 0.9);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(120deg, #071733 0%, #0e2a5c 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .topbar-inner {
-      max-width: 920px;
+    .container {
+      max-width: 880px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 66px;
+    }
+    .header-inner {
+      padding: 24px 0 30px;
+    }
+    .top-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 20px;
     }
-    .brand {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-    }
-    .nav-back {
-      text-decoration: none;
-      color: var(--accent-2);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(37, 99, 235, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease;
     }
-    .nav-back:hover { background: #ffffff; border-color: var(--accent); }
-    .container {
-      max-width: 920px;
-      margin: 32px auto 48px;
-      padding: 0 20px;
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      text-decoration: none;
     }
-    .doc-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 36px 34px;
-      box-shadow: 0 14px 36px rgba(15, 58, 130, 0.07);
-    }
-    .doc-kicker {
+    .pill {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      background: rgba(14, 165, 233, 0.12);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(24px, 3.2vw, 32px);
-      font-weight: 800;
-      line-height: 1.28;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
     }
-    .doc-meta {
-      font-size: 13.5px;
-      color: var(--text-dim);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .callout-privacy {
-      background: #f0fdf4;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      border-left: 4px solid #10b981;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-      font-size: 14.5px;
-      color: var(--text-main);
-    }
-    h2 {
-      font-size: 18px;
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 32px);
+      line-height: 1.25;
       font-weight: 800;
-      color: var(--text-main);
-      margin: 26px 0 10px;
+      letter-spacing: -0.02em;
     }
-    p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    .subtitle {
+      margin: 0 0 14px;
+      color: #dbeafe;
+      font-size: 14px;
+      max-width: 700px;
     }
-    ul {
-      padding-left: 22px;
-      margin-bottom: 14px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    li { margin-bottom: 7px; }
-    a { color: var(--accent-2); }
-    footer {
-      max-width: 920px;
-      margin: 0 auto 40px;
-      padding: 0 20px;
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-dim);
+      gap: 8px 14px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .meta strong { color: #ffffff; }
+    main {
+      padding: 28px 0 40px;
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toc-list a {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .toc-list a:hover {
+      background: var(--green-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     @media (max-width: 640px) {
-      .doc-card { padding: 24px 18px; }
+      article { padding: 20px 18px; }
+    }
+    .callout {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+    .callout-green {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #064e3b;
+    }
+    .callout-blue {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: #1e293b;
+      margin: 12px 0 4px;
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    section {
+      margin-top: 26px;
+      scroll-margin-top: 20px;
+    }
+    section:first-of-type { margin-top: 0; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.35;
+    }
+    p { margin: 0 0 10px; }
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 7px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+    .highlight {
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .contact-box {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .contact-box div { margin-bottom: 4px; }
+    .contact-box div:last-child { margin-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="./index.html" class="brand">
-        <img src="./logonnw.jpg" alt="Logo NNetwork" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://nnetwork.site/logonnw.jpg';}" />
-        <span>NNetwork</span>
-      </a>
-      <a href="./index.html" class="nav-back">← Về trang chủ</a>
+  <header>
+    <div class="container header-inner">
+      <div class="top-bar">
+        <a class="nav-btn" href="./index.html">← Về trang chủ NNetwork</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="nav-btn" href="https://nlaws.nnetwork.site">Nền tảng NLaws</a>
+          <a class="nav-btn" href="./terms.html">Điều khoản sử dụng →</a>
+        </div>
+      </div>
+      <div class="pill">Tuân thủ Luật Bảo vệ dữ liệu cá nhân 2025</div>
+      <h1>Chính sách bảo mật &amp; Bảo vệ dữ liệu cá nhân</h1>
+      <p class="subtitle">
+        Công bố minh bạch cách thức <strong>NNetwork</strong> thu thập, xử lý, lưu trữ và bảo vệ dữ liệu cá nhân của Người dùng trên Cổng thông tin <strong>nnetwork.site</strong> và các nền tảng thành viên trong hệ sinh thái.
+      </p>
+      <div class="meta">
+        <span>Bên kiểm soát &amp; xử lý dữ liệu: <strong>NNetwork</strong> (TP. Hồ Chí Minh, Việt Nam)</span>
+        <span>•</span>
+        <span>Hiệu lực áp dụng: <strong>18/12/2026</strong></span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <article class="doc-card">
-      <span class="doc-kicker">Bảo vệ dữ liệu cá nhân • Luật số 91/2025/QH15</span>
-      <h1>Chính sách Bảo vệ dữ liệu cá nhân</h1>
-      <div class="doc-meta">
-        Áp dụng cho: <strong>nnetwork.site</strong> và nhánh thử nghiệm <strong>nlaws.nnetwork.site</strong> • Cập nhật lần cuối: 14/12/2026 • Bên kiểm soát dữ liệu: Lê Trọng Nguyễn (TP. Hồ Chí Minh, Việt Nam)
+    <nav class="toc" aria-label="Mục lục Chính sách bảo mật">
+      <div class="toc-title">Mục lục chính sách</div>
+      <div class="toc-list">
+        <a href="#muc-1">1. Dữ liệu thu thập</a>
+        <a href="#muc-2">2. Mục đích xử lý</a>
+        <a href="#muc-3">3. Hạ tầng đám mây &amp; AI</a>
+        <a href="#muc-4">4. Bảo mật &amp; Lưu trữ</a>
+        <a href="#muc-5">5. Quyền chủ thể dữ liệu</a>
+        <a href="#muc-6">6. Cookie &amp; Trình duyệt</a>
+        <a href="#muc-7">7. Liên hệ bảo vệ dữ liệu</a>
+      </div>
+    </nav>
+
+    <article>
+      <div class="callout callout-green">
+        <div class="callout-title">Cơ sở pháp lý bảo vệ dữ liệu</div>
+        Chính sách này được ban hành theo <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong> (hiệu lực từ ngày 01/01/2026), <strong>Luật An ninh mạng số 116/2025/QH15</strong> (hiệu lực từ ngày 01/07/2026), <strong>Luật Trí tuệ nhân tạo số 134/2025/QH15</strong> (hiệu lực từ ngày 01/03/2026) và các văn bản hướng dẫn thi hành có liên quan.
       </div>
 
-      <div class="callout-privacy">
-        <strong>Nguyên tắc tối giản dữ liệu:</strong> Cổng thông tin NNetwork vận hành dưới dạng trang web tĩnh trên GitHub Pages, <strong>không</strong> sử dụng cookie theo dõi quảng cáo, <strong>không</strong> tự động lưu trữ nội dung biểu mẫu trên máy chủ riêng và chỉ tiếp nhận thông tin liên hệ khi bạn chủ động đồng ý và gửi qua Email hoặc Zalo.
-      </div>
+      <section id="muc-1">
+        <h2>1. Loại dữ liệu cá nhân được thu thập</h2>
+        <p>Tùy thuộc vào việc Người dùng chỉ tham quan Cổng thông tin hay sử dụng các nền tảng thành viên thuộc hệ sinh thái NNetwork, Chúng tôi chỉ thu thập dữ liệu tối thiểu cần thiết:</p>
+        <ul>
+          <li>
+            <strong>Dữ liệu liên hệ &amp; kết nối hợp tác (dữ liệu cá nhân cơ bản):</strong> Họ tên, tổ chức/doanh nghiệp, địa chỉ email, số điện thoại và nội dung yêu cầu khi Người dùng chủ động liên hệ qua email, Zalo hoặc biểu mẫu trên <code>nnetwork.site</code>.
+          </li>
+          <li>
+            <strong>Dữ liệu tài khoản &amp; công việc trên nền tảng thành viên (như NLaws):</strong> Tên hiển thị, tên đăng nhập, email, chuỗi băm mật khẩu (mã hóa một chiều bằng thuật toán <code>scrypt</code>, không lưu mật khẩu thuần), hồ sơ nghiên cứu cá nhân và các tệp tài liệu Người dùng chủ động tải lên để sử dụng công cụ.
+          </li>
+          <li>
+            <strong>Dữ liệu kỹ thuật cơ bản:</strong> Loại trình duyệt, thiết bị, thời điểm truy cập và nhật ký an ninh hệ thống phục vụ duy trì vận hành ổn định, phòng chống tấn công mạng.
+          </li>
+        </ul>
+        <div class="callout callout-blue">
+          <strong>Nguyên tắc hạn chế dữ liệu nhạy cảm:</strong> NNetwork không yêu cầu Người dùng cung cấp dữ liệu cá nhân nhạy cảm qua Cổng thông tin <code>nnetwork.site</code>. Khi sử dụng các công cụ phân tích tài liệu trên nền tảng thành viên (như NLaws), Người dùng có thể bật tính năng <strong>Che dữ liệu cá nhân (PII Redaction)</strong> để tự động khử nhận dạng CCCD, MST, SĐT, email, số tài khoản ngân hàng trước khi xử lý AI.
+        </div>
+      </section>
 
-      <h2>1. Căn cứ pháp lý và chủ thể kiểm soát dữ liệu</h2>
-      <p>Chính sách này được xây dựng nhằm tuân thủ <strong>Luật Bảo vệ dữ liệu cá nhân năm 2025 (Luật số 91/2025/QH15)</strong> và các văn bản hướng dẫn thi hành tại Việt Nam.</p>
-      <ul>
-        <li><strong>Cá nhân kiểm soát và xử lý dữ liệu:</strong> Lê Trọng Nguyễn (Dự án thử nghiệm NNetwork).</li>
-        <li><strong>Khu vực hoạt động:</strong> TP. Hồ Chí Minh, Việt Nam.</li>
-        <li><strong>Đầu mối tiếp nhận yêu cầu về dữ liệu cá nhân:</strong> <a href="mailto:nlaws@nnetwork.site">nlaws@nnetwork.site</a>.</li>
-      </ul>
+      <section id="muc-2">
+        <h2>2. Mục đích và nguyên tắc xử lý dữ liệu cá nhân</h2>
+        <p>NNetwork chỉ xử lý dữ liệu cá nhân trên cơ sở sự đồng ý của Chủ thể dữ liệu hoặc căn cứ luật định, nhằm các mục đích:</p>
+        <ul>
+          <li>Tiếp nhận, phản hồi yêu cầu hỗ trợ, trao đổi hợp tác kinh doanh và cung cấp thông tin về các lĩnh vực thuộc hệ sinh thái NNetwork (Pháp lý &amp; LegalTech, Thương mại, Công nghệ số, Logistics).</li>
+          <li>Xác thực tài khoản, cô lập dữ liệu cá nhân riêng biệt và cung cấp tính năng trên các ứng dụng thành viên theo đúng thao tác chủ động của Người dùng.</li>
+          <li>Bảo đảm an toàn hệ thống, ngăn chặn gian lận/tấn công mạng và thực hiện nghĩa vụ cung cấp thông tin khi có yêu cầu hợp pháp bằng văn bản từ cơ quan nhà nước có thẩm quyền.</li>
+        </ul>
+        <p class="highlight">
+          NNetwork cam kết tuyệt đối không mua bán, trao đổi, cho thuê hoặc chia sẻ dữ liệu cá nhân của Người dùng cho bên thứ ba vì mục đích thương mại hay quảng cáo.
+        </p>
+      </section>
 
-      <h2>2. Loại dữ liệu cá nhân có thể được xử lý</h2>
-      <p>NNetwork chỉ xử lý <strong>dữ liệu cá nhân cơ bản</strong> do bạn tự nguyện cung cấp thông qua thao tác tích chọn đồng ý và gửi chủ động qua Email hoặc Zalo, bao gồm:</p>
-      <ul>
-        <li>Họ tên hoặc tên tổ chức (nếu bạn cung cấp);</li>
-        <li>Địa chỉ email hoặc số điện thoại/tài khoản Zalo để phản hồi;</li>
-        <li>Nội dung trao đổi, góp ý hoặc nhu cầu nhận thông báo ra mắt nhánh thành viên.</li>
-      </ul>
-      <p>Chúng tôi khuyến nghị bạn <strong>không</strong> gửi dữ liệu cá nhân nhạy cảm (như số CCCD/hộ chiếu, hồ sơ y tế, thông tin tài khoản ngân hàng, bí mật đời tư) qua biểu mẫu liên hệ cơ bản khi chưa thật sự cần thiết.</p>
+      <section id="muc-3">
+        <h2>3. Hạ tầng lưu trữ đám mây, dịch vụ AI và chuyển dữ liệu xuyên biên giới</h2>
+        <p>
+          3.1. Cổng thông tin <code>nnetwork.site</code> vận hành dưới dạng trang web tĩnh an toàn, không lưu trữ dữ liệu cá nhân của khách truy cập tại máy chủ giao diện.
+        </p>
+        <p>
+          3.2. Các nền tảng thành viên thuộc hệ sinh thái (như <code>nlaws.nnetwork.site</code>) sử dụng hạ tầng điện toán đám mây, cơ sở dữ liệu bảo mật và giao diện lập trình mô hình AI (API) từ các đối tác công nghệ quốc tế uy tín. Trường hợp dữ liệu phát sinh truyền tải qua máy chủ đặt ngoài lãnh thổ Việt Nam để xử lý kỹ thuật, NNetwork áp dụng mã hóa đường truyền (HTTPS/TLS), chỉ truyền dữ liệu trong phạm vi tác vụ được yêu cầu và tuân thủ quy định về chuyển dữ liệu cá nhân xuyên biên giới theo <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong>.
+        </p>
+      </section>
 
-      <h2>3. Mục đích và phương thức xử lý dữ liệu</h2>
-      <ul>
-        <li><strong>Mục đích:</strong> Tiếp nhận và phản hồi yêu cầu trao đổi, đề xuất hợp tác, góp ý sản phẩm thử nghiệm hoặc gửi thông báo khi các nhánh thành viên mới chính thức vận hành.</li>
-        <li><strong>Cơ chế web tĩnh:</strong> Các biểu mẫu trên <code>nnetwork.site</code> chỉ tạo sẵn nội dung ngay trên trình duyệt của bạn (để sao chép gửi Zalo hoặc mở ứng dụng Email <code>mailto:</code>). Dữ liệu không được gửi ngầm tới máy chủ trung gian nào nếu bạn không hoàn tất thao tác gửi.</li>
-        <li><strong>Xử lý cục bộ trên NLaws:</strong> Các công cụ soạn thảo/rà soát trên <code>nlaws.nnetwork.site</code> ưu tiên xử lý trực tiếp trên trình duyệt; trường hợp người dùng chủ động kích hoạt tính năng hỗ trợ AI trực tuyến, nội dung câu hỏi sẽ được gửi qua cổng kết nối kỹ thuật để trả về kết quả tham khảo và không dùng để bán hay chia sẻ cho bên thứ ba vì mục đích thương mại.</li>
-      </ul>
+      <section id="muc-4">
+        <h2>4. Biện pháp bảo vệ và thời hạn lưu trữ dữ liệu</h2>
+        <ul>
+          <li>
+            <strong>Biện pháp kỹ thuật &amp; tổ chức:</strong> Toàn bộ kết nối trên hệ sinh thái sử dụng giao thức mã hóa HTTPS/TLS; mật khẩu tài khoản băm một chiều (<code>scrypt</code>); dữ liệu từng tài khoản được cô lập chặt chẽ; phân quyền truy cập nội bộ theo nguyên tắc tối thiểu.
+          </li>
+          <li>
+            <strong>Thời hạn lưu trữ:</strong> Thông tin liên hệ hợp tác được lưu giữ trong thời gian cần thiết để xử lý yêu cầu và duy trì quan hệ công việc; dữ liệu tài khoản trên nền tảng thành viên được lưu giữ cho đến khi Người dùng chủ động xóa hoặc yêu cầu đóng tài khoản, trừ nhật ký an ninh bắt buộc lưu trữ theo Luật An ninh mạng 2025.
+          </li>
+        </ul>
+      </section>
 
-      <h2>4. Sự đồng ý của chủ thể dữ liệu</h2>
-      <p>Mọi biểu mẫu liên hệ và đăng ký thông báo trên NNetwork đều sử dụng ô xác nhận để trống mặc định (không tự động tích sẵn). Bạn có toàn quyền từ chối cung cấp thông tin hoặc rút lại sự đồng ý bất cứ lúc nào bằng cách gửi email yêu cầu về <a href="mailto:nlaws@nnetwork.site">nlaws@nnetwork.site</a>.</p>
+      <section id="muc-5">
+        <h2>5. Quyền và nghĩa vụ của Chủ thể dữ liệu cá nhân</h2>
+        <p>
+          Theo <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong>, Người dùng có đầy đủ các quyền sau:
+        </p>
+        <ul>
+          <li><strong>Quyền được biết và quyền đồng ý / rút lại sự đồng ý</strong> đối với việc xử lý dữ liệu cá nhân.</li>
+          <li><strong>Quyền truy cập, xem, chỉnh sửa</strong> hoặc yêu cầu NNetwork cập nhật dữ liệu cá nhân chưa chính xác.</li>
+          <li><strong>Quyền yêu cầu xóa dữ liệu, hạn chế xử lý, phản đối xử lý</strong> hoặc yêu cầu cung cấp bản sao dữ liệu cá nhân của chính mình (trừ trường hợp pháp luật có quy định khác).</li>
+          <li><strong>Quyền khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường thiệt hại</strong> theo quy định của pháp luật.</li>
+        </ul>
+        <p>
+          Đồng thời, Người dùng có nghĩa vụ tự bảo vệ dữ liệu cá nhân của bản thân và tôn trọng, bảo vệ dữ liệu cá nhân của cá nhân, tổ chức khác khi trao đổi thông tin hoặc sử dụng nền tảng của NNetwork.
+        </p>
+      </section>
 
-      <h2>5. Quyền và nghĩa vụ của chủ thể dữ liệu cá nhân</h2>
-      <p>Theo quy định của Luật Bảo vệ dữ liệu cá nhân 2025, bạn có các quyền sau đối với thông tin liên hệ đã gửi cho NNetwork:</p>
-      <ul>
-        <li>Quyền được biết về hoạt động xử lý dữ liệu cá nhân của mình;</li>
-        <li>Quyền đồng ý, không đồng ý hoặc rút lại sự đồng ý cho phép xử lý dữ liệu;</li>
-        <li>Quyền truy cập, xem, yêu cầu chỉnh sửa hoặc yêu cầu xóa dữ liệu cá nhân đã gửi qua Email/Zalo;</li>
-        <li>Quyền yêu cầu hạn chế xử lý, phản đối xử lý dữ liệu hoặc khiếu nại theo quy định pháp luật.</li>
-      </ul>
+      <section id="muc-6">
+        <h2>6. Cookie và bộ nhớ cục bộ trình duyệt</h2>
+        <p>
+          Hệ sinh thái NNetwork chỉ sử dụng bộ nhớ cục bộ trình duyệt ở mức tối thiểu nhằm ghi nhớ tùy chọn hiển thị và duy trì trạng thái đăng nhập (trên các ứng dụng thành viên). Chúng tôi <strong>không cài đặt cookie quảng cáo</strong> hay công cụ theo dõi hành vi chéo trang của bên thứ ba.
+        </p>
+      </section>
 
-      <h2>6. Thời gian lưu trữ và biện pháp bảo mật</h2>
-      <ul>
-        <li>Thông tin trao đổi qua Email/Zalo chỉ được lưu giữ trong khoảng thời gian cần thiết để hoàn tất việc phản hồi yêu cầu hoặc cho đến khi bạn yêu cầu xóa bỏ.</li>
-        <li>Chúng tôi áp dụng kết nối mã hóa HTTPS (GitHub Pages / Cloudflare), không chia sẻ, mua bán hoặc chuyển giao dữ liệu liên hệ của bạn cho bên thứ ba trừ trường hợp có yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền.</li>
-        <li><strong>Hạ tầng lưu trữ:</strong> Mã nguồn tĩnh được phân phối qua hạ tầng GitHub Pages (GitHub, Inc.), có thể phát sinh nhật ký truy cập kỹ thuật tiêu chuẩn (địa chỉ IP, trình duyệt) nhằm duy trì an toàn hệ thống theo chính sách của GitHub.</li>
-      </ul>
-
-      <h2>7. Tiếp nhận yêu cầu về quyền riêng tư</h2>
-      <p>Để thực hiện quyền truy cập, chỉnh sửa, rút lại sự đồng ý hoặc yêu cầu xóa dữ liệu cá nhân, vui lòng liên hệ trực tiếp:</p>
-      <ul>
-        <li><strong>Người phụ trách:</strong> Lê Trọng Nguyễn</li>
-        <li><strong>Email:</strong> <a href="mailto:nlaws@nnetwork.site">nlaws@nnetwork.site</a> (tiêu đề: <em>[Yêu cầu Dữ liệu Cá nhân]</em>)</li>
-        <li><strong>Văn bản liên quan:</strong> <a href="./terms.html">Điều khoản sử dụng &amp; Miễn trừ trách nhiệm</a></li>
-      </ul>
+      <section id="muc-7">
+        <h2>7. Thông tin liên hệ về bảo vệ dữ liệu cá nhân</h2>
+        <p>
+          Mọi yêu cầu thực hiện quyền chủ thể dữ liệu (xem, chỉnh sửa, rút lại sự đồng ý, xóa dữ liệu) hoặc phản ánh về an toàn thông tin vui lòng liên hệ trực tiếp đầu mối tiếp nhận của NNetwork. Chúng tôi cam kết xác minh và phản hồi trong vòng <strong>72 giờ làm việc</strong> kể từ khi nhận được yêu cầu hợp lệ.
+        </p>
+        <div class="contact-box">
+          <div><strong>Đầu mối tiếp nhận bảo vệ dữ liệu cá nhân:</strong></div>
+          <div>• Đơn vị phụ trách: <strong>NNetwork</strong> — TP. Hồ Chí Minh, Việt Nam</div>
+          <div>• Email tiếp nhận chung: <a href="mailto:contact@nnetwork.site"><strong>contact@nnetwork.site</strong></a></div>
+          <div>• Hỗ trợ dữ liệu nền tảng NLaws: <a href="mailto:nlaws@nnetwork.site"><strong>nlaws@nnetwork.site</strong></a></div>
+          <div>• Kênh hỗ trợ nhanh (Zalo): <a href="https://zalo.me/nnetwork_nlaws" target="_blank" rel="noreferrer"><strong>zalo.me/nnetwork_nlaws ↗</strong></a></div>
+        </div>
+      </section>
     </article>
   </main>
 
   <footer>
-    <span>© 2026 NNetwork (nnetwork.site) — Dự án thử nghiệm quản lý bởi Lê Trọng Nguyễn.</span>
-    <span><a href="./index.html">Trang chủ</a> • <a href="./terms.html">Điều khoản sử dụng</a></span>
+    © 2026 NNetwork • <a href="./terms.html">Điều khoản sử dụng</a> • <a href="https://nlaws.nnetwork.site">NLaws Platform</a>
   </footer>
 </body>
 </html>
