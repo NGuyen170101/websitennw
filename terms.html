@@ -3,223 +3,380 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Điều khoản sử dụng &amp; Miễn trừ trách nhiệm — NNetwork</title>
-  <meta name="description" content="Điều khoản sử dụng và Tuyên bố miễn trừ trách nhiệm pháp lý cho cổng thông tin NNetwork (nnetwork.site) và nền tảng thử nghiệm NLaws." />
-  <link rel="canonical" href="https://nnetwork.site/terms.html" />
-  <link rel="icon" type="image/jpeg" href="./logonnw.jpg" />
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta property="og:url" content="https://nnetwork.site/terms.html" />
-  <meta property="og:title" content="Điều khoản sử dụng &amp; Miễn trừ trách nhiệm — NNetwork" />
-  <meta property="og:description" content="Quy định phạm vi sử dụng, miễn trừ trách nhiệm pháp lý và ranh giới cung cấp thông tin tham khảo trên NNetwork và NLaws." />
-  <meta property="og:image" content="https://nnetwork.site/logonnw.jpg" />
+  <title>Điều khoản sử dụng | Hệ sinh thái NNetwork</title>
+  <meta name="description" content="Điều khoản sử dụng chung áp dụng cho Cổng thông tin NNetwork (nnetwork.site) và các nền tảng, dịch vụ thành viên thuộc hệ sinh thái NNetwork." />
   <style>
     :root {
-      --bg-base: #f2f7ff;
-      --border-subtle: rgba(37, 99, 235, 0.14);
-      --accent: #0284c7;
-      --accent-2: #2563eb;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #334155;
+      --heading: #0b1b36;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #78350f;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background: linear-gradient(160deg, #f8fbff 0%, #eaf3ff 55%, #f4f9ff 100%);
-      color: var(--text-main);
-      line-height: 1.68;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
     }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(244, 249, 255, 0.9);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(120deg, #071733 0%, #0e2a5c 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .topbar-inner {
-      max-width: 920px;
+    .container {
+      max-width: 880px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 66px;
+    }
+    .header-inner {
+      padding: 24px 0 30px;
+    }
+    .top-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 20px;
     }
-    .brand {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-    }
-    .nav-back {
-      text-decoration: none;
-      color: var(--accent-2);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(37, 99, 235, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease;
     }
-    .nav-back:hover { background: #ffffff; border-color: var(--accent); }
-    .container {
-      max-width: 920px;
-      margin: 32px auto 48px;
-      padding: 0 20px;
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      text-decoration: none;
     }
-    .doc-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 36px 34px;
-      box-shadow: 0 14px 36px rgba(15, 58, 130, 0.07);
-    }
-    .doc-kicker {
+    .pill {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      background: rgba(14, 165, 233, 0.12);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(24px, 3.2vw, 32px);
-      font-weight: 800;
-      line-height: 1.28;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
     }
-    .doc-meta {
-      font-size: 13.5px;
-      color: var(--text-dim);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .callout-legal {
-      background: #eff6ff;
-      border: 1px solid rgba(37, 99, 235, 0.24);
-      border-left: 4px solid var(--accent-2);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-      font-size: 14.5px;
-      color: var(--text-main);
-    }
-    h2 {
-      font-size: 18px;
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 32px);
+      line-height: 1.25;
       font-weight: 800;
-      color: var(--text-main);
-      margin: 26px 0 10px;
+      letter-spacing: -0.02em;
     }
-    p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    .subtitle {
+      margin: 0 0 14px;
+      color: #dbeafe;
+      font-size: 14px;
+      max-width: 700px;
     }
-    ul {
-      padding-left: 22px;
-      margin-bottom: 14px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    li { margin-bottom: 7px; }
-    a { color: var(--accent-2); }
-    footer {
-      max-width: 920px;
-      margin: 0 auto 40px;
-      padding: 0 20px;
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-dim);
+      gap: 8px 14px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .meta strong { color: #ffffff; }
+    main {
+      padding: 28px 0 40px;
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toc-list a {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .toc-list a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     @media (max-width: 640px) {
-      .doc-card { padding: 24px 18px; }
+      article { padding: 20px 18px; }
+    }
+    .callout {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+    .callout-info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #1e293b;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      margin: 12px 0 14px;
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--heading);
+    }
+    section {
+      margin-top: 26px;
+      scroll-margin-top: 20px;
+    }
+    section:first-of-type { margin-top: 0; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.35;
+    }
+    p { margin: 0 0 10px; }
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 7px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+    .contact-box {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .contact-box div { margin-bottom: 4px; }
+    .contact-box div:last-child { margin-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="./index.html" class="brand">
-        <img src="./logonnw.jpg" alt="Logo NNetwork" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://nnetwork.site/logonnw.jpg';}" />
-        <span>NNetwork</span>
-      </a>
-      <a href="./index.html" class="nav-back">← Về trang chủ</a>
+  <header>
+    <div class="container header-inner">
+      <div class="top-bar">
+        <a class="nav-btn" href="./index.html">← Về trang chủ NNetwork</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="nav-btn" href="https://nlaws.nnetwork.site">Nền tảng NLaws</a>
+          <a class="nav-btn" href="./privacy.html">Chính sách bảo mật →</a>
+        </div>
+      </div>
+      <div class="pill">Quy định chung hệ sinh thái</div>
+      <h1>Điều khoản sử dụng Hệ sinh thái NNetwork</h1>
+      <p class="subtitle">
+        Áp dụng chung đối với Cổng thông tin <strong>nnetwork.site</strong> và các phân hệ, tên miền phụ, ứng dụng trực tuyến thuộc hệ sinh thái <strong>NNetwork</strong>.
+      </p>
+      <div class="meta">
+        <span>Đơn vị quản lý &amp; vận hành: <strong>NNetwork</strong> (TP. Hồ Chí Minh, Việt Nam)</span>
+        <span>•</span>
+        <span>Hiệu lực áp dụng: <strong>18/12/2026</strong></span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <article class="doc-card">
-      <span class="doc-kicker">Văn bản pháp lý • NNetwork &amp; NLaws</span>
-      <h1>Điều khoản sử dụng &amp; Tuyên bố miễn trừ trách nhiệm pháp lý</h1>
-      <div class="doc-meta">
-        Áp dụng cho: <strong>nnetwork.site</strong> và nhánh thử nghiệm <strong>nlaws.nnetwork.site</strong> • Cập nhật lần cuối: 14/12/2026 • Cá nhân quản lý vận hành: Lê Trọng Nguyễn (TP. Hồ Chí Minh, Việt Nam)
+    <nav class="toc" aria-label="Mục lục Điều khoản sử dụng">
+      <div class="toc-title">Mục lục điều khoản</div>
+      <div class="toc-list">
+        <a href="#dieu-1">1. Phạm vi &amp; Chấp thuận</a>
+        <a href="#dieu-2">2. Các lĩnh vực &amp; Nền tảng</a>
+        <a href="#dieu-3">3. Tính chất thông tin &amp; AI</a>
+        <a href="#dieu-4">4. Quyền &amp; Nghĩa vụ người dùng</a>
+        <a href="#dieu-5">5. Quyền sở hữu trí tuệ</a>
+        <a href="#dieu-6">6. Hành vi bị nghiêm cấm</a>
+        <a href="#dieu-7">7. Bảo trì &amp; Giới hạn trách nhiệm</a>
+        <a href="#dieu-8">8. Sửa đổi &amp; Giải quyết tranh chấp</a>
+      </div>
+    </nav>
+
+    <article>
+      <div class="callout callout-info">
+        <div class="callout-title">Cơ sở pháp lý áp dụng</div>
+        Điều khoản này được xây dựng và điều chỉnh theo pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam, bao gồm: Bộ luật Dân sự 2015; Luật Giao dịch điện tử số 20/2023/QH15; Luật Công nghiệp công nghệ số số 71/2025/QH15; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Luật Trí tuệ nhân tạo số 134/2025/QH15; Luật An ninh mạng số 116/2025/QH15; Luật Sở hữu trí tuệ hiện hành và pháp luật chuyên ngành có liên quan.
       </div>
 
-      <div class="callout-legal">
-        <strong>Tuyên bố quan trọng:</strong> NNetwork hiện là dự án thử nghiệm giới thiệu thông tin nội bộ; NLaws là nền tảng công cụ hỗ trợ tra cứu văn bản và chuẩn hóa biểu mẫu pháp lý mang tính chất <strong>tham khảo</strong>. Hệ thống không phải tổ chức hành nghề luật sư, không thực hiện dịch vụ pháp lý có điều kiện theo Luật Luật sư hiện hành và không thay thế ý kiến tư vấn của luật sư hoặc cơ quan nhà nước có thẩm quyền.
-      </div>
+      <section id="dieu-1">
+        <h2>Điều 1. Phạm vi áp dụng và chấp thuận điều khoản</h2>
+        <p>
+          1.1. Điều khoản sử dụng này (“Điều khoản”) điều chỉnh việc truy cập, tìm hiểu thông tin, gửi yêu cầu liên hệ/hợp tác và sử dụng các dịch vụ trực tuyến trên Cổng thông tin <strong>nnetwork.site</strong> cũng như các tên miền phụ, sản phẩm số thuộc hệ sinh thái <strong>NNetwork</strong> (“Chúng tôi”).
+        </p>
+        <p>
+          1.2. Khi truy cập website, gửi biểu mẫu liên hệ hoặc sử dụng bất kỳ nền tảng thành viên nào của NNetwork, Người dùng xác nhận đã đọc, hiểu và đồng ý tuân thủ Điều khoản này cùng <a href="./privacy.html">Chính sách bảo mật và Bảo vệ dữ liệu cá nhân</a>.
+        </p>
+        <p>
+          1.3. Một số nền tảng chuyên sâu thuộc hệ sinh thái (như nền tảng tra cứu pháp luật và trợ lý AI <strong>NLaws</strong> tại <code>nlaws.nnetwork.site</code>) có thể ban hành điều khoản bổ sung riêng phù hợp với đặc thù nghiệp vụ. Trường hợp có quy định riêng, điều khoản riêng của nền tảng đó sẽ được ưu tiên áp dụng đối với dịch vụ tương ứng.
+        </p>
+      </section>
 
-      <h2>1. Phạm vi áp dụng và tính chất trang web</h2>
-      <p>Các Điều khoản này điều chỉnh việc truy cập và sử dụng cổng thông tin điện tử <strong>https://nnetwork.site/</strong> (NNetwork) cùng nền tảng thử nghiệm <strong>https://nlaws.nnetwork.site</strong> (NLaws) do cá nhân <strong>Lê Trọng Nguyễn</strong> quản lý vận hành tại TP. Hồ Chí Minh, Việt Nam.</p>
-      <p>NNetwork hoạt động trong ranh giới trang thông tin điện tử giới thiệu nội bộ theo quy định tại Điều 20 Nghị định 147/2024/NĐ-CP về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng: không tổ chức sàn giao dịch thương mại điện tử, không tích hợp giỏ hàng, cổng thanh toán tự động hay diễn đàn bình luận công khai.</p>
+      <section id="dieu-2">
+        <h2>Điều 2. Các lĩnh vực hoạt động và nền tảng thuộc hệ sinh thái NNetwork</h2>
+        <p>Cổng thông tin <strong>nnetwork.site</strong> giới thiệu và kết nối các mảng hoạt động chính của hệ sinh thái NNetwork, bao gồm:</p>
+        <ul>
+          <li>
+            <strong>Pháp lý &amp; Công nghệ pháp lý (LegalTech — NLaws):</strong> Nền tảng tra cứu văn bản quy phạm pháp luật, công cụ tính toán pháp lý, hỗ trợ rà soát, chuẩn hóa văn bản và trợ lý nghiên cứu AI tại <code>nlaws.nnetwork.site</code>.
+          </li>
+          <li>
+            <strong>Thương mại (Commerce):</strong> Kết nối thương mại, phân phối sản phẩm và giải pháp kinh doanh cho khách hàng cá nhân, doanh nghiệp.
+          </li>
+          <li>
+            <strong>Công nghệ &amp; Chuyển đổi số (Tech &amp; Digital):</strong> Phát triển sản phẩm số, giải pháp phần mềm, tự động hóa quy trình và hạ tầng ứng dụng web.
+          </li>
+          <li>
+            <strong>Vận tải &amp; Hậu cần (Logistics):</strong> Kết nối giải pháp vận hành, chuỗi cung ứng và hỗ trợ hậu cần doanh nghiệp.
+          </li>
+        </ul>
+      </section>
 
-      <h2>2. Tuyên bố miễn trừ trách nhiệm pháp lý đối với NLaws</h2>
-      <ul>
-        <li><strong>Không phải hành nghề luật sư:</strong> Mọi công cụ tra cứu, gợi ý nội dung, công cụ tính toán (thời hiệu, án phí, bồi thường, BHXH) và biểu mẫu văn bản trên NLaws chỉ nhằm mục đích tham khảo, học tập và hỗ trợ định dạng ban đầu; không cấu thành dịch vụ tư vấn pháp luật, đại diện ngoài tố tụng hay tham gia tố tụng theo Điều 4 và Điều 22 Luật Luật sư.</li>
-        <li><strong>Không hình thành quan hệ Luật sư – Khách hàng:</strong> Việc truy cập, sử dụng công cụ hoặc liên hệ trao đổi thông tin qua Email/Zalo không làm phát sinh quan hệ pháp lý giữa luật sư và khách hàng.</li>
-        <li><strong>Tính thời điểm của văn bản pháp luật:</strong> Quy định pháp luật Việt Nam có thể được sửa đổi, bổ sung hoặc thay thế theo từng thời kỳ. Người dùng có trách nhiệm tự đối chiếu với văn bản quy phạm pháp luật đang có hiệu lực và tham vấn luật sư hành nghề hoặc chuyên gia độc lập trước khi ký kết hợp đồng, nộp đơn từ hay đưa ra quyết định pháp lý quan trọng.</li>
-        <li><strong>Giới hạn trách nhiệm:</strong> Cá nhân quản lý vận hành NNetwork không chịu trách nhiệm đối với mọi thiệt hại trực tiếp hoặc gián tiếp phát sinh từ việc người dùng tự áp dụng thông tin tham khảo hoặc biểu mẫu trên hệ thống mà không qua thẩm định chuyên môn phù hợp.</li>
-      </ul>
+      <section id="dieu-3">
+        <h2>Điều 3. Tính chất thông tin công bố và nguyên tắc đối với dịch vụ tích hợp AI</h2>
+        <p>
+          3.1. <strong>Thông tin trên Cổng thông tin:</strong> Toàn bộ nội dung giới thiệu dịch vụ, giải pháp, bài viết hoặc tài liệu đăng tải trên <code>nnetwork.site</code> nhằm mục đích cung cấp thông tin tham khảo và kết nối hợp tác; không cấu thành đề nghị giao kết hợp đồng ràng buộc hay cam kết dịch vụ chính thức cho đến khi hai bên ký kết hợp đồng hoặc thỏa thuận bằng văn bản hợp lệ.
+        </p>
+        <div class="callout callout-warn">
+          <strong>Lưu ý đối với nền tảng công nghệ pháp lý &amp; AI thành viên (như NLaws):</strong> NNetwork và NLaws cung cấp công cụ công nghệ hỗ trợ tra cứu và nghiên cứu, <strong>không phải tổ chức hành nghề luật sư</strong> theo Luật Luật sư. Tuân thủ <strong>Điều 4 Luật Trí tuệ nhân tạo số 134/2025/QH15</strong>, mọi tính năng AI trong hệ sinh thái chỉ hỗ trợ con người, <strong>không thay thế thẩm quyền, nhận định chuyên môn và trách nhiệm pháp lý của con người</strong>.
+        </div>
+        <p>
+          3.2. Người dùng có trách nhiệm tự kiểm chứng lại thông tin, đối chiếu văn bản gốc từ cơ quan nhà nước có thẩm quyền và tham vấn chuyên gia trước khi ký kết hợp đồng, nộp hồ sơ hay đưa ra quyết định kinh doanh, pháp lý quan trọng.
+        </p>
+      </section>
 
-      <h2>3. Trạng thái thử nghiệm (Beta) và quyền thay đổi</h2>
-      <p>NNetwork và NLaws đang trong giai đoạn thử nghiệm. Tính năng, giao diện, nội dung mô tả hoặc tên miền nhánh con có thể được điều chỉnh, tạm ngưng hoặc chấm dứt bất kỳ lúc nào mà không cần thông báo trước nhằm phục vụ quá trình hoàn thiện kỹ thuật và tuân thủ pháp luật.</p>
+      <section id="dieu-4">
+        <h2>Điều 4. Quyền và nghĩa vụ của Người dùng</h2>
+        <p>
+          4.1. Người dùng được quyền truy cập, tìm hiểu thông tin công khai trên <code>nnetwork.site</code>, gửi yêu cầu hợp tác/hỗ trợ và sử dụng các nền tảng thành viên theo đúng phạm vi công bố.
+        </p>
+        <p>
+          4.2. Khi gửi biểu mẫu liên hệ hoặc đăng ký tài khoản trên các nền tảng thuộc hệ sinh thái NNetwork, Người dùng cam kết cung cấp thông tin trung thực, tự bảo mật thông tin đăng nhập và chịu trách nhiệm đối với mọi hoạt động phát sinh từ tài khoản của mình. Nghiêm cấm hành vi giả mạo danh tính, mượn hoặc mua bán tài khoản theo <strong>Luật An ninh mạng số 116/2025/QH15</strong>.
+        </p>
+        <p>
+          4.3. Đối với tài liệu, dữ liệu Người dùng chủ động gửi qua kênh liên hệ hoặc tải lên các ứng dụng thành viên, Người dùng cam kết có quyền hợp pháp đối với tài liệu đó và không gửi tài liệu thuộc danh mục bí mật nhà nước hoặc xâm phạm quyền hợp pháp của bên thứ ba.
+        </p>
+      </section>
 
-      <h2>4. Quyền sở hữu trí tuệ và hành vi bị nghiêm cấm</h2>
-      <ul>
-        <li>Người dùng được phép đọc, sao chép thông tin liên hệ và tải biểu mẫu tham khảo phục vụ mục đích hợp pháp của cá nhân hoặc tổ chức.</li>
-        <li>Nghiêm cấm hành vi lợi dụng trang web để tấn công kỹ thuật, phát tán mã độc, giả mạo danh tính NNetwork/NLaws, sử dụng biểu mẫu vào mục đích lừa đảo hoặc vi phạm pháp luật Việt Nam.</li>
-      </ul>
+      <section id="dieu-5">
+        <h2>Điều 5. Quyền sở hữu trí tuệ</h2>
+        <p>
+          5.1. Tên gọi <strong>NNetwork</strong>, <strong>NLaws</strong>, biểu trưng (logo), thiết kế giao diện, mã nguồn, video giới thiệu, hình ảnh, bài viết biên tập và các giải pháp phần mềm do NNetwork xây dựng thuộc quyền sở hữu trí tuệ hợp pháp của NNetwork và được bảo hộ theo Luật Sở hữu trí tuệ Việt Nam.
+        </p>
+        <p>
+          5.2. Người dùng không được sao chép, chỉnh sửa, phân phối lại, sử dụng thương hiệu NNetwork gây nhầm lẫn hoặc khai thác thương mại bất kỳ thành phần nào của website khi chưa có sự đồng ý trước bằng văn bản của NNetwork.
+        </p>
+      </section>
 
-      <h2>5. Liên kết ngoài và dịch vụ bên thứ ba</h2>
-      <p>Trang web có thể chứa liên kết chuyển hướng tới ứng dụng bên thứ ba (như Zalo, ứng dụng Email hoặc kho lưu trữ GitHub Pages). Việc sử dụng các nền tảng đó tuân theo điều khoản và chính sách riêng của từng nhà cung cấp.</p>
+      <section id="dieu-6">
+        <h2>Điều 6. Các hành vi bị nghiêm cấm</h2>
+        <p>Nghiêm cấm mọi cá nhân, tổ chức lợi dụng website hoặc các nền tảng thành viên của NNetwork để thực hiện các hành vi sau:</p>
+        <ul>
+          <li>Tấn công mạng, gây quá tải hệ thống (DDoS), dò quét lỗ hổng bảo mật, can thiệp mã nguồn, vượt rào phân quyền hoặc sử dụng công cụ tự động (bot/crawler) thu thập dữ liệu trái phép.</li>
+          <li>Đăng tải, gửi hoặc sử dụng công cụ AI để tạo lập nội dung vi phạm pháp luật, giả mạo tổ chức/cá nhân, lừa đảo, phát tán mã độc hoặc xâm phạm an ninh quốc gia, trật tự an toàn xã hội (theo Luật An ninh mạng 116/2025/QH15 và Luật Trí tuệ nhân tạo 134/2025/QH15).</li>
+          <li>Sử dụng các kênh liên hệ của NNetwork để gửi thư rác (spam), quấy rối hoặc mạo danh cơ quan, tổ chức khác.</li>
+        </ul>
+      </section>
 
-      <h2>6. Luật áp dụng và liên hệ</h2>
-      <p>Điều khoản này được điều chỉnh bởi pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam. Mọi thắc mắc, góp ý hoặc yêu cầu liên quan vui lòng gửi về:</p>
-      <ul>
-        <li><strong>Cá nhân quản lý vận hành:</strong> Lê Trọng Nguyễn</li>
-        <li><strong>Khu vực:</strong> TP. Hồ Chí Minh, Việt Nam</li>
-        <li><strong>Email:</strong> <a href="mailto:nlaws@nnetwork.site">nlaws@nnetwork.site</a></li>
-        <li><strong>Chính sách liên quan:</strong> <a href="./privacy.html">Chính sách Bảo vệ dữ liệu cá nhân</a></li>
-      </ul>
+      <section id="dieu-7">
+        <h2>Điều 7. Bảo trì hệ thống, liên kết bên thứ ba và giới hạn trách nhiệm</h2>
+        <p>
+          7.1. NNetwork có quyền nâng cấp, thay đổi nội dung hoặc tạm ngưng bảo trì một phần hay toàn bộ website/nền tảng thành viên nhằm bảo đảm chất lượng vận hành và an toàn thông tin.
+        </p>
+        <p>
+          7.2. Website có thể chứa liên kết dẫn tới trang thông tin của cơ quan nhà nước hoặc đối tác bên thứ ba nhằm thuận tiện cho Người dùng tra cứu. NNetwork không kiểm soát và không chịu trách nhiệm về nội dung hay chính sách bảo mật của các trang web bên thứ ba nằm ngoài tên miền <code>nnetwork.site</code>.
+        </p>
+        <p>
+          7.3. NNetwork không chịu trách nhiệm đối với các thiệt hại gián tiếp phát sinh do sự cố đường truyền Internet, sự kiện bất khả kháng hoặc do Người dùng tự ý sử dụng thông tin tham khảo mà không kiểm chứng độc lập.
+        </p>
+      </section>
+
+      <section id="dieu-8">
+        <h2>Điều 8. Sửa đổi điều khoản, liên hệ và giải quyết tranh chấp</h2>
+        <p>
+          8.1. NNetwork có quyền cập nhật Điều khoản này để phù hợp với quá trình phát triển dịch vụ và quy định pháp luật hiện hành. Phiên bản mới có hiệu lực ngay khi được đăng tải công khai trên trang này.
+        </p>
+        <p>
+          8.2. Mọi tranh chấp phát sinh trước hết được giải quyết thông qua thương lượng thiện chí. Trường hợp không đạt được thỏa thuận trong thời hạn 30 ngày, mỗi bên có quyền đưa vụ việc ra giải quyết tại Tòa án nhân dân có thẩm quyền tại Thành phố Hồ Chí Minh theo pháp luật Việt Nam.
+        </p>
+        <div class="contact-box">
+          <div><strong>Thông tin liên hệ chính thức của NNetwork:</strong></div>
+          <div>• Đơn vị vận hành: <strong>NNetwork</strong> — TP. Hồ Chí Minh, Việt Nam</div>
+          <div>• Email liên hệ &amp; hợp tác: <a href="mailto:contact@nnetwork.site"><strong>contact@nnetwork.site</strong></a></div>
+          <div>• Hỗ trợ nền tảng NLaws: <a href="mailto:nlaws@nnetwork.site"><strong>nlaws@nnetwork.site</strong></a></div>
+          <div>• Kênh hỗ trợ nhanh (Zalo): <a href="https://zalo.me/nnetwork_nlaws" target="_blank" rel="noreferrer"><strong>zalo.me/nnetwork_nlaws ↗</strong></a></div>
+        </div>
+      </section>
     </article>
   </main>
 
   <footer>
-    <span>© 2026 NNetwork (nnetwork.site) — Dự án thử nghiệm quản lý bởi Lê Trọng Nguyễn.</span>
-    <span><a href="./index.html">Trang chủ</a> • <a href="./privacy.html">Bảo vệ dữ liệu cá nhân</a></span>
+    © 2026 NNetwork • <a href="./privacy.html">Chính sách bảo mật dữ liệu</a> • <a href="https://nlaws.nnetwork.site">NLaws Platform</a>
   </footer>
 </body>
 </html>
